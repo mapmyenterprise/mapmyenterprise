@@ -431,3 +431,12 @@ test('open questions are appended per phase with numbered ids', () => {
   assert.ok(text.indexOf('INIT-2') < text.indexOf('## Catalog gaps'), 'appended inside the init section');
   assert.match(text, /## Phase 8: value-streams\n\n- \*\*VS-1\*\* \(Head of Operations\) Where do orders get stuck\? \*Why:\* Bottlenecks\n- \*\*VS-2\*\*/);
 });
+
+test('principles are goals that need no contributors', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Principle test' }, occasion: 'baseline' });
+  const r = ops.upsertElements(dir, [{ id: 'goal-open-standards', type: 'goal', name: 'Open standards, no lock-in', kind: 'principle', provenance: { source: 'owner' } }]);
+  assert.equal(r.rejected.length, 0, JSON.stringify(r.rejected));
+  const codes = computeGaps(loadModel(dir)).filter((g) => g.element === 'goal-open-standards').map((g) => g.code);
+  assert.ok(!codes.includes('G06') && !codes.includes('G11'), codes.join(','));
+});

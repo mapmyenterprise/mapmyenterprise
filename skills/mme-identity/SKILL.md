@@ -24,7 +24,7 @@ Facets: **identity** (`goal`) and **experience** (`customer_segment`, `product`,
 
 1. **Prepare.** Call `mme_search` for the facet types and `mme_next_questions` with `phase: "identity"`. Build two confirmation batches: (a) purpose and goals, (b) segments, products, channels.
 2. **Purpose and goals.**
-   - Confirm or ask for the purpose: one sentence, beyond making money. Store as `goal` with `kind: purpose`.
+   - Confirm or ask for the purpose: one sentence, beyond making money. Store as `goal` with `kind: purpose`. Values and guiding principles (for example "open standards, no lock-in") are goals with `kind: principle`, with `parent` set to the purpose.
    - Ask for 3–6 goals for the next two to three years. For each, ask how they would know it is achieved; store measurable ones as `kind: outcome` with `kpi`, and link them to their goal via `parent`.
    - Do not accept more than about eight goals in total. If there are more, ask which three matter most and mark the rest `confidence: low`.
 3. **Customer segments.** Confirm the research batch. Ask which segment brings the most revenue, which grows fastest, and which is hardest to serve. Note these in `description`.

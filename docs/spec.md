@@ -119,7 +119,7 @@ Ids match `^[a-z][a-z0-9]*(-[a-z0-9]+)+$`, at most 80 characters, start with the
 
 | Type | Field | Values |
 | --- | --- | --- |
-| `goal` | `kind` | `purpose`, `goal`, `outcome` (default `goal`) |
+| `goal` | `kind` | `purpose`, `principle` (a value or guiding principle), `goal`, `outcome` (default `goal`) |
 | | `kpi` | string, e.g. "On-time delivery ≥ 98 %" |
 | | `horizon` | string, e.g. "2028" |
 | `capability` | `level` | 1, 2 or 3 (required). A child's level is its parent's level + 1 |

@@ -40,7 +40,7 @@ The capability map is the anchor of the whole model: a stable picture of what th
    ] }
    ```
 
-   If time is short, assess importance for all and maturity for importance ≥ 3 (`G05` then stays quiet on the rest). Give each assessment its own `confidence` and `source`: a score derived from public sources is `confidence: low`, a workshop result `medium` or `high`.
+   If time is short, assess importance for all and maturity for importance ≥ 3 (`G05` then stays quiet on the rest). An earlier assessment (for example a heatmap from a past workshop) may be entered as it was, with its date in `source` ("Heatmap workshop 2026-08-25"); the review confirms or updates it. Give each assessment its own `confidence` and `source`: a score derived from public sources is `confidence: low`, a workshop result `medium` or `high`.
 5. **Link to identity.** Call `mme_link`:
    - `cap-… contributes_to goal-…` for the 1–3 goals each important capability serves.
    - `cap-… enables prod-…` / `chan-…` / `seg-…` where a capability directly makes an offering possible.

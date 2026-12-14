@@ -488,10 +488,11 @@
         "kind": {
           "enum": [
             "purpose",
+            "principle",
             "goal",
             "outcome"
           ],
-          "description": "Default goal"
+          "description": "Default goal; principle = a value or guiding principle (no contributors expected)"
         },
         "kpi": {
           "type": "string",
