@@ -256,7 +256,7 @@ Warnings: `W001` duplicate relation (one relation per type and target; for `acce
 | `G14` | info | Capability with more than one responsible owner (`owner` plus incoming `responsible_for`) |
 | `G15` | info | Element with outgoing relations that are `proposed` with `confidence: low` (one gap per source element, listing the relations) |
 | `G16` | warning | Information object with more than one master system (a known conflict; resolve it or explain it in the description) |
-| `G17` | info | Information object without data owner (`owner` field, or incoming `responsible_for` from an org unit or role) |
+| `G17` | info | Information object without data owner (`owner` field, or incoming `responsible_for` from an org unit, a role or a partner that governs the data, such as a franchisor) |
 | `G18` | info | Customer segment that uses no channel or no product |
 
 ### 6.2 Facets and coverage

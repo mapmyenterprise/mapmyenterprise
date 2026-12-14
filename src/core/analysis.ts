@@ -87,8 +87,9 @@ export function computeGaps(model: Model): Gap[] {
         const masters = inc(el.id, 'accesses').filter((r) => r.mode === 'master' && els.get(r.source)?.type === 'application');
         if (!masters.length) add('G03', 'warning', el, `Information object "${el.name}" has no master system (application with accesses mode: master).`);
         if (masters.length > 1) add('G16', 'warning', el, `Information object "${el.name}" has ${masters.length} master systems (${masters.map((r) => r.source).join(', ')}): a conflict to resolve or to explain in the description.`);
-        const dataOwner = !!el.owner || inc(el.id, 'responsible_for').some((r) => ['org_unit', 'role'].includes(els.get(r.source)?.type ?? ''));
-        if (!dataOwner) add('G17', 'info', el, `Information object "${el.name}" has no data owner (org unit or role with responsible_for).`);
+        // An external owner (a franchisor or partner that governs the data) counts as data owner.
+        const dataOwner = !!el.owner || inc(el.id, 'responsible_for').some((r) => ['org_unit', 'role', 'partner'].includes(els.get(r.source)?.type ?? ''));
+        if (!dataOwner) add('G17', 'info', el, `Information object "${el.name}" has no data owner (org unit, role or governing partner with responsible_for).`);
         break;
       }
       case 'goal': {

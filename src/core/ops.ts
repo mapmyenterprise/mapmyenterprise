@@ -332,6 +332,7 @@ export function linkElements(dir: string, links: LinkInput[]) {
   const added: LinkInput[] = [];
   const changed: LinkInput[] = [];
   const updatedRel: LinkInput[] = [];
+  const changedFrom = new Map<LinkInput, string>();
   const existing: LinkInput[] = [];
   const rejected: (LinkInput & { reason: string })[] = [];
   const touched = new Set<string>();
@@ -358,6 +359,7 @@ export function linkElements(dir: string, links: LinkInput[]) {
     }
     if (same) {
       // Same type and target, different mode: update the mode, keep the relation and its provenance.
+      changedFrom.set(l, same.mode ?? 'none');
       if (l.mode) same.mode = l.mode;
       else delete same.mode;
       if (l.description) same.description = l.description;
@@ -380,7 +382,7 @@ export function linkElements(dir: string, links: LinkInput[]) {
   const line = (l: LinkInput) => `${l.source} ${l.type}${l.mode ? `(${l.mode})` : ''} ${l.target}`;
   return {
     added: added.map(line),
-    ...(changed.length ? { mode_changed: changed.map(line) } : {}),
+    ...(changed.length ? { mode_changed: changed.map((l) => `${line(l)} (was ${changedFrom.get(l)})`) } : {}),
     ...(updatedRel.length ? { updated: updatedRel.map(line) } : {}),
     already_present: existing.map(line),
     rejected: rejected.map((r) => ({ relation: line(r), reason: r.reason })),

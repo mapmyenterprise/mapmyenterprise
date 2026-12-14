@@ -22,6 +22,10 @@ Facet: **information** (`information_object`).
 
 ## Procedure
 
+In desk research (no IT lead available), record a master only when a source names the system for that data (job ads, vendor case studies, annual reports); otherwise leave the object without master, keep G03 open and add an open question for the IT lead. A franchisor or partner that governs data (for example the range) can be its data owner with `responsible_for`.
+
+In desk research (no IT lead available), record a master only when a source names the system for that data (job ads, vendor case studies, annual reports); otherwise leave the object without master, keep G03 open and add an open question for the IT lead.
+
 1. **Propose objects per capability.** For each important L2 capability, ask which business data it cannot work without. Typical set for a trading company: Customer, Supplier, Article, Price, Customer Order, Purchase Order, Stock Level, Delivery, Invoice, Payment, Employee, Contract. Keep them at business level ("Customer Order", not table names). Create with `mme_upsert`, `classification` and `personal_data`:
 
    ```json

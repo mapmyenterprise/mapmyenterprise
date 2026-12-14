@@ -124,7 +124,7 @@ test('ops: upsert merge, link rules, confirm, assess, delete', async () => {
   assert.equal(l.already_present.length, 1);
   // one accesses relation per target: a new mode changes the existing relation
   assert.equal(l.added.length, 0);
-  assert.deepEqual(l.mode_changed, ['app-erp accesses(update) info-order']);
+  assert.deepEqual(l.mode_changed, ['app-erp accesses(update) info-order (was master)']);
   ops.linkElements(dir, [{ source: 'app-erp', type: 'accesses', target: 'info-order', mode: 'master' }]);
   assert.deepEqual(loadModel(dir).elements.get('app-erp')!.relations!.filter((x) => x.target === 'info-order').map((x) => x.mode), ['master']);
   // confirm
