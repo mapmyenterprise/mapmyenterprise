@@ -217,6 +217,7 @@ Record a human decision: set status confirmed (a knowledgeable person confirmed 
 | `status` | `proposed` \| `confirmed` \| `approved` | yes |  |
 | `source` | string |  | Who confirmed, when; appended to the existing source |
 | `confidence` | `low` \| `medium` \| `high` |  |  |
+| `include_relations` | boolean |  | Also set this status on the outgoing relations of these elements (when the person confirmed the links too). Default false |
 
 ### mme_assess
 

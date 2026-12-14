@@ -219,8 +219,10 @@ export function toolDefinitions(dir: () => string) {
         status: z.enum(STATUSES),
         source: z.string().optional().describe('Who confirmed, when; appended to the existing source'),
         confidence: z.enum(CONFIDENCES).optional(),
+        include_relations: z.boolean().optional().describe('Also set this status on the outgoing relations of these elements (when the person confirmed the links too). Default false'),
       },
-      handler: (a) => confirmElements(dir(), a.ids as string[], a.status as 'confirmed', a.source as string | undefined, a.confidence as 'high' | undefined),
+      handler: (a) =>
+        confirmElements(dir(), a.ids as string[], a.status as 'confirmed', a.source as string | undefined, a.confidence as 'high' | undefined, a.include_relations as boolean | undefined),
     },
     {
       name: 'mme_assess',

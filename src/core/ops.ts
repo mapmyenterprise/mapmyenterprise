@@ -193,7 +193,12 @@ export function getElement(dir: string, id: string) {
   if (!el) throw new MmeError(`Unknown element "${id}".`);
   const incoming = (incomingIndex(model).get(id) ?? []).map((r) => ({ ...r, source_name: model.elements.get(r.source)?.name, source_type: model.elements.get(r.source)?.type }));
   const children = (childIndex(model).get(id) ?? []).map((c) => ({ id: c, name: model.elements.get(c)?.name }));
-  const outgoing = (el.relations ?? []).map((r) => ({ ...r, target_name: model.elements.get(r.target)?.name, target_type: model.elements.get(r.target)?.type }));
+  const outgoing = (el.relations ?? []).map((r) => {
+    const t = model.elements.get(r.target);
+    // For a value stream (or anything using capabilities) this shows the weak and important ones at a glance.
+    const a = t?.type === 'capability' ? t.assessment : undefined;
+    return { ...r, target_name: t?.name, target_type: t?.type, ...(a && (a.importance || a.maturity) ? { target_assessment: { importance: a.importance ?? 0, maturity: a.maturity ?? 0 } } : {}) };
+  });
   return { element: el, outgoing, incoming, children };
 }
 
@@ -328,7 +333,8 @@ export function linkElements(dir: string, links: LinkInput[]) {
     const rel: Relation = { type: l.type, target: l.target };
     if (l.mode) rel.mode = l.mode;
     if (l.description) rel.description = l.description;
-    if (l.provenance && Object.keys(l.provenance).length) rel.provenance = { ...l.provenance, updated: l.provenance.updated ?? today() };
+    // A new relation is proposed by its author unless stated otherwise: it must not inherit "confirmed" from its source element.
+    rel.provenance = { status: 'proposed', by: 'agent', ...(l.provenance ?? {}), updated: l.provenance?.updated ?? today() };
     s.relations = [...rels, rel];
     touched.add(s.id);
     added.push(l);
@@ -365,7 +371,7 @@ export function unlinkElements(dir: string, links: { source: string; type: Relat
 
 // ---------------- confirm / assess ----------------
 
-export function confirmElements(dir: string, ids: string[], status: Status, source?: string, confidence?: Provenance['confidence']) {
+export function confirmElements(dir: string, ids: string[], status: Status, source?: string, confidence?: Provenance['confidence'], includeRelations = false) {
   if (!(STATUSES as readonly string[]).includes(status)) throw new MmeError(`status must be one of ${STATUSES.join(', ')}`);
   const model = requireModel(dir);
   const updated: string[] = [];
@@ -381,6 +387,14 @@ export function confirmElements(dir: string, ids: string[], status: Status, sour
     else if (status !== 'proposed' && prov.confidence === 'low') prov.confidence = 'medium';
     if (source) prov.source = prov.source && prov.source !== source ? `${prov.source} | ${source}` : source;
     el.provenance = prov;
+    if (includeRelations) {
+      // The person confirmed the element together with its outgoing relations.
+      for (const r of el.relations ?? []) {
+        if (!r.provenance) continue; // inherits from the element
+        r.provenance = { ...r.provenance, status, by: 'human', updated: today(), ...(source ? { source: r.provenance.source && r.provenance.source !== source ? `${r.provenance.source} | ${source}` : source } : {}) };
+        if (status !== 'proposed' && r.provenance.confidence === 'low') r.provenance.confidence = confidence ?? 'medium';
+      }
+    }
     writeElement(model, el);
     updated.push(id);
   }

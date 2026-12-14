@@ -30,7 +30,7 @@ Facets: all, plus **change** (`initiative`).
    - **Decision findings**: G13 (important, critical, weak capabilities), applications with disposition `migrate` or `eliminate` supporting critical capabilities, information objects with two masters.
    Prioritise by the occasion: for `nis2-dora` critical capabilities and their systems first; for `ai-adoption` data quality and master systems first; for `erp-replacement` capabilities supported by the ERP and its satellites.
 3. **Initiatives.** Ask which projects are running or planned that change mapped elements. Record them as `initiative` with `changes` and `contributes_to` links. This shows whether the important gaps are already being addressed.
-4. **Confirmation round.** `mme_search` with `status: "proposed"`. Group by facet and owner, present batches, and confirm, correct or delete. Low-confidence proposals (G12) that nobody can confirm are deleted or explicitly kept with a note.
+4. **Confirmation round.** `mme_search` with `status: "proposed"`. Group by facet and owner, present batches, and confirm, correct or delete. Low-confidence proposals (G12) that nobody can confirm are deleted or explicitly kept with a note. When the person also confirmed the element's links, pass `include_relations: true`; go through low-confidence relations (G15) explicitly.
 5. **Approval.** Walk the sponsor through the Map Viewer (heatmap "gap", then applications, then value streams) and the findings list. With their consent, approve the elements they reviewed:
 
    ```json

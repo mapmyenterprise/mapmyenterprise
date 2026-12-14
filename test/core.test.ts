@@ -338,3 +338,23 @@ test('information: G16 for several masters, G17 without data owner, unlink by mo
   ops.unlinkElements(dir, [{ source: 'app-oms', type: 'accesses', target: 'info-stock', mode: 'master' }]);
   assert.ok(!computeGaps(loadModel(dir)).some((g) => g.code === 'G16'));
 });
+
+test('relations: mme_link writes proposed provenance; confirm can include relations; mme_get shows capability assessments', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Relation test' }, occasion: 'baseline' });
+  ops.upsertElements(dir, [
+    { id: 'cap-pricing', type: 'capability', name: 'Pricing', provenance: { source: 'test' } },
+    { id: 'vs-order-to-cash', type: 'value_stream', name: 'Order to cash', provenance: { source: 'test' } },
+  ]);
+  ops.assessCapabilities(dir, [{ id: 'cap-pricing', importance: 5 }]);
+  ops.confirmElements(dir, ['vs-order-to-cash'], 'confirmed', 'Workshop');
+  ops.linkElements(dir, [{ source: 'vs-order-to-cash', type: 'uses', target: 'cap-pricing', provenance: { source: 'guess', confidence: 'low' } }]);
+  let rel = loadModel(dir).elements.get('vs-order-to-cash')!.relations![0];
+  assert.equal(rel.provenance?.status, 'proposed', 'a new relation does not inherit confirmed');
+  const got = ops.getElement(dir, 'vs-order-to-cash');
+  assert.deepEqual(got.outgoing[0].target_assessment, { importance: 5, maturity: 0 });
+  ops.confirmElements(dir, ['vs-order-to-cash'], 'confirmed', 'Process owner 2026-12-15', undefined, true);
+  rel = loadModel(dir).elements.get('vs-order-to-cash')!.relations![0];
+  assert.equal(rel.provenance?.status, 'confirmed');
+  assert.equal(rel.provenance?.confidence, 'medium');
+});
