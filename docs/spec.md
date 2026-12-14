@@ -232,7 +232,7 @@ Errors:
 | `E008` | Capability level is not parent level + 1 (or a level-1 capability has a parent) |
 | `E009` | `mme.yaml` missing or invalid |
 
-Warnings: `W001` duplicate relation, `W002` element name used by two elements of the same type, `W003` `mode` set on a relation that is not `accesses`, `W004` `owner` refers to an unknown element id.
+Warnings: `W001` duplicate relation (one relation per type and target; for `accesses` the mode states the strongest access), `W002` element name used by two elements of the same type, `W003` `mode` set on a relation that is not `accesses`, `W004` `owner` refers to an unknown element id.
 
 ## 6. Gaps and coverage
 
@@ -255,6 +255,8 @@ Warnings: `W001` duplicate relation, `W002` element name used by two elements of
 | `G13` | warning | High gap: capability with importance − maturity ≥ 2 and criticality `high` |
 | `G14` | info | Capability with more than one responsible owner (`owner` plus incoming `responsible_for`) |
 | `G15` | info | Element with outgoing relations that are `proposed` with `confidence: low` (one gap per source element, listing the relations) |
+| `G16` | warning | Information object with more than one master system (a known conflict; resolve it or explain it in the description) |
+| `G17` | info | Information object without data owner (`owner` field, or incoming `responsible_for` from an org unit or role) |
 
 ### 6.2 Facets and coverage
 

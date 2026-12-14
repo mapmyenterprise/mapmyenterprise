@@ -184,7 +184,7 @@ export function toolDefinitions(dir: () => string) {
     {
       name: 'mme_link',
       title: 'Add relations',
-      description: `Add relations (batch). Each relation is stored in its source element. Allowed source -> target types:\n${allowedRelationsSummary()}\nUse accesses with mode "master" to mark the leading system of an information object. Rejected relations come back with a reason.`,
+      description: `Add relations (batch). Each relation is stored in its source element. Allowed source -> target types:\n${allowedRelationsSummary()}\nUse accesses with mode "master" to mark the leading system of an information object; there is one accesses relation per source and target, so linking again with another mode changes the mode. Two applications with mode master on one object record a known conflict (G16). Rejected relations come back with a reason.`,
       input: {
         relations: z
           .array(
@@ -204,8 +204,8 @@ export function toolDefinitions(dir: () => string) {
     {
       name: 'mme_unlink',
       title: 'Remove relations',
-      description: 'Remove relations (any mode) identified by source, type and target.',
-      input: { relations: z.array(z.object({ source: z.string(), type: z.enum(RELATION_TYPES), target: z.string() })).min(1) },
+      description: 'Remove relations identified by source, type and target; for accesses, give mode to remove only that mode. To change the mode of an accesses relation, call mme_link with the new mode instead (it keeps the provenance).',
+      input: { relations: z.array(z.object({ source: z.string(), type: z.enum(RELATION_TYPES), target: z.string(), mode: z.enum(ACCESS_MODES).optional() })).min(1) },
       destructive: true,
       handler: (a) => unlinkElements(dir(), a.relations as Parameters<typeof unlinkElements>[1]),
     },
@@ -256,7 +256,7 @@ export function toolDefinitions(dir: () => string) {
       name: 'mme_gaps',
       title: 'Gaps and coverage',
       description:
-        'Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without business owner (vendors do not count), G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner, G15 low-confidence proposed relations. Use it in the review phase and to decide what to ask next.',
+        'Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without business owner (vendors do not count), G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner, G15 low-confidence proposed relations, G16 several master systems, G17 information object without data owner. Use it in the review phase and to decide what to ask next.',
       input: {
         codes: z.array(z.string()).optional().describe('Filter, e.g. ["G01","G03"]'),
         facet: z.enum(['identity', 'experience', 'capabilities', 'organisation', 'applications', 'information', 'value-streams', 'change']).optional(),

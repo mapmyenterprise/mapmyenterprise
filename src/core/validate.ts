@@ -74,8 +74,12 @@ export function validateModel(model: Model): ValidationResult {
     const seen = new Set<string>();
     for (const r of Array.isArray(el.relations) ? el.relations : []) {
       if (!r || typeof r !== 'object' || typeof r.target !== 'string') continue;
-      const key = `${r.type}|${r.target}|${r.mode ?? ''}`;
-      if (seen.has(key)) problems.push({ code: 'W001', severity: 'warning', element: el.id, file, message: `Duplicate relation ${r.type} -> ${r.target}.` });
+      // One relation per type and target; for accesses the mode states the strongest access.
+      const key = `${r.type}|${r.target}`;
+      if (seen.has(key)) {
+        const msg = r.type === 'accesses' ? `Two accesses relations to ${r.target}; keep one with the strongest mode (create, update or master).` : `Duplicate relation ${r.type} -> ${r.target}.`;
+        problems.push({ code: 'W001', severity: 'warning', element: el.id, file, message: msg });
+      }
       seen.add(key);
       const target = els.get(r.target);
       if (!target) {

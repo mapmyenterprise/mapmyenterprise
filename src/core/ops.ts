@@ -139,7 +139,9 @@ export function upsertElements(dir: string, inputs: ElementInput[], opts: { merg
         if (k === 'relations' && Array.isArray(v)) {
           const rels = [...(el.relations ?? [])];
           for (const r of v as Relation[]) {
-            if (!rels.some((x) => x.type === r.type && x.target === r.target && (x.mode ?? '') === (r.mode ?? ''))) rels.push(r);
+            const i = rels.findIndex((x) => x.type === r.type && x.target === r.target);
+            if (i < 0) rels.push(r);
+            else if ((rels[i].mode ?? '') !== (r.mode ?? '')) rels[i] = { ...rels[i], ...r, provenance: { ...(rels[i].provenance ?? {}), ...(r.provenance ?? {}) } };
           }
           el.relations = rels;
         } else if (MERGE_OBJECT_FIELDS.has(k) && typeof v === 'object' && !Array.isArray(v)) {
@@ -297,6 +299,7 @@ export interface LinkInput {
 export function linkElements(dir: string, links: LinkInput[]) {
   const model = requireModel(dir);
   const added: LinkInput[] = [];
+  const changed: LinkInput[] = [];
   const existing: LinkInput[] = [];
   const rejected: (LinkInput & { reason: string })[] = [];
   const touched = new Set<string>();
@@ -310,7 +313,18 @@ export function linkElements(dir: string, links: LinkInput[]) {
     if (l.mode && l.type !== 'accesses') { rejected.push({ ...l, reason: '"mode" is only allowed on accesses relations.' }); continue; }
     if (l.mode && !(ACCESS_MODES as readonly string[]).includes(l.mode)) { rejected.push({ ...l, reason: `mode must be one of ${ACCESS_MODES.join(', ')}.` }); continue; }
     const rels = s.relations ?? [];
-    if (rels.some((r) => r.type === l.type && r.target === l.target && (r.mode ?? '') === (l.mode ?? ''))) { existing.push(l); continue; }
+    const same = rels.find((r) => r.type === l.type && r.target === l.target);
+    if (same && (same.mode ?? '') === (l.mode ?? '')) { existing.push(l); continue; }
+    if (same) {
+      // Same type and target, different mode: update the mode, keep the relation and its provenance.
+      if (l.mode) same.mode = l.mode;
+      else delete same.mode;
+      if (l.description) same.description = l.description;
+      same.provenance = { ...(same.provenance ?? {}), ...(l.provenance ?? {}), updated: today() };
+      touched.add(s.id);
+      changed.push(l);
+      continue;
+    }
     const rel: Relation = { type: l.type, target: l.target };
     if (l.mode) rel.mode = l.mode;
     if (l.description) rel.description = l.description;
@@ -324,13 +338,14 @@ export function linkElements(dir: string, links: LinkInput[]) {
   const line = (l: LinkInput) => `${l.source} ${l.type}${l.mode ? `(${l.mode})` : ''} ${l.target}`;
   return {
     added: added.map(line),
+    ...(changed.length ? { mode_changed: changed.map(line) } : {}),
     already_present: existing.map(line),
     rejected: rejected.map((r) => ({ relation: line(r), reason: r.reason })),
     problems: problemsForIds(model, touched),
   };
 }
 
-export function unlinkElements(dir: string, links: { source: string; type: RelationType; target: string }[]) {
+export function unlinkElements(dir: string, links: { source: string; type: RelationType; target: string; mode?: AccessMode }[]) {
   const model = requireModel(dir);
   const removed: typeof links = [];
   const notFound: typeof links = [];
@@ -338,7 +353,7 @@ export function unlinkElements(dir: string, links: { source: string; type: Relat
   for (const l of links) {
     const s = model.elements.get(l.source);
     const before = s?.relations?.length ?? 0;
-    if (s?.relations) s.relations = s.relations.filter((r) => !(r.type === l.type && r.target === l.target));
+    if (s?.relations) s.relations = s.relations.filter((r) => !(r.type === l.type && r.target === l.target && (!l.mode || (r.mode ?? 'read') === l.mode)));
     if (s && (s.relations?.length ?? 0) < before) {
       removed.push(l);
       touched.add(s.id);
@@ -452,7 +467,13 @@ export function updateProgress(
   }
   if (input.note) (m.progress.log ??= []).push({ at: new Date().toISOString().slice(0, 16).replace('T', ' '), note: input.note });
   writeManifest(model, m);
-  return { progress: m.progress, engagement: m.engagement ?? null, organisation: m.organisation, current_phase: currentPhase(model) };
+  const log = m.progress.log ?? [];
+  return {
+    progress: { ...m.progress, log: log.slice(-3), log_entries: log.length },
+    engagement: m.engagement ?? null,
+    organisation: m.organisation,
+    current_phase: currentPhase(model),
+  };
 }
 
 // ---------------- status ----------------

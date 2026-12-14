@@ -118,11 +118,15 @@ test('ops: upsert merge, link rules, confirm, assess, delete', async () => {
   const l = ops.linkElements(dir, [
     { source: 'goal-on-time', type: 'supports', target: 'cap-sales' },
     { source: 'app-erp', type: 'supports', target: 'cap-pricing' },
-    { source: 'app-erp', type: 'accesses', target: 'info-order', mode: 'read' },
+    { source: 'app-erp', type: 'accesses', target: 'info-order', mode: 'update' },
   ]);
   assert.equal(l.rejected.length, 1);
   assert.equal(l.already_present.length, 1);
-  assert.equal(l.added.length, 1);
+  // one accesses relation per target: a new mode changes the existing relation
+  assert.equal(l.added.length, 0);
+  assert.deepEqual(l.mode_changed, ['app-erp accesses(update) info-order']);
+  ops.linkElements(dir, [{ source: 'app-erp', type: 'accesses', target: 'info-order', mode: 'master' }]);
+  assert.deepEqual(loadModel(dir).elements.get('app-erp')!.relations!.filter((x) => x.target === 'info-order').map((x) => x.mode), ['master']);
   // confirm
   const c = ops.confirmElements(dir, ['app-erp'], 'approved', 'CIO 2026-12-14');
   assert.deepEqual(c.updated, ['app-erp']);
@@ -317,4 +321,20 @@ test('applications: a vendor is not a business owner; link results are compact',
   assert.ok(computeGaps(loadModel(dir)).some((g) => g.code === 'G02' && g.element === 'app-ariba'), 'vendor alone does not close G02');
   ops.linkElements(dir, [{ source: 'org-procurement', type: 'responsible_for', target: 'app-ariba' }]);
   assert.ok(!computeGaps(loadModel(dir)).some((g) => g.code === 'G02' && g.element === 'app-ariba'));
+});
+
+test('information: G16 for several masters, G17 without data owner, unlink by mode', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Data test' }, occasion: 'baseline' });
+  ops.upsertElements(dir, [
+    { id: 'info-stock', type: 'information_object', name: 'Stock', provenance: { source: 'test' } },
+    { id: 'app-wms', type: 'application', name: 'WMS', relations: [{ type: 'accesses', target: 'info-stock', mode: 'master' }], provenance: { source: 'test' } },
+    { id: 'app-oms', type: 'application', name: 'OMS', relations: [{ type: 'accesses', target: 'info-stock', mode: 'master' }], provenance: { source: 'test' } },
+  ]);
+  const codes = computeGaps(loadModel(dir)).filter((g) => g.element === 'info-stock').map((g) => g.code);
+  assert.ok(codes.includes('G16') && codes.includes('G17') && !codes.includes('G03'), codes.join(','));
+  const u = ops.unlinkElements(dir, [{ source: 'app-oms', type: 'accesses', target: 'info-stock', mode: 'read' }]);
+  assert.equal(u.removed.length, 0, 'mode filter: master is not read');
+  ops.unlinkElements(dir, [{ source: 'app-oms', type: 'accesses', target: 'info-stock', mode: 'master' }]);
+  assert.ok(!computeGaps(loadModel(dir)).some((g) => g.code === 'G16'));
 });

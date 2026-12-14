@@ -175,7 +175,7 @@ enables: capability -> product|channel|customer_segment
 runs_on: application|technology -> technology
 changes: initiative -> goal|capability|value_stream|process|customer_segment|product|channel|org_unit|role|partner|information_object|application|technology
 part_of: process -> value_stream; role -> org_unit
-Use accesses with mode "master" to mark the leading system of an information object. Rejected relations come back with a reason.
+Use accesses with mode "master" to mark the leading system of an information object; there is one accesses relation per source and target, so linking again with another mode changes the mode. Two applications with mode master on one object record a known conflict (G16). Rejected relations come back with a reason.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -195,7 +195,7 @@ Use accesses with mode "master" to mark the leading system of an information obj
 
 **Remove relations** · destructive
 
-Remove relations (any mode) identified by source, type and target.
+Remove relations identified by source, type and target; for accesses, give mode to remove only that mode. To change the mode of an accesses relation, call mme_link with the new mode instead (it keeps the provenance).
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -203,6 +203,7 @@ Remove relations (any mode) identified by source, type and target.
 | `relations[].source` | string | yes |  |
 | `relations[].type` | `responsible_for` \| `supports` \| `uses` \| `accesses` \| `contributes_to` \| `enables` \| `runs_on` \| `changes` \| `part_of` | yes |  |
 | `relations[].target` | string | yes |  |
+| `relations[].mode` | `create` \| `read` \| `update` \| `master` |  |  |
 
 ### mme_confirm
 
@@ -246,7 +247,7 @@ No input.
 
 **Gaps and coverage** · read-only
 
-Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without business owner (vendors do not count), G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner, G15 low-confidence proposed relations. Use it in the review phase and to decide what to ask next.
+Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without business owner (vendors do not count), G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner, G15 low-confidence proposed relations, G16 several master systems, G17 information object without data owner. Use it in the review phase and to decide what to ask next.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
