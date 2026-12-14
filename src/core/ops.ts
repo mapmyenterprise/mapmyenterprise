@@ -84,7 +84,8 @@ export function initModel(dir: string, input: InitInput) {
   return {
     dir,
     manifest,
-    next: 'Record sponsor, decisions, scope and deadline (mme_progress engagement), read the playbook (mme_catalog action playbook), answer the open init questions (mme_next_questions), then set init to done with mme_progress and continue with phase "research".',
+    playbook: playbookForOccasion(model)?.id ?? null,
+    next: `Record sponsor, decisions, scope and deadline (mme_progress engagement), ${playbookForOccasion(model) ? 'read the playbook (mme_catalog action playbook), ' : `occasion "${manifest.occasion}" has no playbook, `}answer the open init questions (mme_next_questions), then set init to done (or ready_for_review in unattended mode) with mme_progress and continue with phase "research".`,
   };
 }
 
