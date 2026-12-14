@@ -15,10 +15,12 @@ Prepare the decision and the selection for a new or upgraded ERP with a business
 
 ## Scope questions (phase 1)
 
-- What triggers the change: end of support, growth, acquisition, cloud strategy, dissatisfaction?
-- Is the decision open (replace, upgrade, consolidate) or already made?
-- Which entities, sites and business areas will run on the ERP?
-- What is the timeline: selection, contract, go-live?
+These questions are in the init question catalog for this occasion; `mme_next_questions` returns them and `mme_progress` tracks them.
+
+- `q-init-erp-replacement-trigger`: What triggers the change: end of support, growth, acquisition, cloud strategy, dissatisfaction?
+- `q-init-erp-replacement-decision-status`: Is the decision open (replace, upgrade, consolidate) or already made?
+- `q-init-erp-replacement-scope`: Which entities, sites and business areas will run on the ERP?
+- `q-init-erp-replacement-timeline`: What is the timeline: selection, contract, go-live?
 
 ## Facets in depth
 

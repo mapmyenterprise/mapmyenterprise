@@ -15,10 +15,12 @@ Decide where AI creates value first and whether the organisation is ready for it
 
 ## Scope questions (phase 1)
 
-- What triggered the interest in AI: cost pressure, growth, competition, skills shortage, a board request?
-- Are there AI tools in use already, officially or unofficially?
-- Are there rules for using AI tools (policy, approved services, data that must not leave the company)?
-- Who will own AI use cases and their results (role)?
+These questions are in the init question catalog for this occasion; `mme_next_questions` returns them and `mme_progress` tracks them.
+
+- `q-init-ai-adoption-trigger`: What triggered the interest in AI: cost pressure, growth, competition, skills shortage, a board request?
+- `q-init-ai-adoption-tools-in-use`: Are there AI tools in use already, officially or unofficially?
+- `q-init-ai-adoption-rules`: Are there rules for using AI tools (policy, approved services, data that must not leave the company)?
+- `q-init-ai-adoption-owner`: Who will own AI use cases and their results (role)?
 
 ## Facets in depth
 

@@ -15,10 +15,12 @@ Design the organisation around what it must be able to do (capabilities) and how
 
 ## Scope questions (phase 1)
 
-- What is the trigger: growth, cost pressure, new strategy, a merger, a new leader, recurring friction?
-- What is fixed and what is open (legal entities, sites, leadership positions)?
-- Who decides on the target design, and how is the works council or employee representation involved?
-- How confidential is the work? Reorganisation maps touch people's jobs; keep the repository private.
+These questions are in the init question catalog for this occasion; `mme_next_questions` returns them and `mme_progress` tracks them.
+
+- `q-init-reorganisation-trigger`: What is the trigger: growth, cost pressure, new strategy, a merger, a new leader, recurring friction?
+- `q-init-reorganisation-fixed-vs-open`: What is fixed and what is open (legal entities, sites, leadership positions)?
+- `q-init-reorganisation-decision-makers`: Who decides on the target design, and how is the works council or employee representation involved?
+- `q-init-reorganisation-confidentiality`: How confidential is the work?
 
 ## Facets in depth
 

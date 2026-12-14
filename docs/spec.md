@@ -46,6 +46,16 @@ organisation:                    # required
   size: "about 240 employees"    # free text
   country: AT                    # ISO 3166-1 alpha-2, optional
   website: https://example.com   # optional
+  markets: [AT, HU]              # optional: countries/markets, for multi-country organisations
+  source: "Company profile 2026" # optional: where size and markets come from
+  confidence: high               # optional: low | medium | high
+engagement:                      # optional, filled in phase init
+  sponsor: CEO                   # role that commissioned the map
+  decisions: [Where to apply AI first]   # decisions the map has to inform
+  deadline: 2027-03-31
+  scope: { included: [SouthGate Inc. (AT)], excluded: [Hungarian subsidiary] }
+  confirmers: [CEO, Head of Logistics]   # roles who may confirm or approve
+  interviewees: [Head of Sales]
 occasion: ai-adoption            # id from catalogs/occasions.yaml, default "baseline"
 language: en                     # language of names and descriptions
 description: Why this map exists, in one or two sentences.
@@ -332,8 +342,8 @@ Name `mapmyenterprise`, transport stdio. One server works on one model folder (r
 
 | Tool | Input (main fields) | Result |
 | --- | --- | --- |
-| `mme_init` | `organisation` {name, industry?, size?, country?, website?}, `occasion?`, `name?`, `language?`, `catalogs?` | Creates `mme.yaml` and `elements/`; refuses if `mme.yaml` exists unless `overwrite: true` |
-| `mme_status` | – | Manifest, counts per type and status, coverage per facet, top 10 gaps, phase progress, suggested next phase |
+| `mme_init` | `organisation` {name, industry?, size?, country?, website?, markets?, source?, confidence?}, `engagement?`, `occasion?`, `name?`, `language?`, `catalogs?` | Creates `mme.yaml` and `elements/` with init `in_progress`; refuses if `mme.yaml` exists unless `overwrite: true` |
+| `mme_status` | – | Manifest, counts per type and status, coverage per facet, top 10 gaps, phase progress, suggested next phase, playbook; `initialised: false` (not an error) in a folder without a map |
 | `mme_upsert` | `elements`: list of partial elements (id required; type and name required when creating) ; `merge?` (default true) | Created/updated ids, per-element errors. Missing provenance defaults to `{status: proposed, confidence: medium, by: agent, source: "agent"}` |
 | `mme_get` | `id` | Element plus incoming relations |
 | `mme_search` | `type?` (string or list), `status?`, `text?`, `parent?`, `tag?`, `limit?` (50) | Matching elements (id, type, name, status, confidence, parent) |
@@ -346,8 +356,8 @@ Name `mapmyenterprise`, transport stdio. One server works on one model folder (r
 | `mme_gaps` | `codes?`, `facet?`, `severity?` | Gaps `{code, severity, element, message}` and coverage per facet |
 | `mme_impact` | `id`, `depth?` (3) | Elements reachable through relations and hierarchy, upstream and downstream, grouped by type |
 | `mme_next_questions` | `phase?` (default: current phase), `limit?` (5) | Open questions for the phase filtered by occasion depth, answered list and `skip_if_exists` |
-| `mme_progress` | `phase?`, `phase_status?`, `answered?` (question ids), `note?` | Updated progress |
-| `mme_catalog` | `action`: `list` / `show` / `apply`; `catalog?`; `include?` (L1 ids); `max_level?` (default 2) | List or tree; apply creates capabilities as `proposed` with `source: "catalog:<id>@<version>"` and `catalog_ref`, skipping existing ids |
+| `mme_progress` | `phase?`, `phase_status?`, `answered?` (question ids), `note?`, `engagement?`, `organisation?` | Updated progress, engagement and organisation facts |
+| `mme_catalog` | `action`: `list` / `show` / `apply` / `playbook`; `catalog?` (catalog or playbook id); `include?` (L1 ids); `max_level?` (default 2) | List or tree; apply creates capabilities as `proposed` with `source: "catalog:<id>@<version>"` and `catalog_ref`, skipping existing ids; playbook returns the occasion's playbook as Markdown |
 | `mme_import` | `type` (default `application`), `csv` (text) or `path`, `mapping?` {column: field}, `dry_run?` (true) | Plan or result: create / update (matched by id, name or alias, case- and punctuation-insensitive) / skip |
 | `mme_export` | `formats` (list of `markdown`, `context`, `archimate`, `csv`, `mermaid`, `html`, or `all`), `out?` (default `<model>/exports`) | Written file paths |
 

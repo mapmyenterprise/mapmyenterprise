@@ -41,6 +41,15 @@ const provenanceShape = z
   })
   .describe('Provenance. Required in spirit: always pass a concrete source.');
 
+const engagementInput = z.object({
+  sponsor: z.string().optional().describe('Role that commissioned the map'),
+  decisions: z.array(z.string()).optional().describe('Decisions the map has to inform'),
+  deadline: z.string().optional().describe('ISO date'),
+  scope: z.object({ included: z.array(z.string()).optional(), excluded: z.array(z.string()).optional() }).optional(),
+  confirmers: z.array(z.string()).optional().describe('Roles who may confirm or approve'),
+  interviewees: z.array(z.string()).optional().describe('Roles to interview'),
+});
+
 const relationShape = z.object({
   type: z.enum(RELATION_TYPES),
   target: z.string().describe('Target element id'),
@@ -104,9 +113,13 @@ export function toolDefinitions(dir: () => string) {
           name: z.string(),
           industry: z.string().optional().describe('Free text or a capability catalog id such as manufacturing, wholesale-distribution, professional-services'),
           size: z.string().optional().describe('e.g. "about 240 employees, EUR 80m revenue"'),
-          country: z.string().optional().describe('ISO 3166-1 alpha-2, e.g. AT'),
+          country: z.string().optional().describe('ISO 3166-1 alpha-2 of the head office, e.g. AT'),
           website: z.string().optional(),
+          markets: z.array(z.string()).optional().describe('Countries or markets the organisation operates in, if more than one'),
+          source: z.string().optional().describe('Where size and markets come from (document, date)'),
+          confidence: z.enum(['low', 'medium', 'high']).optional(),
         }),
+        engagement: engagementInput.optional().describe('Sponsor, decisions, deadline, scope, confirmers and interviewees, as far as known'),
         occasion: z.string().optional().describe('baseline | nis2-dora | ai-adoption | erp-replacement | m-and-a | reorganisation'),
         name: z.string().optional().describe('Map name, default "<organisation> Enterprise Map"'),
         language: z.string().optional().describe('Language of names and descriptions, default en'),
@@ -287,12 +300,17 @@ export function toolDefinitions(dir: () => string) {
     {
       name: 'mme_progress',
       title: 'Record progress',
-      description: 'Record progress in mme.yaml: set a phase status (not_started | in_progress | done | skipped), mark question ids answered, add a log note (decisions, scope limits). Progress lives in the repo so any session can resume.',
+      description: 'Record progress in mme.yaml: set a phase status (not_started | in_progress | done | skipped), mark question ids answered, add a log note, and record engagement facts (sponsor, decisions, deadline, scope included/excluded, confirmers, interviewees) or organisation facts with source. Progress lives in the repo so any session can resume. Set init to done only when sponsor, decisions and scope are recorded.',
       input: {
         phase: z.enum(PHASES).optional(),
         phase_status: z.enum(PHASE_STATUSES).optional().describe('Default in_progress when phase is given'),
         answered: z.array(z.string()).optional().describe('Question ids answered'),
         note: z.string().optional(),
+        engagement: engagementInput.optional().describe('Merge engagement facts into mme.yaml as they become known (sponsor, decisions, deadline, scope, confirmers, interviewees)'),
+        organisation: z
+          .object({ industry: z.string().optional(), size: z.string().optional(), country: z.string().optional(), website: z.string().optional(), markets: z.array(z.string()).optional(), source: z.string().optional(), confidence: z.enum(['low', 'medium', 'high']).optional() })
+          .optional()
+          .describe('Update organisation facts (with source and confidence)'),
       },
       handler: (a) => updateProgress(dir(), a as Parameters<typeof updateProgress>[1]),
     },

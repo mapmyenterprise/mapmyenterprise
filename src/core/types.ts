@@ -190,6 +190,15 @@ export interface Element {
   [field: string]: unknown;
 }
 
+export interface Engagement {
+  sponsor?: string;
+  decisions?: string[];
+  deadline?: string;
+  scope?: { included?: string[]; excluded?: string[] };
+  confirmers?: string[];
+  interviewees?: string[];
+}
+
 export interface Manifest {
   mme: string;
   name: string;
@@ -199,7 +208,11 @@ export interface Manifest {
     size?: string;
     country?: string;
     website?: string;
+    markets?: string[];
+    source?: string;
+    confidence?: Confidence;
   };
+  engagement?: Engagement;
   occasion?: string;
   language?: string;
   description?: string;

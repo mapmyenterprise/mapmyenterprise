@@ -80,3 +80,125 @@ questions:
     creates: []
     depth: light
     occasions: [all]
+
+  # Occasion-specific scope questions (referenced by the playbooks)
+  - id: q-init-ai-adoption-trigger
+    text: "What triggered the interest in AI: cost pressure, growth, competition, skills shortage, a board request?"
+    why: "The trigger sets which goals and capabilities to examine first."
+    creates: []
+    depth: light
+    occasions: [ai-adoption]
+  - id: q-init-ai-adoption-tools-in-use
+    text: "Are there AI tools in use already, officially or unofficially?"
+    why: "Shadow AI shows real demand and real data-protection risk."
+    creates: []
+    depth: light
+    occasions: [ai-adoption]
+  - id: q-init-ai-adoption-rules
+    text: "Are there rules for using AI tools (policy, approved services, data that must not leave the company)?"
+    why: "Rules decide which use cases are feasible and how the survey itself may use AI."
+    creates: []
+    depth: light
+    occasions: [ai-adoption]
+  - id: q-init-ai-adoption-owner
+    text: "Who will own AI use cases and their results (role)?"
+    why: "Use cases without a business owner stall after the pilot."
+    creates: []
+    depth: light
+    occasions: [ai-adoption]
+  - id: q-init-erp-replacement-trigger
+    text: "What triggers the change: end of support, growth, acquisition, cloud strategy, dissatisfaction?"
+    why: "The trigger defines the success criteria of the selection."
+    creates: []
+    depth: light
+    occasions: [erp-replacement]
+  - id: q-init-erp-replacement-decision-status
+    text: "Is the decision open (replace, upgrade, consolidate) or already made?"
+    why: "An open decision needs options; a made one needs scope and migration."
+    creates: []
+    depth: light
+    occasions: [erp-replacement]
+  - id: q-init-erp-replacement-scope
+    text: "Which entities, sites and business areas will run on the ERP?"
+    why: "Defines which capabilities and processes the map must cover in depth."
+    creates: []
+    depth: light
+    occasions: [erp-replacement]
+  - id: q-init-erp-replacement-timeline
+    text: "What is the timeline: selection, contract, go-live?"
+    why: "Sets the depth the map can reach before each decision point."
+    creates: []
+    depth: light
+    occasions: [erp-replacement]
+  - id: q-init-m-and-a-rationale
+    text: "Which entities are combined, and what is the deal rationale (market access, capabilities, scale, technology)?"
+    why: "The rationale tells which capabilities matter most in the combination."
+    creates: []
+    depth: light
+    occasions: [m-and-a]
+  - id: q-init-m-and-a-confidentiality
+    text: "What is confidential, and who may see the map?"
+    why: "Deal information needs a private repository and limited access."
+    creates: []
+    depth: light
+    occasions: [m-and-a]
+  - id: q-init-m-and-a-integration-principles
+    text: "What are the integration principles: absorb, merge as equals, keep separate (holding model)?"
+    why: "The principle decides which overlaps must be resolved."
+    creates: []
+    depth: light
+    occasions: [m-and-a]
+  - id: q-init-m-and-a-decision-points
+    text: "What are the decision points: signing, closing, day one, first 100 days?"
+    why: "Each decision point needs a different depth of the map."
+    creates: []
+    depth: light
+    occasions: [m-and-a]
+  - id: q-init-nis2-dora-applicability
+    text: "Has the organisation already established whether it falls under NIS2 (sector, size) or DORA (financial entity or ICT provider to one)?"
+    why: "If not, record it as an open legal question; the map does not answer it."
+    creates: []
+    depth: light
+    occasions: [nis2-dora]
+  - id: q-init-nis2-dora-entities
+    text: "Which legal entities and sites are in scope?"
+    why: "Scope determines which services and suppliers must be mapped."
+    creates: []
+    depth: light
+    occasions: [nis2-dora]
+  - id: q-init-nis2-dora-responsibility
+    text: "Who is responsible for information security, and who for the regulatory topic overall (role)?"
+    why: "These roles confirm critical services and own the follow-up."
+    creates: []
+    depth: light
+    occasions: [nis2-dora]
+  - id: q-init-nis2-dora-existing-docs
+    text: "Are there existing risk registers, business impact analyses, continuity plans or ISO 27001 documents?"
+    why: "They are the best sources for critical services and dependencies."
+    creates: []
+    depth: light
+    occasions: [nis2-dora]
+  - id: q-init-reorganisation-trigger
+    text: "What is the trigger: growth, cost pressure, new strategy, a merger, a new leader, recurring friction?"
+    why: "The trigger defines what the target design has to fix."
+    creates: []
+    depth: light
+    occasions: [reorganisation]
+  - id: q-init-reorganisation-fixed-vs-open
+    text: "What is fixed and what is open (legal entities, sites, leadership positions)?"
+    why: "Separates constraints from design options."
+    creates: []
+    depth: light
+    occasions: [reorganisation]
+  - id: q-init-reorganisation-decision-makers
+    text: "Who decides on the target design, and how is the works council or employee representation involved?"
+    why: "Determines who confirms the map and how early to involve representatives."
+    creates: []
+    depth: light
+    occasions: [reorganisation]
+  - id: q-init-reorganisation-confidentiality
+    text: "How confidential is the work?"
+    why: "Reorganisation maps touch people's jobs; the repository must stay private."
+    creates: []
+    depth: light
+    occasions: [reorganisation]

@@ -59,8 +59,20 @@ Phase 1 (init). Create a new enterprise map in the model folder: writes mme.yaml
 | `organisation.name` | string | yes |  |
 | `organisation.industry` | string |  | Free text or a capability catalog id such as manufacturing, wholesale-distribution, professional-services |
 | `organisation.size` | string |  | e.g. "about 240 employees, EUR 80m revenue" |
-| `organisation.country` | string |  | ISO 3166-1 alpha-2, e.g. AT |
+| `organisation.country` | string |  | ISO 3166-1 alpha-2 of the head office, e.g. AT |
 | `organisation.website` | string |  |  |
+| `organisation.markets` | string[] |  | Countries or markets the organisation operates in, if more than one |
+| `organisation.source` | string |  | Where size and markets come from (document, date) |
+| `organisation.confidence` | `low` \| `medium` \| `high` |  |  |
+| `engagement` | object |  | Sponsor, decisions, deadline, scope, confirmers and interviewees, as far as known |
+| `engagement.sponsor` | string |  | Role that commissioned the map |
+| `engagement.decisions` | string[] |  | Decisions the map has to inform |
+| `engagement.deadline` | string |  | ISO date |
+| `engagement.scope` | object |  |  |
+| `engagement.scope.included` | string[] |  |  |
+| `engagement.scope.excluded` | string[] |  |  |
+| `engagement.confirmers` | string[] |  | Roles who may confirm or approve |
+| `engagement.interviewees` | string[] |  | Roles to interview |
 | `occasion` | string |  | baseline \| nis2-dora \| ai-adoption \| erp-replacement \| m-and-a \| reorganisation |
 | `name` | string |  | Map name, default "<organisation> Enterprise Map" |
 | `language` | string |  | Language of names and descriptions, default en |
@@ -267,7 +279,7 @@ The guided survey: returns the open questions of a phase from the question catal
 
 **Record progress**
 
-Record progress in mme.yaml: set a phase status (not_started | in_progress | done | skipped), mark question ids answered, add a log note (decisions, scope limits). Progress lives in the repo so any session can resume.
+Record progress in mme.yaml: set a phase status (not_started | in_progress | done | skipped), mark question ids answered, add a log note, and record engagement facts (sponsor, decisions, deadline, scope included/excluded, confirmers, interviewees) or organisation facts with source. Progress lives in the repo so any session can resume. Set init to done only when sponsor, decisions and scope are recorded.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -275,6 +287,23 @@ Record progress in mme.yaml: set a phase status (not_started | in_progress | don
 | `phase_status` | `not_started` \| `in_progress` \| `done` \| `skipped` |  | Default in_progress when phase is given |
 | `answered` | string[] |  | Question ids answered |
 | `note` | string |  |  |
+| `engagement` | object |  | Merge engagement facts into mme.yaml as they become known (sponsor, decisions, deadline, scope, confirmers, interviewees) |
+| `engagement.sponsor` | string |  | Role that commissioned the map |
+| `engagement.decisions` | string[] |  | Decisions the map has to inform |
+| `engagement.deadline` | string |  | ISO date |
+| `engagement.scope` | object |  |  |
+| `engagement.scope.included` | string[] |  |  |
+| `engagement.scope.excluded` | string[] |  |  |
+| `engagement.confirmers` | string[] |  | Roles who may confirm or approve |
+| `engagement.interviewees` | string[] |  | Roles to interview |
+| `organisation` | object |  | Update organisation facts (with source and confidence) |
+| `organisation.industry` | string |  |  |
+| `organisation.size` | string |  |  |
+| `organisation.country` | string |  |  |
+| `organisation.website` | string |  |  |
+| `organisation.markets` | string[] |  |  |
+| `organisation.source` | string |  |  |
+| `organisation.confidence` | `low` \| `medium` \| `high` |  |  |
 
 ### mme_catalog
 

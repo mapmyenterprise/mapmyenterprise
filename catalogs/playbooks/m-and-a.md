@@ -20,10 +20,12 @@ Understand a target or a newly combined organisation fast: what it offers, what 
 
 ## Scope questions (phase 1)
 
-- Which entities are combined, and what is the deal rationale (market access, capabilities, scale, technology)?
-- What is confidential, and who may see the map? Use a private repository and limit access.
-- What are the integration principles: absorb, merge as equals, keep separate (holding model)?
-- What are the decision points: signing, closing, day one, first 100 days?
+These questions are in the init question catalog for this occasion; `mme_next_questions` returns them and `mme_progress` tracks them.
+
+- `q-init-m-and-a-rationale`: Which entities are combined, and what is the deal rationale (market access, capabilities, scale, technology)?
+- `q-init-m-and-a-confidentiality`: What is confidential, and who may see the map?
+- `q-init-m-and-a-integration-principles`: What are the integration principles: absorb, merge as equals, keep separate (holding model)?
+- `q-init-m-and-a-decision-points`: What are the decision points: signing, closing, day one, first 100 days?
 
 ## Facets in depth
 

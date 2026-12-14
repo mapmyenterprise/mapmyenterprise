@@ -5,7 +5,7 @@ import { checkElementStandalone, validateModel } from './validate.ts';
 import { isRelationAllowed } from './schema.ts';
 import { computeCoverage, computeGaps, currentPhase } from './analysis.ts';
 import { getCapabilityCatalog, listCapabilityCatalogs, listPlaybooks, playbookForOccasion, resolveCatalog } from './catalogs.ts';
-import type { AccessMode, Element, ElementType, Manifest, Model, Phase, PhaseStatus, Problem, Provenance, Relation, RelationType, Status } from './types.ts';
+import type { AccessMode, Confidence, Element, ElementType, Engagement, Manifest, Model, Phase, PhaseStatus, Problem, Provenance, Relation, RelationType, Status } from './types.ts';
 import { ACCESS_MODES, ELEMENT_TYPES, MME_VERSION, PHASES, RELATION_TYPES, STATUSES, isElementType, today, typeFromId } from './types.ts';
 
 export class MmeError extends Error {}
@@ -37,7 +37,8 @@ export function defaultProvenance(p?: Partial<Provenance>, by: 'agent' | 'human'
 // ---------------- init ----------------
 
 export interface InitInput {
-  organisation: { name: string; industry?: string; size?: string; country?: string; website?: string };
+  organisation: { name: string; industry?: string; size?: string; country?: string; website?: string; markets?: string[]; source?: string; confidence?: Confidence };
+  engagement?: Engagement;
   occasion?: string;
   name?: string;
   language?: string;
@@ -59,7 +60,9 @@ export function initModel(dir: string, input: InitInput) {
     return ids;
   })();
   const org: Manifest['organisation'] = { name: input.organisation.name };
-  for (const k of ['industry', 'size', 'country', 'website'] as const) if (input.organisation[k]) org[k] = input.organisation[k];
+  for (const k of ['industry', 'size', 'country', 'website', 'source'] as const) if (input.organisation[k]) org[k] = input.organisation[k];
+  if (input.organisation.markets?.length) org.markets = input.organisation.markets;
+  if (input.organisation.confidence) org.confidence = input.organisation.confidence;
   const manifest: Manifest = {
     mme: MME_VERSION,
     name: input.name ?? `${input.organisation.name} Enterprise Map`,
@@ -67,8 +70,10 @@ export function initModel(dir: string, input: InitInput) {
     occasion: input.occasion ?? 'baseline',
     language: input.language ?? 'en',
     ...(input.description ? { description: input.description } : {}),
+    ...(input.engagement ? { engagement: cleanEngagement(input.engagement) } : {}),
     catalogs,
-    progress: { phases: { init: input.occasion ? 'done' : 'in_progress' }, answered_questions: [], log: [] },
+    // init stays in progress until sponsor, scope and decisions are recorded and the user agrees (mme_progress).
+    progress: { phases: { init: 'in_progress' }, answered_questions: [], log: [] },
     created: today(),
     updated: today(),
   };
@@ -76,7 +81,26 @@ export function initModel(dir: string, input: InitInput) {
   writeManifest(model, manifest);
   const gi = join(dir, '.gitignore');
   if (!existsSync(gi)) writeFileSync(gi, 'exports/\n');
-  return { dir, manifest, next: 'Run phase "research": read public sources and create proposals with mme_upsert (status proposed, with source). Then use mme_next_questions.' };
+  return {
+    dir,
+    manifest,
+    next: 'Record sponsor, decisions, scope and deadline (mme_progress engagement), read the playbook (mme_catalog action playbook), answer the open init questions (mme_next_questions), then set init to done with mme_progress and continue with phase "research".',
+  };
+}
+
+function cleanEngagement(e: Engagement): Engagement {
+  const out: Engagement = {};
+  if (e.sponsor) out.sponsor = e.sponsor;
+  if (e.decisions?.length) out.decisions = [...e.decisions];
+  if (e.deadline) out.deadline = e.deadline;
+  if (e.scope && (e.scope.included?.length || e.scope.excluded?.length)) {
+    out.scope = {};
+    if (e.scope.included?.length) out.scope.included = [...e.scope.included];
+    if (e.scope.excluded?.length) out.scope.excluded = [...e.scope.excluded];
+  }
+  if (e.confirmers?.length) out.confirmers = [...e.confirmers];
+  if (e.interviewees?.length) out.interviewees = [...e.interviewees];
+  return out;
 }
 
 // ---------------- upsert ----------------
@@ -372,9 +396,19 @@ export function assessCapabilities(dir: string, list: AssessInput[]) {
 
 // ---------------- progress ----------------
 
-export function updateProgress(dir: string, input: { phase?: Phase; phase_status?: PhaseStatus; answered?: string[]; note?: string }) {
+export function updateProgress(
+  dir: string,
+  input: { phase?: Phase; phase_status?: PhaseStatus; answered?: string[]; note?: string; engagement?: Engagement; organisation?: Partial<Manifest['organisation']> },
+) {
   const model = requireModel(dir);
   const m = model.manifest!;
+  if (input.engagement) m.engagement = cleanEngagement({ ...(m.engagement ?? {}), ...input.engagement, scope: { ...(m.engagement?.scope ?? {}), ...(input.engagement.scope ?? {}) } });
+  if (input.organisation) {
+    for (const [k, v] of Object.entries(input.organisation)) {
+      if (v === undefined || v === null || v === '' || k === 'name') continue;
+      (m.organisation as Record<string, unknown>)[k] = v;
+    }
+  }
   m.progress ??= {};
   m.progress.phases ??= {};
   m.progress.answered_questions ??= [];
@@ -385,7 +419,7 @@ export function updateProgress(dir: string, input: { phase?: Phase; phase_status
   for (const q of input.answered ?? []) if (!m.progress.answered_questions.includes(q)) m.progress.answered_questions.push(q);
   if (input.note) (m.progress.log ??= []).push({ at: today(), note: input.note });
   writeManifest(model, m);
-  return { progress: m.progress, current_phase: currentPhase(model) };
+  return { progress: m.progress, engagement: m.engagement ?? null, organisation: m.organisation, current_phase: currentPhase(model) };
 }
 
 // ---------------- status ----------------

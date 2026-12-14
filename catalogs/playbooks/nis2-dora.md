@@ -17,10 +17,12 @@ A map that shows, for every critical or important service of the organisation, w
 
 ## Scope questions (phase 1)
 
-- Has the organisation already established whether it falls under NIS2 (sector, size) or DORA (financial entity or ICT provider to one)? If not, note it as an open legal question; do not answer it in the map.
-- Which legal entities and sites are in scope?
-- Who is responsible for information security, and who for the regulatory topic overall (role)?
-- Are there existing risk registers, business impact analyses, continuity plans or ISO 27001 documents? Use them as sources.
+These questions are in the init question catalog for this occasion; `mme_next_questions` returns them and `mme_progress` tracks them.
+
+- `q-init-nis2-dora-applicability`: Has the organisation already established whether it falls under NIS2 (sector, size) or DORA (financial entity or ICT provider to one)?
+- `q-init-nis2-dora-entities`: Which legal entities and sites are in scope?
+- `q-init-nis2-dora-responsibility`: Who is responsible for information security, and who for the regulatory topic overall (role)?
+- `q-init-nis2-dora-existing-docs`: Are there existing risk registers, business impact analyses, continuity plans or ISO 27001 documents?
 
 ## Facets in depth
 

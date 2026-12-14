@@ -172,7 +172,10 @@ test('questions: occasion, depth, skip_if_exists and answered', async () => {
   let q = nextQuestions(loadModel(dir), 'identity', 10);
   const ids = q.questions.map((x) => x.id);
   assert.deepEqual(ids, ['q-identity-goals'], JSON.stringify(q)); // purpose exists, deep and nis2 filtered
+  assert.equal(currentPhase(loadModel(dir)), 'init', 'init stays in progress after mme_init');
+  ops.updateProgress(dir, { phase: 'init', phase_status: 'done', engagement: { sponsor: 'CEO', decisions: ['Where to apply AI first'], scope: { included: ['Austrian entity'] } } });
   ops.updateProgress(dir, { answered: ['q-identity-goals'], phase: 'research', phase_status: 'done' });
+  assert.equal(loadModel(dir).manifest?.engagement?.sponsor, 'CEO');
   q = nextQuestions(loadModel(dir), 'identity', 10);
   assert.equal(q.questions.length, 0);
   assert.equal(currentPhase(loadModel(dir)), 'identity');
