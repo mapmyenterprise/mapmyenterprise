@@ -4,7 +4,7 @@ Run `mme_export` (or `npx -y mapmyenterprise export --format all`). Default fold
 
 | Format | File(s) | For whom | Use it to |
 | --- | --- | --- | --- |
-| `html` | `viewer/index.html` | Management, workshop participants | **Map Viewer**: capability map with heatmaps (maturity, importance, criticality, gap, application coverage, status), applications, data, value streams, gaps. One file, no internet needed, print as poster (A3/A1 landscape) |
+| `html` | `exports/viewer/index.html` | Management, workshop participants | **Map Viewer**: capability map with heatmaps (maturity, importance, criticality, gap, application coverage, status), applications, data, value streams, gaps. One file, no internet needed, print as poster (A3/A1 landscape) |
 | `markdown` | `report.md` | Sponsor, steering committee, wiki | Readable report: summary, coverage, one section per facet, gaps |
 | `context` | `context/enterprise-context.md`, `context/enterprise-context.json` | Other AI agents, developers, chatbot builders | **AI context pack**: compact description of the organisation (purpose, customers, capabilities, systems, data, owners) to give other agents company context |
 | `archimate` | `archimate/model.xml` | Enterprise architects | Open Group Exchange Format file that opens in Archi and other modelling tools (ArchiMate®), with a capability-map view |
@@ -13,7 +13,7 @@ Run `mme_export` (or `npx -y mapmyenterprise export --format all`). Default fold
 
 ## Handover package after the review phase
 
-1. **Map poster** (`viewer/index.html`, printed or as PDF): the capability map coloured by gap (importance − maturity), with high-criticality capabilities marked. This is the single page management remembers.
+1. **Map poster** (`exports/viewer/index.html`, printed or as PDF): the capability map coloured by gap (importance − maturity), with high-criticality capabilities marked. This is the single page management remembers.
 2. **Report** (`report.md`): what was mapped, coverage, top findings, open points, sources.
 3. **Findings list**: the 5–10 most important gaps from `mme_gaps` in plain language, each with a suggested owner and next step.
 4. **AI context pack** (`context/`): for the IT lead or whoever builds internal agents and assistants. Explain that it can be given to any agent as background, and that it should be regenerated after each map update.

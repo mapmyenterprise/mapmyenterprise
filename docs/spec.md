@@ -267,7 +267,7 @@ Coverage per facet is a score from 0 to 100, the mean of three parts:
 
 1. **Presence**: 100 if the facet has at least the minimum number of elements for the occasion's depth (`light` 1, `standard` 3, `deep` 5), else proportional.
 2. **Confirmation**: share of the facet's elements with status `confirmed` or `approved`.
-3. **Connection**: share of the facet's elements that pass all connection checks that apply to them (G01–G04, G06, G07, G09–G11). The capabilities facet also reports `assessed`, the share of capabilities without `G05`; assessment is not part of the score.
+3. **Connection**: share of the facet's elements that pass all connection checks that apply to them (G01–G04, G06, G07, G09–G11). The capabilities facet also reports `assessed`, the share of capabilities with an importance score, and `maturity_missing`, the number with importance 3 or more but no maturity; assessment is not part of the score.
 
 A connection gap lowers coverage only once the model holds an element type that could close it (G01: application or technology; G02, G04: org unit, role or partner; G03: application; G07, G10: capability), so an early phase is not marked down for work planned in a later one; the gap is still reported. Each facet also reports `connection_gaps`: the gap codes and counts that lower its connection part (for example `{ G03: 14 }` when no information object has a master system yet). Facets with depth `none` for the occasion are excluded. The overall score is the mean of included facets, rounded to an integer. Each facet and the whole map also report a `draft` score, the mean of presence and connection without confirmation: it shows how far the agent's part is, for example after an unattended run.
 

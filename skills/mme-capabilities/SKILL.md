@@ -44,7 +44,7 @@ The capability map is the anchor of the whole model: a stable picture of what th
 5. **Link to identity.** Call `mme_link`:
    - `cap-… contributes_to goal-…` for the 1–3 goals each important capability serves.
    - `cap-… enables prod-…` / `chan-…` / `seg-…` where a capability directly makes an offering possible.
-6. **Show the heatmap.** Call `mme_export` with `formats: ["html"]` and point the user to `viewer/index.html` (heatmap "gap"). Highlight capabilities flagged `G13` by `mme_gaps` (important, critical, weak).
+6. **Show the heatmap.** Call `mme_export` with `formats: ["html"]` and point the user to `exports/viewer/index.html` (heatmap "gap"). Highlight capabilities flagged `G13` by `mme_gaps` (important, critical, weak).
 7. **Record progress.** `mme_progress` with answered questions, a note on decisions (merged, renamed, out-of-scope capabilities), `phase: "capabilities"`, `phase_status: "done"` (unattended mode: `"ready_for_review"` when only confirmation by people is missing).
 
 ## Good proposals look like

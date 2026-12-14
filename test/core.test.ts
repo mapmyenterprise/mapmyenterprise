@@ -367,7 +367,8 @@ test('review: caveat when G13 cannot fire; capabilities report assessed apart fr
   const model = loadModel(dir);
   assert.match(gapCaveats(model)[0] ?? '', /G13 \(high gap\) cannot be evaluated for 1 of 1/);
   const cov = computeCoverage(model).facets.capabilities!;
-  assert.equal(cov.assessed, 0);
+  assert.equal(cov.assessed, 100, 'importance counts as assessed');
+  assert.equal(cov.maturity_missing, 1);
   assert.equal(cov.connection_gaps.G05, undefined, 'G05 is not a connection gap');
 });
 

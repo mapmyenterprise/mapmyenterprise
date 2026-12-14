@@ -156,7 +156,8 @@ export function upsertElements(dir: string, inputs: ElementInput[], opts: { merg
       }
       el.provenance = { ...defaultProvenance(existing.provenance, opts.by), ...(input.provenance ?? {}), updated: today() };
       if (!input.provenance?.by) el.provenance.by = opts.by ?? 'agent';
-      const contentChanged = Object.keys(input).some((k) => !['id', 'type', 'relations', 'provenance'].includes(k));
+      // Structure (parent, level, tags) is not a new fact and needs no new source.
+      const contentChanged = Object.keys(input).some((k) => !['id', 'type', 'relations', 'provenance', 'parent', 'level', 'tags'].includes(k));
       if (contentChanged && !input.provenance?.source) {
         (res.notes ??= []).push(`${input.id}: fields changed but provenance.source was not given, so the old source "${existing.provenance?.source ?? ''}" was kept. Pass the source of the new facts.`);
       }

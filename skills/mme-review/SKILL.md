@@ -40,7 +40,7 @@ Facets: all, plus **change** (`initiative`).
 
    Approve per facet or for the whole map, never silently. Unreviewed elements stay `confirmed` or `proposed`.
 6. **Export.** Call `mme_export` with `formats: ["all"]`. Hand over as described in `../mapmyenterprise/references/outputs.md`:
-   - **Map poster**: `viewer/index.html`, gap heatmap, printed A3/A1 or as PDF.
+   - **Map poster**: `exports/viewer/index.html`, gap heatmap, printed A3/A1 or as PDF.
    - **Report**: `report.md` with findings and coverage.
    - **AI context pack**: `context/enterprise-context.md` and `.json` for teams building internal agents.
    - **Exchange file**: `archimate/model.xml` for architects (opens in Archi).
