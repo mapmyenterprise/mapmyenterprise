@@ -370,3 +370,17 @@ test('review: caveat when G13 cannot fire; capabilities report assessed apart fr
   assert.equal(cov.assessed, 0);
   assert.equal(cov.connection_gaps.G05, undefined, 'G05 is not a connection gap');
 });
+
+test('init rejects an engagement deadline that is not a date; log uses local time', () => {
+  const dir = tempDir();
+  assert.throws(
+    () => ops.initModel(dir, { organisation: { name: 'Deadline test' }, occasion: 'ai-adoption', engagement: { deadline: 'unknown' } }),
+    /mme\.yaml was not changed: .*deadline/,
+  );
+  assert.equal(existsSync(join(dir, 'mme.yaml')), false);
+  ops.initModel(dir, { organisation: { name: 'Deadline test' }, occasion: 'ai-adoption', engagement: { deadline: '2027-03-31' } });
+  ops.updateProgress(dir, { note: 'local time' });
+  const d = new Date();
+  const local = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  assert.ok(String(loadModel(dir).manifest?.progress?.log?.at(-1)?.at).startsWith(local));
+});

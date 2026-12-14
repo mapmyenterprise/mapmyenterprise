@@ -6,7 +6,7 @@ import { isRelationAllowed } from './schema.ts';
 import { computeCoverage, computeGaps, currentPhase } from './analysis.ts';
 import { getCapabilityCatalog, listCapabilityCatalogs, listPlaybooks, playbookForOccasion, resolveCatalog } from './catalogs.ts';
 import type { AccessMode, Confidence, Element, ElementType, Engagement, Manifest, Model, Phase, PhaseStatus, Problem, Provenance, Relation, RelationType, Status } from './types.ts';
-import { ACCESS_MODES, ELEMENT_TYPES, MME_VERSION, PHASES, RELATION_TYPES, STATUSES, isElementType, today, typeFromId } from './types.ts';
+import { ACCESS_MODES, ELEMENT_TYPES, MME_VERSION, PHASES, RELATION_TYPES, STATUSES, isElementType, nowStamp, today, typeFromId } from './types.ts';
 
 export class MmeError extends Error {}
 
@@ -499,7 +499,7 @@ export function updateProgress(
     for (const q of m.progress.answered_questions) delete m.progress.partly_answered[q];
     if (!Object.keys(m.progress.partly_answered).length) delete m.progress.partly_answered;
   }
-  if (input.note) (m.progress.log ??= []).push({ at: new Date().toISOString().slice(0, 16).replace('T', ' '), note: input.note });
+  if (input.note) (m.progress.log ??= []).push({ at: nowStamp(), note: input.note });
   writeManifest(model, m);
   const log = m.progress.log ?? [];
   return {

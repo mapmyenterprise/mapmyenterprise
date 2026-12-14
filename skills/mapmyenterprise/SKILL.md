@@ -83,7 +83,7 @@ The **occasion** (`baseline`, `nis2-dora`, `ai-adoption`, `erp-replacement`, `m-
 Use it when the user says nobody can answer during the run (desk research, batch or headless runs, overnight), or when the session is not interactive:
 
 - Keep every element and relation `proposed`. Never confirm or approve.
-- Instead of asking, append each question to `open-questions.md` in the model folder: grouped by phase, addressed to a role, with one line on why it matters. Number questions with a phase prefix so later phases do not clash: INIT-1, RES-1, ID-1, CAP-1, ORG-1, APP-1, INF-1, VS-1, REV-1. Mark a question answered (`mme_progress`) only when a source answers it; when a source answers it in part, use `partly_answered` with what is still missing.
+- Instead of asking, append each question to `open-questions.md` in the model folder: grouped by phase, addressed to a role, with one line on why it matters. Number questions with a phase prefix so later phases do not clash: INIT-1, RES-1, ID-1, CAP-1, ORG-1, APP-1, INF-1, VS-1, REV-1. Mark a question answered (`mme_progress`) only when a source answers it; when a source answers it in part, use `partly_answered`, an object from question id to what is still missing: `{ "q-init-scope": "Boundary with the franchisor" }`.
 - Assess only with stated evidence and `confidence: low`; otherwise leave maturity and importance at 0 and add the question.
 - Never add placeholder relations to silence gap checks. An unconnected element is honest; a guessed link is not.
 - Save a short note per key source in `sources/` (URL, date, the facts used, in your own words).

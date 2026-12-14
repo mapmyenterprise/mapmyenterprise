@@ -253,8 +253,18 @@ export interface Model {
   loadProblems: Problem[];
 }
 
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Today's date in local time (YYYY-MM-DD): the date the person running the survey sees. */
 export function today(): string {
-  return new Date().toISOString().slice(0, 10);
+  const d = new Date();
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** Local date and time (YYYY-MM-DD HH:MM) for progress log entries. */
+export function nowStamp(): string {
+  const d = new Date();
+  return `${today()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
 export function isElementType(t: unknown): t is ElementType {

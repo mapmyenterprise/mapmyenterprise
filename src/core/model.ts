@@ -105,8 +105,15 @@ export function removeElement(model: Model, id: string): void {
   model.files.delete(id);
 }
 
+export class ManifestError extends Error {}
+
 export function writeManifest(model: Model, manifest: Manifest): void {
   manifest.updated = today();
+  // Never write a manifest that the next load would reject (E009).
+  const errs = validateManifestSchema(JSON.parse(JSON.stringify(manifest)));
+  if (errs.length) {
+    throw new ManifestError(`mme.yaml was not changed: ${errs.join('; ')}. Leave unknown values out and record them as open questions (for example engagement.deadline must be an ISO date YYYY-MM-DD).`);
+  }
   writeFileSync(manifestPath(model.dir), manifestToYaml(manifest));
   model.manifest = manifest;
 }

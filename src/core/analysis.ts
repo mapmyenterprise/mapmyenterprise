@@ -307,6 +307,7 @@ function matchesSkip(model: Model, cond: Record<string, unknown> | undefined): b
 
 export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
   const p = phase ?? currentPhase(model);
+  const note = model.manifest ? undefined : 'No map yet (no mme.yaml): questions are filtered for the occasion "baseline" until mme_init records the real occasion.';
   const occasion = model.manifest?.occasion ?? 'baseline';
   const depth = occasionDepth(model);
   const facets = PHASE_FACETS[p];
@@ -347,6 +348,7 @@ export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
       ...(partly[q.id] ? { still_missing: partly[q.id] } : {}),
     })),
     playbook: playbookForOccasion(model),
+    ...(note ? { note } : {}),
     hint:
       open.length === 0
         ? `No open questions for phase ${p}. Review the gaps (mme_gaps) and mark the phase done with mme_progress.`
