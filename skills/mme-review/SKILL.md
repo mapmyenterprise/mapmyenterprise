@@ -22,6 +22,7 @@ Facets: all, plus **change** (`initiative`).
 
 ## Procedure
 
+0. **Open questions first.** If `open-questions.md` exists (from an unattended run), go through it with the people it names before the confirmation round, and record answers with `mme_upsert`, `mme_confirm` and `mme_progress`.
 1. **Validate.** Call `mme_validate`. Fix every error before anything else. Look at warnings and fix the cheap ones (duplicates, unknown owners).
 2. **Gaps and coverage.** Call `mme_gaps` and `mme_status`. Build a short findings list:
    - Coverage per facet vs. the occasion's depth (what is good enough, what is thin).

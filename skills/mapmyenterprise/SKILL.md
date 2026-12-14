@@ -78,6 +78,20 @@ The **occasion** (`baseline`, `nis2-dora`, `ai-adoption`, `erp-replacement`, `m-
 - **Roles, not names.** Store roles (`role-head-of-logistics`), not named people. If a person's name is needed as owner, use the role. See `references/interviewing.md` for GDPR hygiene.
 - **Language.** Talk in the user's language. Write element names and descriptions in the language set in `mme.yaml` (`language`), default English.
 
+## Unattended mode (nobody available to answer)
+
+Use it when the user says nobody can answer during the run (desk research, batch or headless runs, overnight), or when the session is not interactive:
+
+- Keep every element and relation `proposed`. Never confirm or approve.
+- Instead of asking, append each question to `open-questions.md` in the model folder: grouped by phase, addressed to a role, with one line on why it matters. Mark a question answered (`mme_progress`) only when a source answers it.
+- Assess only with stated evidence and `confidence: low`; otherwise leave maturity and importance at 0 and add the question.
+- Never add placeholder relations to silence gap checks. An unconnected element is honest; a guessed link is not.
+- Save a short note per key source in `sources/` (URL, date, the facts used, in your own words).
+- Leave a phase `in_progress` if something only a person can settle is missing (for example the sponsor in init), say why in the progress note, and continue.
+- End each phase with a summary: what changed, the sources, the new open questions.
+
+Afterwards, an interactive `/mapmyenterprise review` works through `open-questions.md` with the right people and confirms in batches.
+
 ## MCP tools you will use
 
 | Tool | Use it to |

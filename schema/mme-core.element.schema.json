@@ -59,7 +59,7 @@
     },
     "owner": {
       "type": "string",
-      "description": "Role or element id (role-…, org-…) accountable for the element"
+      "description": "Role or element id (role-\u2026, org-\u2026) accountable for the element"
     },
     "lifecycle": {
       "enum": [
@@ -453,7 +453,7 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 5,
-          "description": "Strategic importance: 0 = not assessed, 1 commodity … 5 differentiating"
+          "description": "Strategic importance: 0 = not assessed, 1 commodity \u2026 5 differentiating"
         },
         "criticality": {
           "enum": [
@@ -483,7 +483,7 @@
         },
         "kpi": {
           "type": "string",
-          "description": "Measure, e.g. \"On-time delivery ≥ 98 %\""
+          "description": "Measure, e.g. \"On-time delivery \u2265 98 %\""
         },
         "horizon": {
           "type": "string",
@@ -500,7 +500,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 3,
-          "description": "1–3; a child is parent level + 1"
+          "description": "1\u20133; a child is parent level + 1"
         },
         "assessment": {
           "$ref": "#/$defs/assessment"
@@ -530,7 +530,7 @@
             },
             "additionalProperties": false
           },
-          "description": "3–7 stages recommended"
+          "description": "3\u20137 stages recommended"
         },
         "trigger": {
           "type": "string",
@@ -733,13 +733,13 @@
         },
         "start": {
           "type": "string",
-          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-          "description": "Start date"
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+          "description": "Start date: YYYY, YYYY-MM or YYYY-MM-DD"
         },
         "end": {
           "type": "string",
-          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-          "description": "End date"
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+          "description": "End date: YYYY, YYYY-MM or YYYY-MM-DD"
         }
       }
     }

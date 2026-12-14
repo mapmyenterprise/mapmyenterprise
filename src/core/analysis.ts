@@ -94,7 +94,7 @@ export function computeGaps(model: Model): Gap[] {
     if (prov.status === 'proposed' && prov.confidence === 'low') add('G12', 'warning', el, `"${el.name}" is proposed with low confidence; verify or remove.`);
     const isPurpose = el.type === 'goal' && ((el.kind as string) ?? 'goal') === 'purpose';
     const hasAny = (el.relations?.length ?? 0) > 0 || (incoming.get(el.id)?.length ?? 0) > 0 || !!el.parent || (children.get(el.id)?.length ?? 0) > 0;
-    if (!hasAny && !isPurpose) add('G11', 'warning', el, `"${el.name}" is not connected to anything (orphan).`);
+    if (!hasAny && !isPurpose) add('G11', 'info', el, `"${el.name}" is not connected to anything (orphan).`);
   }
   const sevRank = { error: 0, warning: 1, info: 2 } as const;
   return gaps.sort((a, b) => sevRank[a.severity] - sevRank[b.severity] || a.code.localeCompare(b.code) || a.element.localeCompare(b.element));
@@ -110,6 +110,8 @@ export interface FacetCoverage {
   presence: number;
   confirmation: number;
   connection: number;
+  /** Gap codes (with counts) that lower the connection part, e.g. { G03: 14 } */
+  connection_gaps: Record<string, number>;
 }
 
 export interface Coverage {
@@ -134,7 +136,11 @@ export function computeCoverage(model: Model, gaps: Gap[] = computeGaps(model)):
     const confirmation = n ? (confirmed / n) * 100 : 0;
     const connection = n ? (els.filter((e) => !failing.has(e.id)).length / n) * 100 : 0;
     const score = Math.round((presence + confirmation + connection) / 3);
-    facets[f] = { score, elements: n, confirmed, depth: d, presence: Math.round(presence), confirmation: Math.round(confirmation), connection: Math.round(connection) };
+    // Which gap checks pull the connection part down, so the score explains itself.
+    const ids = new Set(els.map((e) => e.id));
+    const open: Record<string, number> = {};
+    for (const g of gaps) if (CONNECTION_CODES.has(g.code) && g.element && ids.has(g.element)) open[g.code] = (open[g.code] ?? 0) + 1;
+    facets[f] = { score, elements: n, confirmed, depth: d, presence: Math.round(presence), confirmation: Math.round(confirmation), connection: Math.round(connection), connection_gaps: open };
     scores.push(score);
   }
   const overall = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;

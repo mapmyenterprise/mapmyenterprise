@@ -246,7 +246,7 @@ Warnings: `W001` duplicate relation, `W002` element name used by two elements of
 | `G08` | info | Element still `proposed` |
 | `G09` | info | Application without `disposition` or `lifecycle` |
 | `G10` | info | Product without an enabling capability |
-| `G11` | warning | Element without any relation, parent or child (orphan); goals of kind `purpose` excepted |
+| `G11` | info | Element without any relation, parent or child (orphan); goals of kind `purpose` excepted. Never add placeholder relations to silence it |
 | `G12` | warning | `proposed` element with `confidence: low` |
 | `G13` | warning | High gap: capability with importance − maturity ≥ 2 and criticality `high` |
 
@@ -260,7 +260,7 @@ Coverage per facet is a score from 0 to 100, the mean of three parts:
 2. **Confirmation**: share of the facet's elements with status `confirmed` or `approved`.
 3. **Connection**: share of the facet's elements that pass all gap checks that apply to them (G01–G07, G09–G11).
 
-Facets with depth `none` for the occasion are excluded. The overall score is the mean of included facets, rounded to an integer.
+Each facet also reports `connection_gaps`: the gap codes and counts that lower its connection part (for example `{ G03: 14 }` when no information object has a master system yet). Facets with depth `none` for the occasion are excluded. The overall score is the mean of included facets, rounded to an integer.
 
 ## 7. Method: phases
 

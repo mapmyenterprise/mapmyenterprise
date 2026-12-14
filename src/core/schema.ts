@@ -28,7 +28,22 @@ function ajv(): Ajv2020 {
 export function validateElementSchema(obj: unknown): string[] {
   if (!elementValidator) elementValidator = ajv().compile(elementSchema());
   if (elementValidator(obj)) return [];
-  return formatErrors(elementValidator.errors);
+  // With unevaluatedProperties, one invalid type-specific value makes every field of that type look
+  // "unknown". Drop those follow-up errors for fields the type actually defines.
+  const known = knownFields((obj as { type?: unknown } | null)?.type);
+  const errors = (elementValidator.errors ?? []).filter((e) => {
+    if (e.keyword !== 'unevaluatedProperties' || (e.instancePath && e.instancePath !== '')) return true;
+    const prop = (e.params as { unevaluatedProperty?: string }).unevaluatedProperty;
+    return !(prop && known.has(prop));
+  });
+  return formatErrors(errors);
+}
+
+function knownFields(type: unknown): Set<string> {
+  const schema = elementSchema() as { properties?: Record<string, unknown>; $defs?: Record<string, { properties?: Record<string, unknown> }> };
+  const fields = new Set(Object.keys(schema.properties ?? {}));
+  if (typeof type === 'string') for (const k of Object.keys(schema.$defs?.[type]?.properties ?? {})) fields.add(k);
+  return fields;
 }
 
 export function validateManifestSchema(obj: unknown): string[] {
