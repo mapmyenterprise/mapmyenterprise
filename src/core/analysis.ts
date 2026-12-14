@@ -11,7 +11,7 @@ export interface Gap extends Problem {
 }
 
 /** Gap codes that count for the "connection" part of coverage (spec §6.2). */
-const CONNECTION_CODES = new Set(['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G09', 'G10', 'G11']);
+const CONNECTION_CODES = new Set(['G01', 'G02', 'G03', 'G04', 'G06', 'G07', 'G09', 'G10', 'G11']);
 
 /**
  * Element types that close a connection gap. Until the model holds at least one of them, the gap is
@@ -131,6 +131,18 @@ export function computeGaps(model: Model): Gap[] {
 
 // ---------------- coverage ----------------
 
+/** Checks that cannot find anything yet because the data they need is missing. */
+export function gapCaveats(model: Model): string[] {
+  const caps = [...model.elements.values()].filter((e) => e.type === 'capability');
+  const important = caps.filter((e) => (e.assessment?.importance ?? 0) >= 3);
+  const blind = important.filter((e) => !e.assessment?.maturity || !e.assessment?.criticality);
+  const out: string[] = [];
+  if (caps.length && blind.length) {
+    out.push(`G13 (high gap) cannot be evaluated for ${blind.length} of ${important.length} capabilities with importance 3 or more: maturity or criticality is missing. An empty G13 list does not mean there are no weak, critical capabilities.`);
+  }
+  return out;
+}
+
 export interface FacetCoverage {
   score: number;
   elements: number;
@@ -141,6 +153,8 @@ export interface FacetCoverage {
   connection: number;
   /** Gap codes (with counts) that lower the connection part, e.g. { G03: 14 } */
   connection_gaps: Record<string, number>;
+  /** Capabilities only: share without G05 (assessed as far as the method asks). */
+  assessed?: number;
 }
 
 export interface Coverage {
@@ -176,6 +190,11 @@ export function computeCoverage(model: Model, gaps: Gap[] = computeGaps(model)):
     const open: Record<string, number> = {};
     for (const g of gaps) if (counts(g.code) && g.element && ids.has(g.element)) open[g.code] = (open[g.code] ?? 0) + 1;
     facets[f] = { score, elements: n, confirmed, depth: d, presence: Math.round(presence), confirmation: Math.round(confirmation), connection: Math.round(connection), connection_gaps: open };
+    if (f === 'capabilities') {
+      // Assessment is reported next to the score, not inside "connection".
+      const caps = els.filter((e) => e.type === 'capability');
+      facets[f]!.assessed = caps.length ? Math.round((caps.filter((e) => !gaps.some((g) => g.code === 'G05' && g.element === e.id)).length / caps.length) * 100) : 0;
+    }
     scores.push(score);
   }
   const overall = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
@@ -298,14 +317,14 @@ export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
   const partly = model.manifest?.progress?.partly_answered ?? {};
   const all = loadQuestions(p, model);
   const open: Question[] = [];
-  let skippedKnown = 0;
+  const skippedIds: string[] = [];
   for (const q of all) {
     if (answered.has(q.id)) continue;
     const occ = q.occasions ?? ['all'];
     if (!occ.includes('all') && !occ.includes(occasion)) continue;
     if (depthRank(q.depth ?? 'light') > depthRank(phaseDepth)) continue;
     if (matchesSkip(model, q.skip_if_exists)) {
-      skippedKnown++;
+      skippedIds.push(q.id);
       continue;
     }
     open.push(q);
@@ -316,7 +335,8 @@ export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
     depth: phaseDepth,
     total_in_catalog: all.length,
     answered: all.filter((q) => answered.has(q.id)).length,
-    skipped_already_known: skippedKnown,
+    skipped_already_known: skippedIds.length,
+    skipped_ids: skippedIds,
     open_count: open.length,
     questions: open.slice(0, limit).map((q) => ({
       id: q.id,

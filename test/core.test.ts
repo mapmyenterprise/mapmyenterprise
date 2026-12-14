@@ -9,7 +9,7 @@ process.env.MME_CATALOGS_DIR = FIXTURE_CATALOGS;
 const { loadModel } = await import('../src/core/model.ts');
 const { validateModel } = await import('../src/core/validate.ts');
 const { validateElementSchema } = await import('../src/core/schema.ts');
-const { computeGaps, computeCoverage, computeImpact, nextQuestions, currentPhase } = await import('../src/core/analysis.ts');
+const { computeGaps, computeCoverage, computeImpact, nextQuestions, currentPhase, gapCaveats } = await import('../src/core/analysis.ts');
 const ops = await import('../src/core/ops.ts');
 const { importTable, parseCsv } = await import('../src/core/importer.ts');
 const { resolveCatalog, checkCatalogs } = await import('../src/core/catalogs.ts');
@@ -357,4 +357,16 @@ test('relations: mme_link writes proposed provenance; confirm can include relati
   rel = loadModel(dir).elements.get('vs-order-to-cash')!.relations![0];
   assert.equal(rel.provenance?.status, 'confirmed');
   assert.equal(rel.provenance?.confidence, 'medium');
+});
+
+test('review: caveat when G13 cannot fire; capabilities report assessed apart from connection', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Caveat test' }, occasion: 'baseline' });
+  ops.upsertElements(dir, [{ id: 'cap-pricing', type: 'capability', name: 'Pricing', provenance: { source: 'test' } }]);
+  ops.assessCapabilities(dir, [{ id: 'cap-pricing', importance: 5 }]);
+  const model = loadModel(dir);
+  assert.match(gapCaveats(model)[0] ?? '', /G13 \(high gap\) cannot be evaluated for 1 of 1/);
+  const cov = computeCoverage(model).facets.capabilities!;
+  assert.equal(cov.assessed, 0);
+  assert.equal(cov.connection_gaps.G05, undefined, 'G05 is not a connection gap');
 });

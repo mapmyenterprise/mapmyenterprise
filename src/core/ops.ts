@@ -140,7 +140,10 @@ export function upsertElements(dir: string, inputs: ElementInput[], opts: { merg
           const rels = [...(el.relations ?? [])];
           for (const r of v as Relation[]) {
             const i = rels.findIndex((x) => x.type === r.type && x.target === r.target);
-            if (i < 0) rels.push(r);
+            if (i < 0) {
+              const prov = newRelationProvenance(r, existing, opts.by);
+              rels.push(prov ? { ...r, provenance: prov } : r);
+            }
             else if ((rels[i].mode ?? '') !== (r.mode ?? '')) rels[i] = { ...rels[i], ...r, provenance: { ...(rels[i].provenance ?? {}), ...(r.provenance ?? {}) } };
           }
           el.relations = rels;
@@ -167,6 +170,10 @@ export function upsertElements(dir: string, inputs: ElementInput[], opts: { merg
         continue;
       }
       el = { ...(input as unknown as Element), type, provenance: defaultProvenance(input.provenance, opts.by) };
+      if (Array.isArray(el.relations)) el.relations = el.relations.map((r) => {
+        const prov = newRelationProvenance(r, el, opts.by);
+        return prov ? { ...r, provenance: prov } : r;
+      });
       for (const [k, v] of Object.entries(el)) if (v === null || v === undefined) delete el[k];
       if (type === 'capability' && el.level === undefined) {
         const parent = el.parent ? model.elements.get(el.parent) : undefined;
@@ -301,6 +308,19 @@ export interface LinkInput {
   provenance?: Partial<Provenance>;
 }
 
+/**
+ * Provenance for a new relation. Given provenance gets the defaults status proposed, by and updated.
+ * Without provenance the relation inherits from its element, unless the element is no longer proposed:
+ * then the relation is marked proposed, so it does not inherit a confirmation it never had.
+ */
+function newRelationProvenance(r: { provenance?: Partial<Provenance> }, owner: Element | undefined, by: 'agent' | 'human' = 'agent'): Partial<Provenance> | undefined {
+  const ownerStatus = owner?.provenance?.status ?? 'proposed';
+  if (!r.provenance || !Object.keys(r.provenance).length) {
+    return ownerStatus === 'proposed' ? undefined : { status: 'proposed', by, updated: today() };
+  }
+  return { status: 'proposed', by, ...r.provenance, updated: r.provenance.updated ?? today() };
+}
+
 export function linkElements(dir: string, links: LinkInput[]) {
   const model = requireModel(dir);
   const added: LinkInput[] = [];
@@ -333,8 +353,8 @@ export function linkElements(dir: string, links: LinkInput[]) {
     const rel: Relation = { type: l.type, target: l.target };
     if (l.mode) rel.mode = l.mode;
     if (l.description) rel.description = l.description;
-    // A new relation is proposed by its author unless stated otherwise: it must not inherit "confirmed" from its source element.
-    rel.provenance = { status: 'proposed', by: 'agent', ...(l.provenance ?? {}), updated: l.provenance?.updated ?? today() };
+    const prov = newRelationProvenance(l, s);
+    if (prov) rel.provenance = prov;
     s.relations = [...rels, rel];
     touched.add(s.id);
     added.push(l);

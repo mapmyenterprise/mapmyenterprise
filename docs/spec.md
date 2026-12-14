@@ -166,7 +166,7 @@ provenance:
 - `confirmed`: a knowledgeable person confirmed it (in an interview or review).
 - `approved`: released by the model owner for use in decisions and exports.
 
-Relations may carry their own `provenance` (same shape, all fields optional). Missing fields are inherited from the source element's provenance. `mme_link` always writes `status` (default `proposed`), `by` (default `agent`) and `updated`, so a new relation never inherits `confirmed` from its element.
+Relations may carry their own `provenance` (same shape, all fields optional). Missing fields are inherited from the source element's provenance. When a relation is given partial provenance, the tools fill in `status` (default `proposed`), `by` and `updated`. A relation added to an element that is no longer `proposed` is written with `status: proposed`, so it never inherits a confirmation it did not get.
 
 ### 3.5 Capability assessment
 
@@ -266,7 +266,7 @@ Coverage per facet is a score from 0 to 100, the mean of three parts:
 
 1. **Presence**: 100 if the facet has at least the minimum number of elements for the occasion's depth (`light` 1, `standard` 3, `deep` 5), else proportional.
 2. **Confirmation**: share of the facet's elements with status `confirmed` or `approved`.
-3. **Connection**: share of the facet's elements that pass all gap checks that apply to them (G01–G07, G09–G11).
+3. **Connection**: share of the facet's elements that pass all connection checks that apply to them (G01–G04, G06, G07, G09–G11). The capabilities facet also reports `assessed`, the share of capabilities without `G05`; assessment is not part of the score.
 
 A connection gap lowers coverage only once the model holds an element type that could close it (G01: application or technology; G02, G04: org unit, role or partner; G03: application; G07, G10: capability), so an early phase is not marked down for work planned in a later one; the gap is still reported. Each facet also reports `connection_gaps`: the gap codes and counts that lower its connection part (for example `{ G03: 14 }` when no information object has a master system yet). Facets with depth `none` for the occasion are excluded. The overall score is the mean of included facets, rounded to an integer.
 
@@ -361,9 +361,9 @@ Name `mapmyenterprise`, transport stdio. One server works on one model folder (r
 | `mme_confirm` | `ids`, `status` (`confirmed` or `approved` or `proposed`), `source?`, `confidence?`, `include_relations?` (also set the status on the outgoing relations) | Updated ids (sets `by: human`, `updated: today`; a new `source` is appended to the existing one with ` \| ` so the history stays; `low` confidence is raised to `medium` unless a confidence is given) |
 | `mme_assess` | `assessments`: list of {id, maturity?, importance?, criticality?, note?} | Updated capability ids |
 | `mme_validate` | – | `{ valid, errors[], warnings[] }` |
-| `mme_gaps` | `codes?`, `facet?`, `severity?` | Gaps `{code, severity, element, message}` and coverage per facet |
+| `mme_gaps` | `codes?`, `facet?`, `severity?` | Gaps `{code, severity, element, message}`, coverage per facet, and `caveats` for checks that cannot be evaluated yet (for example G13 without maturity or criticality) |
 | `mme_impact` | `id`, `depth?` (3) | Elements reachable through relations and hierarchy, upstream and downstream, grouped by type |
-| `mme_next_questions` | `phase?` (default: current phase), `limit?` (5) | Open questions for the phase filtered by occasion depth, answered list and `skip_if_exists` |
+| `mme_next_questions` | `phase?` (default: current phase), `limit?` (5) | Open questions for the phase filtered by occasion depth, answered list and `skip_if_exists` (`skipped_ids` names the skipped ones); partly answered questions carry `still_missing` |
 | `mme_progress` | `phase?`, `phase_status?`, `answered?` (question ids), `partly_answered?` (id → what is missing), `note?`, `engagement?`, `organisation?` | Updated progress, engagement and organisation facts |
 | `mme_catalog` | `action`: `list` / `show` / `apply` / `playbook`; `catalog?` (catalog or playbook id); `include?` (L1 ids); `max_level?` (default 2) | List or tree; apply creates capabilities as `proposed`, `confidence: low` (a template is not evidence) with `source: "catalog:<id>@<version>"` and `catalog_ref`, skipping existing ids; playbook returns the occasion's playbook as Markdown |
 | `mme_import` | `type` (default `application`), `csv` (text) or `path`, `mapping?` {column: field}, `dry_run?` (true) | Plan or result: create / update (matched by id, name or alias, case- and punctuation-insensitive) / skip |

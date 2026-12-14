@@ -7,7 +7,7 @@ import { loadModel } from '../core/model.ts';
 import { packageVersion, skillsDir } from '../core/paths.ts';
 import { elementSchema, allowedRelationsSummary } from '../core/schema.ts';
 import { validateModel } from '../core/validate.ts';
-import { computeCoverage, computeGaps, computeImpact, nextQuestions } from '../core/analysis.ts';
+import { computeCoverage, computeGaps, computeImpact, gapCaveats, nextQuestions } from '../core/analysis.ts';
 import {
   assessCapabilities, catalogAction, confirmElements, deleteElements, getElement, initModel, linkElements,
   modelStatus, searchElements, unlinkElements, updateProgress, upsertElements,
@@ -277,7 +277,8 @@ export function toolDefinitions(dir: () => string) {
         const counts: Record<string, number> = {};
         for (const g of gaps) counts[g.code] = (counts[g.code] ?? 0) + 1;
         const limit = (a.limit as number | undefined) ?? 100;
-        return { coverage, counts, total: gaps.length, gaps: gaps.slice(0, limit) };
+        const caveats = gapCaveats(model);
+        return { coverage, counts, total: gaps.length, ...(caveats.length ? { caveats } : {}), gaps: gaps.slice(0, limit) };
       },
     },
     {
