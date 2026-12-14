@@ -27,7 +27,7 @@ The capability map is the anchor of the whole model: a stable picture of what th
    ```
 
    Then the industry catalog (e.g. `wholesale-distribution`), which attaches extra capabilities under existing ones. Existing ids are skipped, so research proposals stay.
-2. **Tailor before the workshop.** Use what research found to pre-trim: remove L1s that clearly do not apply (a pure trader has no product development in the manufacturing sense), rename to the organisation's words where it helps, add clearly missing ones. Aim for 8–15 L1 and 40–80 L2 in total for a mid-sized company.
+2. **Tailor before the workshop.** Use what research found to pre-trim: remove L1s that clearly do not apply (a pure trader has no product development in the manufacturing sense), rename to the organisation's words where it helps, add clearly missing ones. Aim for 8–15 L1 and 40–80 L2 in total for a mid-sized company. For a large group, keep the same L1 count and 60–120 L2, and go to L3 only for the areas the occasion focuses on. Catalog capabilities arrive with `confidence: low`; raise it when a source or a person shows the organisation actually has the capability.
 3. **Workshop part 1: shape (one L1 at a time).** Show each L1 with its L2s as a confirmation batch. Ask: "Is this something you do? Is anything missing? Is anything here really two things, or two things really one?" Write changes with `mme_upsert` (renames keep the id), `mme_delete` for rejected ones, new ones with `by: human`. Then `mme_confirm`.
    - Add L3 only where the occasion needs detail (e.g. NIS2 critical areas, ERP scope) or where a capability is clearly too coarse to assess.
    - Keep names as noun phrases ("Route Planning"), never departments ("Logistics department") or systems ("SAP").
@@ -40,7 +40,7 @@ The capability map is the anchor of the whole model: a stable picture of what th
    ] }
    ```
 
-   If time is short, assess importance for all and maturity only for importance ≥ 4.
+   If time is short, assess importance for all and maturity for importance ≥ 3 (`G05` then stays quiet on the rest). Give each assessment its own `confidence` and `source`: a score derived from public sources is `confidence: low`, a workshop result `medium` or `high`.
 5. **Link to identity.** Call `mme_link`:
    - `cap-… contributes_to goal-…` for the 1–3 goals each important capability serves.
    - `cap-… enables prod-…` / `chan-…` / `seg-…` where a capability directly makes an offering possible.
@@ -56,7 +56,7 @@ The capability map is the anchor of the whole model: a stable picture of what th
 ## Done when
 
 - Every L1 confirmed, kept or removed by the management team.
-- L2 importance assessed for all, maturity for at least the important ones (G05 only on unimportant capabilities).
+- L2 importance assessed for all, maturity for those with importance 3 or more (no `G05` left on L2).
 - Important capabilities contribute to at least one goal; products have an enabling capability (G10 clear or explained).
 - The user has seen the heatmap and the top 5 gaps.
 

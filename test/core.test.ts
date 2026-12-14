@@ -258,3 +258,27 @@ test('ready_for_review counts as finished for the next phase; content updates wi
   assert.match(String(last?.at), /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
   assert.ok(log.length >= 0);
 });
+
+test('assessment: importance first, own confidence; coverage does not penalise later phases', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Phase test' }, occasion: 'baseline' });
+  ops.upsertElements(dir, [
+    { id: 'cap-sales', type: 'capability', name: 'Sales', provenance: { source: 'test' } },
+    { id: 'cap-sales-quoting', type: 'capability', name: 'Quoting', parent: 'cap-sales', provenance: { source: 'test' } },
+    { id: 'cap-sales-pricing', type: 'capability', name: 'Pricing', parent: 'cap-sales', provenance: { source: 'test' } },
+  ]);
+  ops.assessCapabilities(dir, [
+    { id: 'cap-sales-quoting', importance: 2, confidence: 'low', source: 'annual report' },
+    { id: 'cap-sales-pricing', importance: 5 },
+  ]);
+  const model = loadModel(dir);
+  assert.equal(model.elements.get('cap-sales-quoting')?.assessment?.confidence, 'low');
+  const g05 = computeGaps(model).filter((g) => g.code === 'G05').map((g) => g.element).sort();
+  assert.deepEqual(g05, ['cap-sales', 'cap-sales-pricing'], 'importance 2 needs no maturity; importance 5 does');
+  // No applications or org units yet: G01 and G04 are reported but do not lower capability coverage.
+  const gaps = computeGaps(model);
+  assert.ok(gaps.some((g) => g.code === 'G01'));
+  const cov = computeCoverage(model, gaps).facets.capabilities;
+  assert.ok(cov && cov.connection > 0, JSON.stringify(cov));
+  assert.equal(cov?.connection_gaps.G01, undefined);
+});

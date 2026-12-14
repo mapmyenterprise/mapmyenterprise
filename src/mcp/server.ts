@@ -76,7 +76,7 @@ const elementInput = z
   })
   .catchall(z.unknown())
   .describe(
-    'Partial element. Type-specific fields: goal{kind: purpose|goal|outcome, kpi, horizon}; capability{level, assessment{maturity 0-5, importance 0-5, criticality none|low|medium|high, note}}; value_stream{stages[{name, description}], trigger, value}; process{kind: core|management|support}; customer_segment{kind: b2b|b2c|public|internal}; product{kind: product|service|digital}; channel{kind: digital|physical|personal|partner}; org_unit{kind: legal_entity|division|department|team|location, headcount}; partner{kind: supplier|service_provider|alliance|regulator|other}; information_object{classification: public|internal|confidential|secret, personal_data}; application{vendor, product_name, hosting: on_premise|private_cloud|public_cloud|saas|hybrid, disposition: tolerate|invest|migrate|eliminate, users, annual_cost}; technology{kind, vendor, version}; initiative{kind: project|programme|epic, state: idea|planned|running|done|stopped, start, end}. Custom data goes into "extra". Set a field to null to remove it.',
+    'Partial element. Type-specific fields: goal{kind: purpose|goal|outcome, kpi, horizon}; capability{level, assessment{maturity 0-5, importance 0-5, criticality none|low|medium|high, note, confidence, source}}; value_stream{stages[{name, description}], trigger, value}; process{kind: core|management|support}; customer_segment{kind: b2b|b2c|public|internal}; product{kind: product|service|digital}; channel{kind: digital|physical|personal|partner}; org_unit{kind: legal_entity|division|department|team|location, headcount}; partner{kind: supplier|service_provider|alliance|regulator|other}; information_object{classification: public|internal|confidential|secret, personal_data}; application{vendor, product_name, hosting: on_premise|private_cloud|public_cloud|saas|hybrid, disposition: tolerate|invest|migrate|eliminate, users, annual_cost}; technology{kind, vendor, version}; initiative{kind: project|programme|epic, state: idea|planned|running|done|stopped, start, end}. Custom data goes into "extra". Set a field to null to remove it.',
   );
 
 function ok(data: unknown) {
@@ -142,7 +142,7 @@ export function toolDefinitions(dir: () => string) {
       name: 'mme_upsert',
       title: 'Create or update elements',
       description:
-        `Create or update one or many elements (batch). New elements default to provenance {status: proposed, confidence: medium, by: agent}; ALWAYS pass provenance.source (document, page, interview, date). Existing elements are merged field by field (relations are added, not replaced) unless merge is false. Returns created/updated ids, rejected elements with reasons, and validation problems for the touched elements. ${METHOD_RULES}`,
+        `Create or update one or many elements (batch). New elements default to provenance {status: proposed, confidence: medium, by: agent}; ALWAYS pass provenance.source (document, page, interview, date). Existing elements are merged field by field: relations are added; assessment, provenance and extra are merged key by key; other fields, including arrays such as tags, are replaced. merge false replaces the whole element. Returns created/updated ids, rejected elements with reasons, and validation problems for the touched elements. ${METHOD_RULES}`,
       input: {
         elements: z.array(elementInput).min(1).describe('Elements to create or update'),
         merge: z.boolean().optional().describe('Default true. false replaces the whole element'),
@@ -226,7 +226,7 @@ export function toolDefinitions(dir: () => string) {
       name: 'mme_assess',
       title: 'Assess capabilities',
       description:
-        'Set the assessment of capabilities (batch): maturity 1-5 (1 initial, 2 repeatable, 3 defined, 4 managed, 5 optimised; 0 = not assessed), strategic importance 1-5 (1 commodity ... 5 differentiating), criticality none|low|medium|high, and a short note why. Gap = importance - maturity.',
+        'Set the assessment of capabilities (batch): maturity 1-5 (1 initial, 2 repeatable, 3 defined, 4 managed, 5 optimised; 0 = not assessed), strategic importance 1-5 (1 commodity ... 5 differentiating), criticality none|low|medium|high, a short note why, and the confidence and source of the assessment itself. Gap = importance - maturity. Importance alone is a valid first pass; maturity is expected where importance is 3 or more.',
       input: {
         assessments: z
           .array(
@@ -236,6 +236,8 @@ export function toolDefinitions(dir: () => string) {
               importance: z.number().int().min(0).max(5).optional(),
               criticality: z.enum(CRITICALITIES).optional(),
               note: z.string().optional(),
+              confidence: z.enum(['low', 'medium', 'high']).optional().describe('Confidence in this assessment; use low for scores inferred from public sources'),
+              source: z.string().optional().describe('Basis: workshop, interview or document'),
             }),
           )
           .min(1),

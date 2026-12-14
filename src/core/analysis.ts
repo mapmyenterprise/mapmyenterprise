@@ -13,6 +13,19 @@ export interface Gap extends Problem {
 /** Gap codes that count for the "connection" part of coverage (spec §6.2). */
 const CONNECTION_CODES = new Set(['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G09', 'G10', 'G11']);
 
+/**
+ * Element types that close a connection gap. Until the model holds at least one of them, the gap is
+ * reported but does not lower coverage, so earlier phases are not marked down for later ones.
+ */
+const CLOSED_BY: Record<string, ElementType[]> = {
+  G01: ['application', 'technology'],
+  G02: ['org_unit', 'role', 'partner'],
+  G03: ['application'],
+  G04: ['org_unit', 'role', 'partner'],
+  G07: ['capability'],
+  G10: ['capability'],
+};
+
 export function computeGaps(model: Model): Gap[] {
   const gaps: Gap[] = [];
   const els = model.elements;
@@ -49,7 +62,8 @@ export function computeGaps(model: Model): Gap[] {
           if (!owned) add('G04', 'warning', el, `Level-1 capability "${el.name}" has no responsible org unit, role or partner.`);
         }
         const a = el.assessment ?? {};
-        if (!a.maturity || !a.importance) add('G05', 'info', el, `Capability "${el.name}" is not assessed (maturity and importance 1–5).`);
+        if (!a.importance) add('G05', 'info', el, `Capability "${el.name}" is not assessed (importance 1–5, then maturity where importance is 3 or more).`);
+        else if (!a.maturity && a.importance >= 3) add('G05', 'info', el, `Capability "${el.name}" has importance ${a.importance} but no maturity.`);
         if (a.maturity && a.importance && a.importance - a.maturity >= 2 && a.criticality === 'high') {
           add('G13', 'warning', el, `High gap: "${el.name}" importance ${a.importance}, maturity ${a.maturity}, criticality high.`);
         }
@@ -91,7 +105,8 @@ export function computeGaps(model: Model): Gap[] {
       }
     }
     if (prov.status === 'proposed') add('G08', 'info', el, `"${el.name}" is still proposed (not confirmed by a human).`);
-    if (prov.status === 'proposed' && prov.confidence === 'low') add('G12', 'warning', el, `"${el.name}" is proposed with low confidence; verify or remove.`);
+    const fromCatalog = typeof prov.source === 'string' && prov.source.startsWith('catalog:');
+    if (prov.status === 'proposed' && prov.confidence === 'low' && !fromCatalog) add('G12', 'warning', el, `"${el.name}" is proposed with low confidence; verify or remove.`);
     const isPurpose = el.type === 'goal' && ((el.kind as string) ?? 'goal') === 'purpose';
     const hasAny = (el.relations?.length ?? 0) > 0 || (incoming.get(el.id)?.length ?? 0) > 0 || !!el.parent || (children.get(el.id)?.length ?? 0) > 0;
     if (!hasAny && !isPurpose) add('G11', 'info', el, `"${el.name}" is not connected to anything (orphan).`);
@@ -123,7 +138,13 @@ const MIN_ELEMENTS: Record<Depth, number> = { none: 0, light: 1, standard: 3, de
 
 export function computeCoverage(model: Model, gaps: Gap[] = computeGaps(model)): Coverage {
   const depth = occasionDepth(model);
-  const failing = new Set(gaps.filter((g) => CONNECTION_CODES.has(g.code)).map((g) => g.element));
+  const present = new Set([...model.elements.values()].map((e) => e.type));
+  const counts = (code: string) => {
+    if (!CONNECTION_CODES.has(code)) return false;
+    const closers = CLOSED_BY[code];
+    return !closers || closers.some((t) => present.has(t));
+  };
+  const failing = new Set(gaps.filter((g) => counts(g.code)).map((g) => g.element));
   const facets: Partial<Record<Facet, FacetCoverage>> = {};
   const scores: number[] = [];
   for (const f of FACETS) {
@@ -139,7 +160,7 @@ export function computeCoverage(model: Model, gaps: Gap[] = computeGaps(model)):
     // Which gap checks pull the connection part down, so the score explains itself.
     const ids = new Set(els.map((e) => e.id));
     const open: Record<string, number> = {};
-    for (const g of gaps) if (CONNECTION_CODES.has(g.code) && g.element && ids.has(g.element)) open[g.code] = (open[g.code] ?? 0) + 1;
+    for (const g of gaps) if (counts(g.code) && g.element && ids.has(g.element)) open[g.code] = (open[g.code] ?? 0) + 1;
     facets[f] = { score, elements: n, confirmed, depth: d, presence: Math.round(presence), confirmation: Math.round(confirmation), connection: Math.round(connection), connection_gaps: open };
     scores.push(score);
   }

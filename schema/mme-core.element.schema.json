@@ -467,6 +467,18 @@
         "note": {
           "type": "string",
           "description": "Why this assessment"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Confidence in this assessment (may differ from the element's confidence)"
+        },
+        "source": {
+          "type": "string",
+          "description": "Basis of the assessment: workshop, interview, document"
         }
       },
       "additionalProperties": false

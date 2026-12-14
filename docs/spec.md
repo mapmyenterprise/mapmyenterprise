@@ -174,6 +174,8 @@ assessment:
   importance: 5      # strategic importance 0–5, 0 = not assessed
   criticality: high  # none | low | medium | high  (operational criticality)
   note: Webshop orders automated, phone orders manual.
+  confidence: medium # optional: confidence in the assessment itself
+  source: Management workshop 2026-03-12   # optional: basis of the assessment
 ```
 
 Maturity scale: 1 initial (ad hoc), 2 repeatable, 3 defined, 4 managed (measured), 5 optimised. Importance scale: 1 commodity … 5 differentiating. The **gap** of a capability is `importance - maturity` when both are assessed.
@@ -240,14 +242,14 @@ Warnings: `W001` duplicate relation, `W002` element name used by two elements of
 | `G02` | warning | Application without owner (`owner` field or incoming `responsible_for`) |
 | `G03` | warning | Information object without a master system (no incoming `accesses` with `mode: master` from an application) |
 | `G04` | warning | Level-1 capability without a responsible org unit, role or partner (on it or an ancestor) |
-| `G05` | info | Capability not assessed (maturity or importance is 0 or missing) |
+| `G05` | info | Capability not assessed: importance is 0 or missing, or importance is 3 or more and maturity is 0 or missing |
 | `G06` | info | Goal (kind `goal` or `outcome`) without anything contributing to it |
 | `G07` | info | Value stream without stages or without used capabilities |
 | `G08` | info | Element still `proposed` |
 | `G09` | info | Application without `disposition` or `lifecycle` |
 | `G10` | info | Product without an enabling capability |
 | `G11` | info | Element without any relation, parent or child (orphan); goals of kind `purpose` excepted. Never add placeholder relations to silence it |
-| `G12` | warning | `proposed` element with `confidence: low` |
+| `G12` | warning | `proposed` element with `confidence: low`, except elements whose source is a catalog (`catalog:…`) |
 | `G13` | warning | High gap: capability with importance − maturity ≥ 2 and criticality `high` |
 
 ### 6.2 Facets and coverage
@@ -260,7 +262,7 @@ Coverage per facet is a score from 0 to 100, the mean of three parts:
 2. **Confirmation**: share of the facet's elements with status `confirmed` or `approved`.
 3. **Connection**: share of the facet's elements that pass all gap checks that apply to them (G01–G07, G09–G11).
 
-Each facet also reports `connection_gaps`: the gap codes and counts that lower its connection part (for example `{ G03: 14 }` when no information object has a master system yet). Facets with depth `none` for the occasion are excluded. The overall score is the mean of included facets, rounded to an integer.
+A connection gap lowers coverage only once the model holds an element type that could close it (G01: application or technology; G02, G04: org unit, role or partner; G03: application; G07, G10: capability), so an early phase is not marked down for work planned in a later one; the gap is still reported. Each facet also reports `connection_gaps`: the gap codes and counts that lower its connection part (for example `{ G03: 14 }` when no information object has a master system yet). Facets with depth `none` for the occasion are excluded. The overall score is the mean of included facets, rounded to an integer.
 
 ## 7. Method: phases
 
@@ -357,7 +359,7 @@ Name `mapmyenterprise`, transport stdio. One server works on one model folder (r
 | `mme_impact` | `id`, `depth?` (3) | Elements reachable through relations and hierarchy, upstream and downstream, grouped by type |
 | `mme_next_questions` | `phase?` (default: current phase), `limit?` (5) | Open questions for the phase filtered by occasion depth, answered list and `skip_if_exists` |
 | `mme_progress` | `phase?`, `phase_status?`, `answered?` (question ids), `note?`, `engagement?`, `organisation?` | Updated progress, engagement and organisation facts |
-| `mme_catalog` | `action`: `list` / `show` / `apply` / `playbook`; `catalog?` (catalog or playbook id); `include?` (L1 ids); `max_level?` (default 2) | List or tree; apply creates capabilities as `proposed` with `source: "catalog:<id>@<version>"` and `catalog_ref`, skipping existing ids; playbook returns the occasion's playbook as Markdown |
+| `mme_catalog` | `action`: `list` / `show` / `apply` / `playbook`; `catalog?` (catalog or playbook id); `include?` (L1 ids); `max_level?` (default 2) | List or tree; apply creates capabilities as `proposed`, `confidence: low` (a template is not evidence) with `source: "catalog:<id>@<version>"` and `catalog_ref`, skipping existing ids; playbook returns the occasion's playbook as Markdown |
 | `mme_import` | `type` (default `application`), `csv` (text) or `path`, `mapping?` {column: field}, `dry_run?` (true) | Plan or result: create / update (matched by id, name or alias, case- and punctuation-insensitive) / skip |
 | `mme_export` | `formats` (list of `markdown`, `context`, `archimate`, `csv`, `mermaid`, `html`, or `all`), `out?` (default `<model>/exports`) | Written file paths |
 

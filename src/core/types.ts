@@ -169,6 +169,10 @@ export interface Assessment {
   importance?: number;
   criticality?: Criticality;
   note?: string;
+  /** Confidence in the assessment itself; may differ from the element's provenance. */
+  confidence?: Confidence;
+  /** Basis of the assessment, e.g. "Management workshop 2026-03-12". */
+  source?: string;
 }
 
 export interface Element {

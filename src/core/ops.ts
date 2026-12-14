@@ -371,6 +371,8 @@ export interface AssessInput {
   importance?: number;
   criticality?: 'none' | 'low' | 'medium' | 'high';
   note?: string;
+  confidence?: Confidence;
+  source?: string;
 }
 
 export function assessCapabilities(dir: string, list: AssessInput[]) {
@@ -391,6 +393,8 @@ export function assessCapabilities(dir: string, list: AssessInput[]) {
     if (a.importance !== undefined) assessment.importance = a.importance;
     if (a.criticality !== undefined) assessment.criticality = a.criticality;
     if (a.note !== undefined) assessment.note = a.note;
+    if (a.confidence !== undefined) assessment.confidence = a.confidence;
+    if (a.source !== undefined) assessment.source = a.source;
     el.assessment = assessment;
     el.provenance = { ...defaultProvenance(el.provenance), updated: today() };
     writeElement(model, el);
@@ -536,7 +540,8 @@ export function catalogAction(dir: string, input: { action: 'list' | 'show' | 'a
       ...(f.parent ? { parent: f.parent } : {}),
       level: f.level,
       catalog_ref: `${f.catalog}@${f.version}#${f.id}`,
-      provenance: { status: 'proposed', confidence: 'medium', source: `catalog:${cat.id}@${cat.version}`, by: 'agent', updated: today() },
+      // A catalog entry is a template, not evidence that the organisation has the capability.
+      provenance: { status: 'proposed', confidence: 'low', source: `catalog:${cat.id}@${cat.version}`, by: 'agent', updated: today() },
     };
     writeElement(model, el);
     created.push(f.id);

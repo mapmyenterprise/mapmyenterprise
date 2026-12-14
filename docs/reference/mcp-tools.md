@@ -92,7 +92,7 @@ No input.
 
 **Create or update elements**
 
-Create or update one or many elements (batch). New elements default to provenance {status: proposed, confidence: medium, by: agent}; ALWAYS pass provenance.source (document, page, interview, date). Existing elements are merged field by field (relations are added, not replaced) unless merge is false. Returns created/updated ids, rejected elements with reasons, and validation problems for the touched elements. Method rules: (1) the agent proposes, the human confirms; (2) only ask what documents and the model cannot answer; (3) every statement gets a source and a confidence.
+Create or update one or many elements (batch). New elements default to provenance {status: proposed, confidence: medium, by: agent}; ALWAYS pass provenance.source (document, page, interview, date). Existing elements are merged field by field: relations are added; assessment, provenance and extra are merged key by key; other fields, including arrays such as tags, are replaced. merge false replaces the whole element. Returns created/updated ids, rejected elements with reasons, and validation problems for the touched elements. Method rules: (1) the agent proposes, the human confirms; (2) only ask what documents and the model cannot answer; (3) every statement gets a source and a confidence.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -221,7 +221,7 @@ Record a human decision: set status confirmed (a knowledgeable person confirmed 
 
 **Assess capabilities**
 
-Set the assessment of capabilities (batch): maturity 1-5 (1 initial, 2 repeatable, 3 defined, 4 managed, 5 optimised; 0 = not assessed), strategic importance 1-5 (1 commodity ... 5 differentiating), criticality none|low|medium|high, and a short note why. Gap = importance - maturity.
+Set the assessment of capabilities (batch): maturity 1-5 (1 initial, 2 repeatable, 3 defined, 4 managed, 5 optimised; 0 = not assessed), strategic importance 1-5 (1 commodity ... 5 differentiating), criticality none|low|medium|high, a short note why, and the confidence and source of the assessment itself. Gap = importance - maturity. Importance alone is a valid first pass; maturity is expected where importance is 3 or more.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -231,6 +231,8 @@ Set the assessment of capabilities (batch): maturity 1-5 (1 initial, 2 repeatabl
 | `assessments[].importance` | integer 0–5 |  |  |
 | `assessments[].criticality` | `none` \| `low` \| `medium` \| `high` |  |  |
 | `assessments[].note` | string |  |  |
+| `assessments[].confidence` | `low` \| `medium` \| `high` |  | Confidence in this assessment; use low for scores inferred from public sources |
+| `assessments[].source` | string |  | Basis: workshop, interview or document |
 
 ### mme_validate
 
