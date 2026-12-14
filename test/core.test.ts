@@ -231,3 +231,13 @@ test('status in an empty folder is not an error; playbooks are readable through 
     else process.env.MME_CATALOGS_DIR = prev;
   }
 });
+
+test('schema errors name only the invalid field; initiatives accept partial dates', () => {
+  const errs = validateElementSchema({ id: 'tech-gcp', type: 'technology', name: 'Google Cloud', kind: 'cloud', vendor: 'Google', provenance: { status: 'proposed', confidence: 'low', source: 'test' } });
+  assert.equal(errs.length, 1, JSON.stringify(errs));
+  assert.match(errs[0], /\/kind: must be one of/);
+  const ok = validateElementSchema({ id: 'init-x', type: 'initiative', name: 'X', kind: 'project', state: 'running', start: '2023', end: '2026-05', provenance: { status: 'proposed', confidence: 'low', source: 'test' } });
+  assert.deepEqual(ok, []);
+  const unknown = validateElementSchema({ id: 'app-x', type: 'application', name: 'X', colour: 'red', provenance: { status: 'proposed', confidence: 'low', source: 'test' } });
+  assert.ok(unknown.some((e) => /unknown field "colour"/.test(e)), 'real unknown fields are still reported');
+});
