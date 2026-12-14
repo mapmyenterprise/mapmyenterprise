@@ -303,3 +303,18 @@ test('organisation: board kind, G14 for several owners, partly answered question
   ops.updateProgress(dir, { answered: ['q-identity-goals'] });
   assert.equal(loadModel(dir).manifest?.progress?.partly_answered, undefined);
 });
+
+test('applications: a vendor is not a business owner; link results are compact', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Vendor test' }, occasion: 'baseline' });
+  ops.upsertElements(dir, [
+    { id: 'partner-sap', type: 'partner', name: 'SAP', kind: 'supplier', provenance: { source: 'test' } },
+    { id: 'app-ariba', type: 'application', name: 'SAP Ariba', provenance: { source: 'test' } },
+    { id: 'org-procurement', type: 'org_unit', name: 'Procurement', provenance: { source: 'test' } },
+  ]);
+  const l = ops.linkElements(dir, [{ source: 'partner-sap', type: 'responsible_for', target: 'app-ariba' }]);
+  assert.deepEqual(l.added, ['partner-sap responsible_for app-ariba']);
+  assert.ok(computeGaps(loadModel(dir)).some((g) => g.code === 'G02' && g.element === 'app-ariba'), 'vendor alone does not close G02');
+  ops.linkElements(dir, [{ source: 'org-procurement', type: 'responsible_for', target: 'app-ariba' }]);
+  assert.ok(!computeGaps(loadModel(dir)).some((g) => g.code === 'G02' && g.element === 'app-ariba'));
+});

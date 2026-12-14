@@ -241,7 +241,7 @@ Warnings: `W001` duplicate relation, `W002` element name used by two elements of
 | Code | Severity | Check |
 | --- | --- | --- |
 | `G01` | warning | Leaf capability (no children) without a supporting application or technology |
-| `G02` | warning | Application without owner (`owner` field or incoming `responsible_for`) |
+| `G02` | warning | Application without business owner (`owner` field, or incoming `responsible_for` from an org unit or role; a partner such as the vendor does not count) |
 | `G03` | warning | Information object without a master system (no incoming `accesses` with `mode: master` from an application) |
 | `G04` | warning | Level-1 capability without a responsible org unit, role or partner (on it or an ancestor) |
 | `G05` | info | Capability not assessed: importance is 0 or missing, or importance is 3 or more and maturity is 0 or missing |
@@ -354,7 +354,7 @@ Name `mapmyenterprise`, transport stdio. One server works on one model folder (r
 | `mme_get` | `id` | Element plus incoming relations |
 | `mme_search` | `type?` (string or list), `status?`, `text?`, `parent?`, `tag?`, `limit?` (50) | Matching elements (id, type, name, status, confidence, parent) |
 | `mme_delete` | `ids`, `cascade?` (false) | Deleted ids; without cascade refuses when other elements reference them; with cascade also removes incoming relations and deletes the subtree of children |
-| `mme_link` | `relations`: list of {source, type, target, mode?, description?, provenance?} | Added relations, rejected ones with reason |
+| `mme_link` | `relations`: list of {source, type, target, mode?, description?, provenance?} | Added and already present relations as one line each ("source type target"), rejected ones with reason |
 | `mme_unlink` | `relations`: list of {source, type, target} | Removed relations |
 | `mme_confirm` | `ids`, `status` (`confirmed` or `approved` or `proposed`), `source?`, `confidence?` | Updated ids (sets `by: human`, `updated: today`; a new `source` is appended to the existing one with ` \| ` so the history stays; `low` confidence is raised to `medium` unless a confidence is given) |
 | `mme_assess` | `assessments`: list of {id, maturity?, importance?, criticality?, note?} | Updated capability ids |

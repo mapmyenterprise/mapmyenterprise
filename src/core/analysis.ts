@@ -72,7 +72,11 @@ export function computeGaps(model: Model): Gap[] {
         break;
       }
       case 'application': {
-        if (!el.owner && inc(el.id, 'responsible_for').length === 0) add('G02', 'warning', el, `Application "${el.name}" has no owner.`);
+        const internalOwner = inc(el.id, 'responsible_for').some((r) => {
+          const t = els.get(r.source)?.type;
+          return t === 'org_unit' || t === 'role';
+        });
+        if (!el.owner && !internalOwner) add('G02', 'warning', el, `Application "${el.name}" has no business owner (org unit or role; a vendor does not count).`);
         if (!el.disposition || !el.lifecycle) {
           const missing = [!el.disposition && 'disposition (tolerate/invest/migrate/eliminate)', !el.lifecycle && 'lifecycle'].filter(Boolean).join(' and ');
           add('G09', 'info', el, `Application "${el.name}" has no ${missing}.`);

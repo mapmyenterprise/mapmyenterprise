@@ -256,7 +256,7 @@ export function toolDefinitions(dir: () => string) {
       name: 'mme_gaps',
       title: 'Gaps and coverage',
       description:
-        'Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without owner, G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner, G15 low-confidence proposed relations. Use it in the review phase and to decide what to ask next.',
+        'Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without business owner (vendors do not count), G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner, G15 low-confidence proposed relations. Use it in the review phase and to decide what to ask next.',
       input: {
         codes: z.array(z.string()).optional().describe('Filter, e.g. ["G01","G03"]'),
         facet: z.enum(['identity', 'experience', 'capabilities', 'organisation', 'applications', 'information', 'value-streams', 'change']).optional(),

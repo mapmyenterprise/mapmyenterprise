@@ -320,7 +320,14 @@ export function linkElements(dir: string, links: LinkInput[]) {
     added.push(l);
   }
   for (const id of touched) writeElement(model, model.elements.get(id)!);
-  return { added, already_present: existing, rejected, problems: problemsForIds(model, touched) };
+  // Compact echo: one line per relation keeps large batches cheap for the caller's context.
+  const line = (l: LinkInput) => `${l.source} ${l.type}${l.mode ? `(${l.mode})` : ''} ${l.target}`;
+  return {
+    added: added.map(line),
+    already_present: existing.map(line),
+    rejected: rejected.map((r) => ({ relation: line(r), reason: r.reason })),
+    problems: problemsForIds(model, touched),
+  };
 }
 
 export function unlinkElements(dir: string, links: { source: string; type: RelationType; target: string }[]) {

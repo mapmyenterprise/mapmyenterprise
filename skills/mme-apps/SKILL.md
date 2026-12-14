@@ -46,7 +46,7 @@ Facet: **applications** (`application`, `technology`).
 
    Support the most specific capability that applies (L2 or L3), not the L1.
 5. **Technology.** Record only platforms that matter for decisions: cloud platforms, core databases, integration platforms, mobile devices and scanners in warehouses. Link with `runs_on`.
-6. **Ownership and attributes.** Set `owner` (business owner role) and, if known, `hosting`, `vendor`, `product_name`, `users`, `lifecycle`. `annual_cost` only from a provided source.
+6. **Ownership and attributes.** Set the business owner (an org unit or role, never the vendor: a vendor is a `partner`) and, if known, `hosting`, `vendor`, `product_name`, `users`, `lifecycle`. `annual_cost` only from a provided source.
 7. **TIME disposition.** For each application, agree one value with IT and the business owner:
 
    | Disposition | Meaning | Typical signal |
@@ -57,6 +57,7 @@ Facet: **applications** (`application`, `technology`).
    | `eliminate` | Retire, replace or consolidate | Low value, poor fit, or redundant |
 
    Record with `mme_upsert` (`disposition`). If the occasion is ERP replacement or M&A, also capture the reasoning in `description`.
+   An owner or disposition you infer instead of agreeing it with people needs its own evidence: give the owner as a `responsible_for` relation with its own `provenance` (confidence, source), and put the basis of an inferred disposition in `extra.disposition_basis` with `confidence: low`.
 8. **Check.** `mme_gaps` with `codes: ["G01","G02","G09"]`: leaf capabilities without support (manual work is a valid answer: note it in the capability's description), applications without owner, applications without disposition.
 9. **Confirm and record.** `mme_confirm` with the IT lead as source; `mme_progress` with `phase: "applications"`, `phase_status: "done"`.
 
