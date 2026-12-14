@@ -142,7 +142,7 @@ export function toolDefinitions(dir: () => string) {
       name: 'mme_upsert',
       title: 'Create or update elements',
       description:
-        `Create or update one or many elements (batch). New elements default to provenance {status: proposed, confidence: medium, by: agent}; ALWAYS pass provenance.source (document, page, interview, date). Existing elements are merged field by field: relations are added; assessment, provenance and extra are merged key by key; other fields, including arrays such as tags, are replaced. merge false replaces the whole element. Returns created/updated ids, rejected elements with reasons, and validation problems for the touched elements. ${METHOD_RULES}`,
+        `Create or update one or many elements (batch). New elements default to provenance {status: proposed, confidence: medium, by: agent}; ALWAYS pass provenance.source (document, page, interview, date). Existing elements are merged field by field: relations are added; assessment, provenance and extra are merged key by key; other fields, including arrays such as tags, are replaced. merge false replaces the whole element. Relations may point to elements created later in the same batch; a target that does not exist yet is kept and reported as E004 until it is created, so create targets first or in the same batch. Returns created/updated ids, rejected elements with reasons, and validation problems for the touched elements. ${METHOD_RULES}`,
       input: {
         elements: z.array(elementInput).min(1).describe('Elements to create or update'),
         merge: z.boolean().optional().describe('Default true. false replaces the whole element'),
