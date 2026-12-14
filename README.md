@@ -6,12 +6,12 @@
 
 An open, AI-first toolkit that guides architects and consultants through surveying a whole organisation and turns it into a *Minimal Valuable Map*: as little model as possible, as much as decisions need.
 
-[![CI](https://github.com/mapmyenterprise/mapmyenterprise/actions/workflows/ci.yml/badge.svg)](https://github.com/mapmyenterprise/mapmyenterprise/actions/workflows/ci.yml)
+[![CI](https://github.com/mapmyenterprise/mme/actions/workflows/ci.yml/badge.svg)](https://github.com/mapmyenterprise/mme/actions/workflows/ci.yml)
 [![Licence: Apache 2.0](https://img.shields.io/badge/code-Apache%202.0-blue)](LICENSE)
 [![Catalogs: CC BY-SA 4.0](https://img.shields.io/badge/catalogs-CC%20BY--SA%204.0-lightgrey)](catalogs/LICENSE)
-[![Discussions](https://img.shields.io/github/discussions/mapmyenterprise/mapmyenterprise)](https://github.com/mapmyenterprise/mapmyenterprise/discussions)
+[![Discussions](https://img.shields.io/github/discussions/mapmyenterprise/mme)](https://github.com/mapmyenterprise/mme/discussions)
 
-[Website](https://mapmyenterprise.com) · [Docs](https://mapmyenterprise.com/docs/) · [Example map](https://mapmyenterprise.com/examples/southgate/viewer/) · [Discussions](https://github.com/mapmyenterprise/mapmyenterprise/discussions) · [Roadmap](ROADMAP.md)
+[Website](https://mapmyenterprise.com) · [Docs](https://mapmyenterprise.com/docs/) · [Example map](https://mapmyenterprise.com/examples/southgate/viewer/) · [Discussions](https://github.com/mapmyenterprise/mme/discussions) · [Roadmap](ROADMAP.md)
 
 </div>
 
@@ -43,8 +43,8 @@ The model is plain YAML in Git: one file per element, diff-able, reviewable by p
 ### Claude Code (plugin, includes the MCP server)
 
 ```text
-/plugin marketplace add mapmyenterprise/mapmyenterprise
-/plugin install mapmyenterprise@mapmyenterprise
+/plugin marketplace add mapmyenterprise/mme
+/plugin install mapmyenterprise@mme
 ```
 
 Then, in an empty folder that will hold your map:
@@ -78,7 +78,7 @@ claude mcp add --transport stdio --scope user mapmyenterprise -- npx -y mapmyent
 ### Docker
 
 ```bash
-docker run -i --rm -v "$PWD:/model" ghcr.io/mapmyenterprise/mapmyenterprise
+docker run -i --rm -v "$PWD:/model" ghcr.io/mapmyenterprise/mme
 ```
 
 ### Without any AI
@@ -155,11 +155,11 @@ node src/cli/index.ts status --model examples/southgate
 
 ## Community
 
-- **[GitHub Discussions](https://github.com/mapmyenterprise/mapmyenterprise/discussions)**: questions, ideas, show your map.
+- **[GitHub Discussions](https://github.com/mapmyenterprise/mme/discussions)**: questions, ideas, show your map.
 - **Map Night**: a monthly 45-minute online session. We survey a map live and present a community map. Dates are announced in Discussions.
 - **Blog**: [mapmyenterprise.com/blog](https://mapmyenterprise.com/blog/) with RSS.
 
-Contributing does not need code. The easiest way in is to improve a question or a capability description; the most valuable is an industry catalog. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [good first issues](https://github.com/mapmyenterprise/mapmyenterprise/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+Contributing does not need code. The easiest way in is to improve a question or a capability description; the most valuable is an industry catalog. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [good first issues](https://github.com/mapmyenterprise/mme/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 ## Open core
 

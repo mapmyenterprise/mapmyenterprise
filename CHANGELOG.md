@@ -17,4 +17,4 @@ First public alpha.
 - Examples: SouthGate Inc. (complete fictional B2B food wholesaler) and a minimal bakery map.
 - Claude Code plugin marketplace, Docker image, CI and release workflows.
 
-[0.1.0]: https://github.com/mapmyenterprise/mapmyenterprise/releases/tag/v0.1.0
+[0.1.0]: https://github.com/mapmyenterprise/mme/releases/tag/v0.1.0

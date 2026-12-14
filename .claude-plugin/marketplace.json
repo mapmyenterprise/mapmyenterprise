@@ -1,5 +1,5 @@
 {
-  "name": "mapmyenterprise",
+  "name": "mme",
   "owner": {
     "name": "mapmyenterprise",
     "url": "https://mapmyenterprise.com"
@@ -14,7 +14,13 @@
       "description": "Guided enterprise survey (/mapmyenterprise) with nine phase skills and a bundled MCP server that writes the map as YAML into your Git repository.",
       "category": "productivity",
       "homepage": "https://mapmyenterprise.com",
-      "keywords": ["enterprise-architecture", "capability-map", "mcp", "agent-skills", "edgy"]
+      "keywords": [
+        "enterprise-architecture",
+        "capability-map",
+        "mcp",
+        "agent-skills",
+        "edgy"
+      ]
     }
   ]
 }

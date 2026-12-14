@@ -4,21 +4,21 @@ Thank you for helping. This project grows around **content** as much as code. Im
 
 ## Ways to contribute, from small to large
 
-1. **Show your map.** Post an anonymised map, screenshot or story in [Show and tell](https://github.com/mapmyenterprise/mapmyenterprise/discussions/categories/show-and-tell).
+1. **Show your map.** Post an anonymised map, screenshot or story in [Show and tell](https://github.com/mapmyenterprise/mme/discussions/categories/show-and-tell).
 2. **Improve words.** Fix a question, a capability description, a typo or an unclear sentence in the docs. Pull requests that touch only text are reviewed quickly.
 3. **Contribute a catalog or playbook.** An industry capability catalog (`catalogs/capabilities/`), extra questions (`catalogs/questions/`) or a playbook for an occasion (`catalogs/playbooks/`). You are credited as author in the file header. Start with an issue using the *Catalog contribution* template so we can agree on scope first.
 4. **Build an exporter or integration.** EDGY diagrams, Excel, LeanIX/Ardoq import mappings, other viewers. Open an issue first to agree on the format.
 5. **Core contributions.** Skills, schema, MCP server, CLI. Changes to `mme-core` need a discussion and an update of [`docs/spec.md`](docs/spec.md) in the same pull request.
 
-Look for issues labelled [`good first issue`](https://github.com/mapmyenterprise/mapmyenterprise/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [`help wanted`](https://github.com/mapmyenterprise/mapmyenterprise/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+Look for issues labelled [`good first issue`](https://github.com/mapmyenterprise/mme/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [`help wanted`](https://github.com/mapmyenterprise/mme/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 
 ## Development setup
 
 Requirements: Node.js 22.18 or newer, Git.
 
 ```bash
-git clone https://github.com/mapmyenterprise/mapmyenterprise.git
-cd mapmyenterprise
+git clone https://github.com/mapmyenterprise/mme.git
+cd mme
 npm ci
 npm run check        # typecheck + tests + bundle + validate examples
 ```

@@ -1,6 +1,6 @@
 # Roadmap
 
-This is the public roadmap. Dates are targets, not promises. Discuss priorities in [Ideas](https://github.com/mapmyenterprise/mapmyenterprise/discussions/categories/ideas).
+This is the public roadmap. Dates are targets, not promises. Discuss priorities in [Ideas](https://github.com/mapmyenterprise/mme/discussions/categories/ideas).
 
 ## Now: 0.1 alpha (December 2026)
 
@@ -37,4 +37,4 @@ This is the public roadmap. Dates are targets, not promises. Discuss priorities 
 
 ## Help wanted
 
-See issues labelled [`help wanted`](https://github.com/mapmyenterprise/mapmyenterprise/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+See issues labelled [`help wanted`](https://github.com/mapmyenterprise/mme/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).

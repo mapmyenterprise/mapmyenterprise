@@ -8,7 +8,7 @@
     "url": "https://mapmyenterprise.com"
   },
   "homepage": "https://mapmyenterprise.com",
-  "repository": "https://github.com/mapmyenterprise/mapmyenterprise",
+  "repository": "https://github.com/mapmyenterprise/mme",
   "license": "Apache-2.0",
   "keywords": ["enterprise-architecture", "capability-map", "business-architecture", "mcp", "agent-skills"],
   "mcpServers": {

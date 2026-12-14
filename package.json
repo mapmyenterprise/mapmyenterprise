@@ -31,11 +31,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mapmyenterprise/mapmyenterprise.git"
+    "url": "git+https://github.com/mapmyenterprise/mme.git"
   },
   "homepage": "https://mapmyenterprise.com",
   "bugs": {
-    "url": "https://github.com/mapmyenterprise/mapmyenterprise/issues"
+    "url": "https://github.com/mapmyenterprise/mme/issues"
   },
   "keywords": [
     "enterprise-architecture",

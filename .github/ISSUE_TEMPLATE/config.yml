@@ -1,14 +1,14 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question or how-to
-    url: https://github.com/mapmyenterprise/mapmyenterprise/discussions/categories/q-a
+    url: https://github.com/mapmyenterprise/mme/discussions/categories/q-a
     about: Ask in Discussions. Questions help everyone when they are searchable.
   - name: Idea or feature discussion
-    url: https://github.com/mapmyenterprise/mapmyenterprise/discussions/categories/ideas
+    url: https://github.com/mapmyenterprise/mme/discussions/categories/ideas
     about: Discuss larger ideas before opening an issue.
   - name: Show your map
-    url: https://github.com/mapmyenterprise/mapmyenterprise/discussions/categories/show-and-tell
+    url: https://github.com/mapmyenterprise/mme/discussions/categories/show-and-tell
     about: Share an anonymised map, screenshot or story.
   - name: Security vulnerability
-    url: https://github.com/mapmyenterprise/mapmyenterprise/security/advisories/new
+    url: https://github.com/mapmyenterprise/mme/security/advisories/new
     about: Report privately, please do not open a public issue.

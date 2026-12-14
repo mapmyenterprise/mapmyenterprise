@@ -4,7 +4,7 @@
 
 ## Today: project lead
 
-The project is led by its founder, who has the final say on scope, the `mme-core` metamodel and releases (a "benevolent dictator" model). Decisions are made in the open, in issues and [Discussions](https://github.com/mapmyenterprise/mapmyenterprise/discussions), and recorded in pull requests.
+The project is led by its founder, who has the final say on scope, the `mme-core` metamodel and releases (a "benevolent dictator" model). Decisions are made in the open, in issues and [Discussions](https://github.com/mapmyenterprise/mme/discussions), and recorded in pull requests.
 
 - **Maintainers:** [@smartRes1](https://github.com/smartRes1) (project lead)
 - **Catalog maintainers:** open. Active catalog contributors are invited as the community grows.

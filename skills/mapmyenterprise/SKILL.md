@@ -6,7 +6,7 @@ compatibility: Works best with the mapmyenterprise MCP server (npx -y mapmyenter
 metadata:
   version: "0.1.0"
   homepage: https://mapmyenterprise.com
-  repository: https://github.com/mapmyenterprise/mapmyenterprise
+  repository: https://github.com/mapmyenterprise/mme
 argument-hint: "[init | research | identity | capabilities | organisation | applications | information | value-streams | review | status | export]"
 ---
 

@@ -434,11 +434,11 @@ Also the input of the Map Viewer.
 
 ## 12. Packaging
 
-- One repository `mapmyenterprise/mapmyenterprise`, Apache-2.0 for code, CC BY-SA 4.0 for `catalogs/`, CC BY 4.0 for `docs/` and `examples/`.
+- One repository `mapmyenterprise/mme`, Apache-2.0 for code, CC BY-SA 4.0 for `catalogs/`, CC BY 4.0 for `docs/` and `examples/`.
 - npm package `mapmyenterprise`, Node.js ≥ 22.18, ESM. Source in `src/` (TypeScript, erasable syntax only so Node can run it directly), bundled with esbuild into `dist/mapmyenterprise.mjs` (committed, so the Claude Code plugin needs no install step).
 - Claude Code: the repository root is both the marketplace (`.claude-plugin/marketplace.json`) and the plugin (`.claude-plugin/plugin.json`, `skills/`), and the plugin starts the bundled MCP server with `node ${CLAUDE_PLUGIN_ROOT}/dist/mapmyenterprise.mjs mcp`.
 - Agent Skills: `skills/<name>/SKILL.md` following the open Agent Skills standard. Main skill `mapmyenterprise`, phase skills `mme-init`, `mme-research`, `mme-identity`, `mme-capabilities`, `mme-organisation`, `mme-apps`, `mme-information`, `mme-value-streams`, `mme-review`.
-- Docker image `ghcr.io/mapmyenterprise/mapmyenterprise` running `mapmyenterprise mcp` with the model mounted at `/model`.
+- Docker image `ghcr.io/mapmyenterprise/mme` running `mapmyenterprise mcp` with the model mounted at `/model`.
 
 ## 13. Naming and trademarks
 

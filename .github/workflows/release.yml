@@ -59,7 +59,7 @@ jobs:
         run: |
           v="${{ needs.verify.outputs.version }}"
           awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
-          printf '\n---\nInstall: `/plugin marketplace add mapmyenterprise/mapmyenterprise` in Claude Code, or `npx -y mapmyenterprise setup` for any agent. Docs: https://mapmyenterprise.com/docs/\n' >> notes.md
+          printf '\n---\nInstall: `/plugin marketplace add mapmyenterprise/mme` in Claude Code, or `npx -y mapmyenterprise setup` for any agent. Docs: https://mapmyenterprise.com/docs/\n' >> notes.md
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -116,10 +116,10 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64
           tags: |
-            ghcr.io/mapmyenterprise/mapmyenterprise:${{ needs.verify.outputs.version }}
-            ghcr.io/mapmyenterprise/mapmyenterprise:latest
+            ghcr.io/mapmyenterprise/mme:${{ needs.verify.outputs.version }}
+            ghcr.io/mapmyenterprise/mme:latest
           labels: |
-            org.opencontainers.image.source=https://github.com/mapmyenterprise/mapmyenterprise
+            org.opencontainers.image.source=https://github.com/mapmyenterprise/mme
             org.opencontainers.image.description=/mapmyenterprise MCP server and CLI
             org.opencontainers.image.licenses=Apache-2.0
             org.opencontainers.image.version=${{ needs.verify.outputs.version }}

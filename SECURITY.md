@@ -7,7 +7,7 @@ The latest released minor version receives security fixes. Before 1.0, that is t
 ## Reporting a vulnerability
 
 Please **do not** open a public issue. Use GitHub's private vulnerability reporting instead:
-[Report a vulnerability](https://github.com/mapmyenterprise/mapmyenterprise/security/advisories/new).
+[Report a vulnerability](https://github.com/mapmyenterprise/mme/security/advisories/new).
 
 We acknowledge reports within five working days and aim to publish a fix and an advisory within 30 days.
 

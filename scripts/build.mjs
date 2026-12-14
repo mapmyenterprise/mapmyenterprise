@@ -23,7 +23,7 @@ await build({
   banner: {
     js: [
       '#!/usr/bin/env node',
-      `// mapmyenterprise ${pkg.version} – bundled build. Source: https://github.com/mapmyenterprise/mapmyenterprise (Apache-2.0)`,
+      `// mapmyenterprise ${pkg.version} – bundled build. Source: https://github.com/mapmyenterprise/mme (Apache-2.0)`,
       "import { createRequire as __mmeCreateRequire } from 'node:module';",
       'const require = __mmeCreateRequire(import.meta.url);',
     ].join('\n'),

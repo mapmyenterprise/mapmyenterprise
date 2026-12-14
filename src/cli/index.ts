@@ -21,7 +21,7 @@ Commands:
 ${COMMANDS.map((c) => `  ${c.name.padEnd(10)} ${c.summary}`).join('\n')}
 
 Run "mapmyenterprise <command> --help" for details.
-Docs: https://mapmyenterprise.com · Source: https://github.com/mapmyenterprise/mapmyenterprise`;
+Docs: https://mapmyenterprise.com · Source: https://github.com/mapmyenterprise/mme`;
 
 // Exit quietly when the output pipe closes early (e.g. "| head").
 process.stdout.on('error', (e: NodeJS.ErrnoException) => {
@@ -249,7 +249,7 @@ function mcpSnippet(agent: string): string {
   const json = (key: string) => JSON.stringify({ [key]: { mapmyenterprise: { command: 'npx', args: ['-y', 'mapmyenterprise', 'mcp'] } } }, null, 2);
   switch (agent) {
     case 'claude-code':
-      return `Claude Code:\n  claude mcp add --transport stdio --scope user mapmyenterprise -- npx -y mapmyenterprise mcp\n  (or install the plugin: /plugin marketplace add mapmyenterprise/mapmyenterprise, then /plugin install mapmyenterprise@mapmyenterprise)\n\nClaude Desktop (claude_desktop_config.json):\n${json('mcpServers')}`;
+      return `Claude Code:\n  claude mcp add --transport stdio --scope user mapmyenterprise -- npx -y mapmyenterprise mcp\n  (or install the plugin: /plugin marketplace add mapmyenterprise/mme, then /plugin install mapmyenterprise@mme)\n\nClaude Desktop (claude_desktop_config.json):\n${json('mcpServers')}`;
     case 'cursor':
       return `Cursor (.cursor/mcp.json):\n${json('mcpServers')}`;
     case 'copilot':
