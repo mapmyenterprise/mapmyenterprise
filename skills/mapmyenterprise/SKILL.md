@@ -74,6 +74,7 @@ The **occasion** (`baseline`, `nis2-dora`, `ai-adoption`, `erp-replacement`, `m-
 - **One question at a time** in interviews. Use `mme_next_questions` to pick the next question; after the answer, record it with `mme_progress` (`answered`) and write the resulting elements.
 - **Plain business language.** Never ask "what is your BusinessActor". Ask "which departments are there, and who leads them?". Keep metamodel vocabulary out of the conversation unless the user is an architect who asks for it.
 - **Summarise after each phase**: what was added, what was confirmed, coverage for the facet, open gaps, and what the next phase needs from the user (documents, people, lists). Then set the phase status with `mme_progress`.
+- **Do not chase the score.** Coverage may drop when you add an honest element whose links are still unknown (an information object without a known master). That is correct: the gap is now visible and becomes a question. Never leave out a real element or add a guessed link to keep the score up.
 - **Respect time.** A phase interview should take 20–45 minutes. If the person is short on time, capture what you have, mark the phase `in_progress`, and log what is missing with `mme_progress` (`note`).
 - **Roles, not names.** Store roles (`role-head-of-logistics`), not named people. If a person's name is needed as owner, use the role. See `references/interviewing.md` for GDPR hygiene.
 - **Language.** Talk in the user's language. Write element names and descriptions in the language set in `mme.yaml` (`language`), default English.
