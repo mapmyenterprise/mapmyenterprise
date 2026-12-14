@@ -346,7 +346,8 @@ export function toolDefinitions(dir: () => string) {
       input: {
         action: z.enum(['list', 'show', 'apply', 'playbook']),
         catalog: z.string().optional().describe('Catalog id (e.g. cross-industry, manufacturing, wholesale-distribution) or, for action playbook, a playbook id (e.g. ai-adoption)'),
-        include: z.array(z.string()).optional().describe('Only these L1 capability ids (with their subtrees)'),
+        include: z.array(z.string()).optional().describe('Only these capability ids, any level, with their subtrees'),
+        parents: z.record(z.string(), z.string()).optional().describe('apply: catalog id -> capability id in the model to place it (and its subtree) under, e.g. {"ps-delivery-quality": "cap-engagement-delivery"}'),
         max_level: z.number().int().min(1).max(3).optional().describe('Default 2'),
       },
       handler: (a) => catalogAction(dir(), a as Parameters<typeof catalogAction>[1]),

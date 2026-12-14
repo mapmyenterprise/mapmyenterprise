@@ -161,8 +161,10 @@ export interface FacetCoverage {
   connection_gaps: Record<string, number>;
   /** Mean of presence and connection: the agent's part, before people confirm (shows progress of unattended runs). */
   draft: number;
-  /** Capabilities only: share with an importance score. */
+  /** Capabilities only: share (0-100) with an importance score. */
   assessed?: number;
+  /** Capabilities only: how many have an importance score. */
+  assessed_count?: number;
   /** Capabilities only: how many have importance 3 or more but no maturity yet. */
   maturity_missing?: number;
 }
@@ -208,7 +210,9 @@ export function computeCoverage(model: Model, gaps: Gap[] = computeGaps(model)):
     if (f === 'capabilities') {
       // Assessment is reported next to the score, not inside "connection".
       const caps = els.filter((e) => e.type === 'capability');
-      facets[f]!.assessed = caps.length ? Math.round((caps.filter((e) => (e.assessment?.importance ?? 0) > 0).length / caps.length) * 100) : 0;
+      const scored = caps.filter((e) => (e.assessment?.importance ?? 0) > 0).length;
+      facets[f]!.assessed = caps.length ? Math.round((scored / caps.length) * 100) : 0;
+      facets[f]!.assessed_count = scored;
       facets[f]!.maturity_missing = caps.filter((e) => (e.assessment?.importance ?? 0) >= 3 && !e.assessment?.maturity).length;
     }
     scores.push(score);

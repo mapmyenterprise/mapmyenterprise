@@ -326,7 +326,8 @@ Reference catalogs (CC BY-SA 4.0). action list: available capability catalogs; s
 | --- | --- | --- | --- |
 | `action` | `list` \| `show` \| `apply` \| `playbook` | yes |  |
 | `catalog` | string |  | Catalog id (e.g. cross-industry, manufacturing, wholesale-distribution) or, for action playbook, a playbook id (e.g. ai-adoption) |
-| `include` | string[] |  | Only these L1 capability ids (with their subtrees) |
+| `include` | string[] |  | Only these capability ids, any level, with their subtrees |
+| `parents` | map |  | apply: catalog id -> capability id in the model to place it (and its subtree) under, e.g. {"ps-delivery-quality": "cap-engagement-delivery"} |
 | `max_level` | integer 1–3 |  | Default 2 |
 
 ### mme_import

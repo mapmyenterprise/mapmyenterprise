@@ -567,7 +567,7 @@ export function updateProgress(
   writeManifest(model, m);
   const log = m.progress.log ?? [];
   return {
-    progress: { ...m.progress, log: log.slice(-3), log_entries: log.length },
+    progress: { ...m.progress, log: undefined, recent_log: log.slice(-3), log_entries: log.length },
     engagement: m.engagement ?? null,
     organisation: m.organisation,
     current_phase: currentPhase(model),
@@ -623,7 +623,7 @@ export function modelStatus(dir: string) {
 
 // ---------------- catalogs ----------------
 
-export function catalogAction(dir: string, input: { action: 'list' | 'show' | 'apply' | 'playbook'; catalog?: string; include?: string[]; max_level?: number }) {
+export function catalogAction(dir: string, input: { action: 'list' | 'show' | 'apply' | 'playbook'; catalog?: string; include?: string[]; max_level?: number; parents?: Record<string, string> }) {
   const ref = { dir };
   if (input.action === 'playbook') {
     const loaded = loadModel(dir);
@@ -671,6 +671,24 @@ export function catalogAction(dir: string, input: { action: 'list' | 'show' | 'a
   const model = requireModel(dir);
   const created: string[] = [];
   const skipped: string[] = [];
+  // parents: place catalog entries (with their subtrees) under capabilities of the model.
+  flat = flat.map((f) => ({ ...f }));
+  const unplaced: string[] = [];
+  for (const [id, parent] of Object.entries(input.parents ?? {})) {
+    const f = flat.find((x) => x.id === id);
+    const inModel = model.elements.get(parent);
+    const pLevel = inModel ? (inModel.type === 'capability' ? Number(inModel.level) || 1 : 0) : flat.find((x) => x.id === parent)?.level ?? 0;
+    if (!f || !pLevel) { unplaced.push(id); continue; }
+    const delta = pLevel + 1 - f.level;
+    const sub = new Set([id]);
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const x of flat) if (x.parent && sub.has(x.parent) && !sub.has(x.id)) { sub.add(x.id); grew = true; }
+    }
+    for (const x of flat) if (sub.has(x.id)) x.level += delta;
+    f.parent = parent;
+  }
+  flat = flat.filter((f) => f.level <= 3);
   const byId = new Map(flat.map((f) => [f.id, f]));
   for (const f of flat.sort((a, b) => a.level - b.level)) {
     if (model.elements.has(f.id)) { skipped.push(f.id); continue; }
@@ -699,6 +717,7 @@ export function catalogAction(dir: string, input: { action: 'list' | 'show' | 'a
     created: created.length,
     skipped_existing: skipped.length,
     created_ids: created,
+    ...(unplaced.length ? { unplaced } : {}),
     next: 'All new capabilities are "proposed". Tailor them with the user: rename, merge, delete what does not apply, add what is missing, then confirm (mme_confirm) and assess (mme_assess).',
   };
 }

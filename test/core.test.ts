@@ -456,3 +456,15 @@ test('linking an existing relation with provenance updates it in place', () => {
   assert.equal(rels[0].provenance?.confidence, 'high');
   assert.equal(rels[0].provenance?.status, 'proposed');
 });
+
+test('catalog apply places single entries under model capabilities', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Catalog test' }, occasion: 'baseline' });
+  ops.upsertElements(dir, [{ id: 'cap-delivery', type: 'capability', name: 'Delivery', level: 1, provenance: { source: 'owner' } }]);
+  const l2 = resolveCatalog('base').find((f) => f.level === 2)!.id;
+  const r = ops.catalogAction(dir, { action: 'apply', catalog: 'base', include: [l2], parents: { [l2]: 'cap-delivery' } }) as { created_ids: string[] };
+  assert.ok(r.created_ids.includes(l2), JSON.stringify(r));
+  const el = loadModel(dir).elements.get(l2)!;
+  assert.equal(el.parent, 'cap-delivery');
+  assert.equal(el.level, 2);
+});
