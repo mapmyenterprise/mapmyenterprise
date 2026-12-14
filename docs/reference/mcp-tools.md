@@ -292,6 +292,11 @@ Record progress in mme.yaml: set a phase status (not_started | in_progress | rea
 | `phase_status` | `not_started` \| `in_progress` \| `ready_for_review` \| `done` \| `skipped` |  | Default in_progress when phase is given |
 | `answered` | string[] |  | Question ids answered |
 | `partly_answered` | map |  | Question id -> what is still missing, for questions sources answered only in part |
+| `open_questions` | object[] |  | Append questions nobody could answer now to open-questions.md (numbered INIT-1, RES-1, ... per phase); returns the new ids |
+| `open_questions[].phase` | `init` \| `research` \| `identity` \| `capabilities` \| `organisation` \| `applications` \| `information` \| `value-streams` \| `review` | yes |  |
+| `open_questions[].text` | string | yes |  |
+| `open_questions[].to` | string |  | Role to ask, e.g. "Head of Data" |
+| `open_questions[].why` | string |  |  |
 | `note` | string |  |  |
 | `engagement` | object |  | Merge engagement facts into mme.yaml as they become known (sponsor, decisions, deadline, scope, confirmers, interviewees) |
 | `engagement.sponsor` | string |  | Role that commissioned the map |

@@ -414,3 +414,20 @@ test('questions stay open while answers are only proposed; G18; draft coverage',
   assert.ok(q.skipped_ids.includes(purposeQ!.id));
   assert.ok(computeGaps(loadModel(dir)).some((g) => g.code === 'G18' && g.element === 'seg-smb'));
 });
+
+test('open questions are appended per phase with numbered ids', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Question test' }, occasion: 'baseline' });
+  writeFileSync(join(dir, 'open-questions.md'), '# Open questions\n\n## Phase 1 – init\n\n- **INIT-1** Who sponsors the map?\n\n## Catalog gaps\n\n- retail\n');
+  const r = ops.updateProgress(dir, {
+    open_questions: [
+      { phase: 'init', text: 'What is the deadline?', to: 'Owner' },
+      { phase: 'value-streams', text: 'Where do orders get stuck?', to: 'Head of Operations', why: 'Bottlenecks' },
+      { phase: 'value-streams', text: 'Who owns the flow end to end?' },
+    ],
+  });
+  assert.deepEqual(r.open_questions_added, ['INIT-2', 'VS-1', 'VS-2']);
+  const text = readFileSync(join(dir, 'open-questions.md'), 'utf8');
+  assert.ok(text.indexOf('INIT-2') < text.indexOf('## Catalog gaps'), 'appended inside the init section');
+  assert.match(text, /## Phase 8: value-streams\n\n- \*\*VS-1\*\* \(Head of Operations\) Where do orders get stuck\? \*Why:\* Bottlenecks\n- \*\*VS-2\*\*/);
+});

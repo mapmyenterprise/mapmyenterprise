@@ -325,6 +325,10 @@ export function toolDefinitions(dir: () => string) {
         phase_status: z.enum(PHASE_STATUSES).optional().describe('Default in_progress when phase is given'),
         answered: z.array(z.string()).optional().describe('Question ids answered'),
         partly_answered: z.record(z.string(), z.string()).optional().describe('Question id -> what is still missing, for questions sources answered only in part'),
+        open_questions: z
+          .array(z.object({ phase: z.enum(PHASES), text: z.string(), to: z.string().optional().describe('Role to ask, e.g. "Head of Data"'), why: z.string().optional() }))
+          .optional()
+          .describe('Append questions nobody could answer now to open-questions.md (numbered INIT-1, RES-1, ... per phase); returns the new ids'),
         note: z.string().optional(),
         engagement: engagementInput.optional().describe('Merge engagement facts into mme.yaml as they become known (sponsor, decisions, deadline, scope, confirmers, interviewees)'),
         organisation: z
