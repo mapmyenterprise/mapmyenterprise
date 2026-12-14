@@ -105,6 +105,7 @@ How to read it:
 | G15 | info | Relations proposed with low confidence | Confirmation round; remove what nobody can confirm |
 | G16 | warning | Information object with more than one master system | Phase 7: resolve the conflict or explain it |
 | G17 | info | Information object without data owner | Phase 7 or 5: name an accountable owner for important data |
+| G18 | info | Customer segment without channel or product | Phase 3: how this segment buys and what it buys |
 
 ## Scales
 

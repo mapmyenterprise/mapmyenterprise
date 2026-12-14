@@ -257,6 +257,7 @@ Warnings: `W001` duplicate relation (one relation per type and target; for `acce
 | `G15` | info | Element with outgoing relations that are `proposed` with `confidence: low` (one gap per source element, listing the relations) |
 | `G16` | warning | Information object with more than one master system (a known conflict; resolve it or explain it in the description) |
 | `G17` | info | Information object without data owner (`owner` field, or incoming `responsible_for` from an org unit or role) |
+| `G18` | info | Customer segment that uses no channel or no product |
 
 ### 6.2 Facets and coverage
 
@@ -268,7 +269,7 @@ Coverage per facet is a score from 0 to 100, the mean of three parts:
 2. **Confirmation**: share of the facet's elements with status `confirmed` or `approved`.
 3. **Connection**: share of the facet's elements that pass all connection checks that apply to them (G01–G04, G06, G07, G09–G11). The capabilities facet also reports `assessed`, the share of capabilities without `G05`; assessment is not part of the score.
 
-A connection gap lowers coverage only once the model holds an element type that could close it (G01: application or technology; G02, G04: org unit, role or partner; G03: application; G07, G10: capability), so an early phase is not marked down for work planned in a later one; the gap is still reported. Each facet also reports `connection_gaps`: the gap codes and counts that lower its connection part (for example `{ G03: 14 }` when no information object has a master system yet). Facets with depth `none` for the occasion are excluded. The overall score is the mean of included facets, rounded to an integer.
+A connection gap lowers coverage only once the model holds an element type that could close it (G01: application or technology; G02, G04: org unit, role or partner; G03: application; G07, G10: capability), so an early phase is not marked down for work planned in a later one; the gap is still reported. Each facet also reports `connection_gaps`: the gap codes and counts that lower its connection part (for example `{ G03: 14 }` when no information object has a master system yet). Facets with depth `none` for the occasion are excluded. The overall score is the mean of included facets, rounded to an integer. Each facet and the whole map also report a `draft` score, the mean of presence and connection without confirmation: it shows how far the agent's part is, for example after an unattended run.
 
 ## 7. Method: phases
 
@@ -353,7 +354,7 @@ Name `mapmyenterprise`, transport stdio. One server works on one model folder (r
 | `mme_init` | `organisation` {name, industry?, size?, country?, website?, markets?, source?, confidence?}, `engagement?`, `occasion?`, `name?`, `language?`, `catalogs?` | Creates `mme.yaml` and `elements/` with init `in_progress`; refuses if `mme.yaml` exists unless `overwrite: true` |
 | `mme_status` | – | Manifest, counts per type and status, coverage per facet, top 10 gaps, phase progress, suggested next phase, playbook; `initialised: false` (not an error) in a folder without a map |
 | `mme_upsert` | `elements`: list of partial elements (id required; type and name required when creating) ; `merge?` (default true) | Created/updated ids, per-element errors. Missing provenance defaults to `{status: proposed, confidence: medium, by: agent, source: "agent"}` |
-| `mme_get` | `id` | Element plus incoming relations |
+| `mme_get` | `id` or `ids` (up to 50) | Element(s) with outgoing and incoming relations and children |
 | `mme_search` | `type?` (string or list), `status?`, `text?`, `parent?`, `tag?`, `limit?` (50) | Matching elements (id, type, name, status, confidence, parent) |
 | `mme_delete` | `ids`, `cascade?` (false) | Deleted ids; without cascade refuses when other elements reference them; with cascade also removes incoming relations and deletes the subtree of children |
 | `mme_link` | `relations`: list of {source, type, target, mode?, description?, provenance?} | Added and already present relations as one line each ("source type target"), rejected ones with reason |
@@ -363,7 +364,7 @@ Name `mapmyenterprise`, transport stdio. One server works on one model folder (r
 | `mme_validate` | – | `{ valid, errors[], warnings[] }` |
 | `mme_gaps` | `codes?`, `facet?`, `severity?` | Gaps `{code, severity, element, message}`, coverage per facet, and `caveats` for checks that cannot be evaluated yet (for example G13 without maturity or criticality) |
 | `mme_impact` | `id`, `depth?` (3) | Elements reachable through relations and hierarchy, upstream and downstream, grouped by type |
-| `mme_next_questions` | `phase?` (default: current phase), `limit?` (5) | Open questions for the phase filtered by occasion depth, answered list and `skip_if_exists` (`skipped_ids` names the skipped ones); partly answered questions carry `still_missing` |
+| `mme_next_questions` | `phase?` (default: current phase), `limit?` (5) | Open questions for the phase filtered by occasion depth, answered list and `skip_if_exists` (`skipped_ids` names the skipped ones; a question is skipped only when a matching element is confirmed or approved; with proposals only, it stays open with `proposals` as a confirmation question); partly answered questions carry `still_missing` |
 | `mme_progress` | `phase?`, `phase_status?`, `answered?` (question ids), `partly_answered?` (id → what is missing), `note?`, `engagement?`, `organisation?` | Updated progress, engagement and organisation facts |
 | `mme_catalog` | `action`: `list` / `show` / `apply` / `playbook`; `catalog?` (catalog or playbook id); `include?` (L1 ids); `max_level?` (default 2) | List or tree; apply creates capabilities as `proposed`, `confidence: low` (a template is not evidence) with `source: "catalog:<id>@<version>"` and `catalog_ref`, skipping existing ids; playbook returns the occasion's playbook as Markdown |
 | `mme_import` | `type` (default `application`), `csv` (text) or `path`, `mapping?` {column: field}, `dry_run?` (true) | Plan or result: create / update (matched by id, name or alias, case- and punctuation-insensitive) / skip |

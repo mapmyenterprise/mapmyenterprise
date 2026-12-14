@@ -130,7 +130,7 @@ async function main(argv: string[]): Promise<number> {
       out(`${s.elements} elements, ${s.relations} relations · validation: ${s.validation.valid ? 'valid' : `${s.validation.errors} error(s)`}, ${s.validation.warnings} warning(s)\n`);
       out('Elements by type (proposed / confirmed / approved):');
       for (const [t, c] of Object.entries(s.counts)) out(`  ${t.padEnd(20)} ${String(c.total).padStart(4)}   ${c.proposed} / ${c.confirmed} / ${c.approved}`);
-      out(`\nCoverage ${s.coverage.overall}/100`);
+      out(`\nCoverage ${s.coverage.overall}/100 (draft ${s.coverage.draft}: without confirmation)`);
       for (const [f, c] of Object.entries(s.coverage.facets)) out(`  ${f.padEnd(14)} ${bar(c!.score)} ${String(c!.score).padStart(3)}  (${c!.depth}, ${c!.elements} elements)`);
       out('\nPhases:');
       for (const [p, st] of Object.entries(s.phases)) out(`  ${p === s.current_phase ? '▶' : ' '} ${p.padEnd(14)} ${st}`);
@@ -166,7 +166,7 @@ async function main(argv: string[]): Promise<number> {
         out(JSON.stringify({ coverage, gaps: shown }, null, 2));
         return 0;
       }
-      out(`Coverage ${coverage.overall}/100`);
+      out(`Coverage ${coverage.overall}/100 (draft ${coverage.draft}: without confirmation)`);
       for (const [f, c] of Object.entries(coverage.facets)) out(`  ${f.padEnd(14)} ${bar(c!.score)} ${String(c!.score).padStart(3)}`);
       out(`\n${shown.length} gap(s)${values.all ? '' : ` (plus ${gaps.length - shown.length} informational; --all shows them)`}:`);
       for (const g of shown) out(fmtProblem(g));

@@ -107,6 +107,12 @@ export function computeGaps(model: Model): Gap[] {
         }
         break;
       }
+      case 'customer_segment': {
+        const used = (el.relations ?? []).filter((r) => r.type === 'uses').map((r) => els.get(r.target)?.type);
+        const missing = [!used.includes('channel') && 'channel', !used.includes('product') && 'product'].filter(Boolean);
+        if (missing.length) add('G18', 'info', el, `Customer segment "${el.name}" uses no ${missing.join(' and no ')}.`);
+        break;
+      }
       case 'product': {
         const enabled = inc(el.id, 'enables').some((r) => els.get(r.source)?.type === 'capability');
         if (!enabled) add('G10', 'info', el, `Product "${el.name}" has no enabling capability.`);
@@ -153,12 +159,16 @@ export interface FacetCoverage {
   connection: number;
   /** Gap codes (with counts) that lower the connection part, e.g. { G03: 14 } */
   connection_gaps: Record<string, number>;
+  /** Mean of presence and connection: the agent's part, before people confirm (shows progress of unattended runs). */
+  draft: number;
   /** Capabilities only: share without G05 (assessed as far as the method asks). */
   assessed?: number;
 }
 
 export interface Coverage {
   overall: number;
+  /** Mean of the facets' draft scores (presence and connection, without confirmation). */
+  draft: number;
   facets: Partial<Record<Facet, FacetCoverage>>;
 }
 
@@ -175,6 +185,7 @@ export function computeCoverage(model: Model, gaps: Gap[] = computeGaps(model)):
   const failing = new Set(gaps.filter((g) => counts(g.code)).map((g) => g.element));
   const facets: Partial<Record<Facet, FacetCoverage>> = {};
   const scores: number[] = [];
+  const drafts: number[] = [];
   for (const f of FACETS) {
     const d = depth[f];
     if (d === 'none') continue;
@@ -189,7 +200,9 @@ export function computeCoverage(model: Model, gaps: Gap[] = computeGaps(model)):
     const ids = new Set(els.map((e) => e.id));
     const open: Record<string, number> = {};
     for (const g of gaps) if (counts(g.code) && g.element && ids.has(g.element)) open[g.code] = (open[g.code] ?? 0) + 1;
-    facets[f] = { score, elements: n, confirmed, depth: d, presence: Math.round(presence), confirmation: Math.round(confirmation), connection: Math.round(connection), connection_gaps: open };
+    const draft = Math.round((presence + connection) / 2);
+    drafts.push(draft);
+    facets[f] = { score, draft, elements: n, confirmed, depth: d, presence: Math.round(presence), confirmation: Math.round(confirmation), connection: Math.round(connection), connection_gaps: open };
     if (f === 'capabilities') {
       // Assessment is reported next to the score, not inside "connection".
       const caps = els.filter((e) => e.type === 'capability');
@@ -198,7 +211,8 @@ export function computeCoverage(model: Model, gaps: Gap[] = computeGaps(model)):
     scores.push(score);
   }
   const overall = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
-  return { overall, facets };
+  const draft = drafts.length ? Math.round(drafts.reduce((a, b) => a + b, 0) / drafts.length) : 0;
+  return { overall, draft, facets };
 }
 
 // ---------------- impact ----------------
@@ -287,9 +301,10 @@ export function currentPhase(model: Model): Phase {
   return 'review';
 }
 
-function matchesSkip(model: Model, cond: Record<string, unknown> | undefined): boolean {
-  if (!cond || typeof cond !== 'object') return false;
+function matchesSkip(model: Model, cond: Record<string, unknown> | undefined): Element[] {
+  if (!cond || typeof cond !== 'object') return [];
   const { type, ...rest } = cond as { type?: string } & Record<string, unknown>;
+  const found: Element[] = [];
   for (const el of model.elements.values()) {
     if (type && el.type !== type) continue;
     let ok = true;
@@ -300,9 +315,9 @@ function matchesSkip(model: Model, cond: Record<string, unknown> | undefined): b
         break;
       }
     }
-    if (ok) return true;
+    if (ok) found.push(el);
   }
-  return false;
+  return found;
 }
 
 export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
@@ -317,18 +332,20 @@ export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
   const answered = new Set(model.manifest?.progress?.answered_questions ?? []);
   const partly = model.manifest?.progress?.partly_answered ?? {};
   const all = loadQuestions(p, model);
-  const open: Question[] = [];
+  const open: (Question & { proposals?: string[] })[] = [];
   const skippedIds: string[] = [];
   for (const q of all) {
     if (answered.has(q.id)) continue;
     const occ = q.occasions ?? ['all'];
     if (!occ.includes('all') && !occ.includes(occasion)) continue;
     if (depthRank(q.depth ?? 'light') > depthRank(phaseDepth)) continue;
-    if (matchesSkip(model, q.skip_if_exists)) {
+    const known = matchesSkip(model, q.skip_if_exists);
+    // Skip only what a person confirmed. Proposals keep the question open as a confirmation question.
+    if (known.some((e) => e.provenance?.status === 'confirmed' || e.provenance?.status === 'approved')) {
       skippedIds.push(q.id);
       continue;
     }
-    open.push(q);
+    open.push(known.length ? { ...q, proposals: known.slice(0, 8).map((e) => e.id) } : q);
   }
   return {
     phase: p,
@@ -346,6 +363,7 @@ export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
       creates: q.creates,
       follow_ups: q.follow_ups,
       ...(partly[q.id] ? { still_missing: partly[q.id] } : {}),
+      ...(q.proposals ? { proposals: q.proposals, ask_as: 'confirmation: show the proposals and ask to confirm or correct them' } : {}),
     })),
     playbook: playbookForOccasion(model),
     ...(note ? { note } : {}),

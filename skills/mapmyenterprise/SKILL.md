@@ -106,7 +106,7 @@ Afterwards, an interactive `/mapmyenterprise review` works through `open-questio
 | `mme_assess` | Set capability maturity, importance, criticality |
 | `mme_delete` | Remove rejected proposals |
 | `mme_validate` | Check schema and relation rules |
-| `mme_gaps` | Gap checks G01–G17 and coverage per facet |
+| `mme_gaps` | Gap checks G01–G18 and coverage per facet |
 | `mme_impact` | Trace what depends on an element |
 | `mme_next_questions`, `mme_progress` | Drive the interview and record progress |
 | `mme_catalog` | List, show and apply capability catalogs |

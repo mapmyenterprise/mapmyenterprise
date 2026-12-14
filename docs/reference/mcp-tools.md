@@ -129,11 +129,12 @@ Create or update one or many elements (batch). New elements default to provenanc
 
 **Get an element** · read-only
 
-Read one element with its outgoing relations, incoming relations and children (names resolved).
+Read one element (id) or up to 50 (ids) with outgoing relations, incoming relations and children (names resolved).
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | string | yes |  |
+| `id` | string |  |  |
+| `ids` | string[] |  | Read several elements at once |
 
 ### mme_search
 
@@ -248,7 +249,7 @@ No input.
 
 **Gaps and coverage** · read-only
 
-Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without business owner (vendors do not count), G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner, G15 low-confidence proposed relations, G16 several master systems, G17 information object without data owner. Use it in the review phase and to decide what to ask next.
+Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without business owner (vendors do not count), G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner, G15 low-confidence proposed relations, G16 several master systems, G17 information object without data owner, G18 customer segment without channel or product. Use it in the review phase and to decide what to ask next.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |

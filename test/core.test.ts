@@ -395,3 +395,21 @@ test('an application can support a channel', () => {
   const l = ops.linkElements(dir, [{ source: 'app-shop', type: 'supports', target: 'chan-webshop' }]);
   assert.equal(l.rejected.length, 0, JSON.stringify(l.rejected));
 });
+
+test('questions stay open while answers are only proposed; G18; draft coverage', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Proposal test' }, occasion: 'baseline' });
+  ops.upsertElements(dir, [
+    { id: 'goal-purpose', type: 'goal', name: 'Purpose', kind: 'purpose', provenance: { source: 'website' } },
+    { id: 'seg-smb', type: 'customer_segment', name: 'Small businesses', kind: 'b2b', provenance: { source: 'website' } },
+  ]);
+  let q = nextQuestions(loadModel(dir), 'identity', 20);
+  const purposeQ = q.questions.find((x) => x.proposals?.includes('goal-purpose'));
+  assert.ok(purposeQ, 'purpose question stays open with the proposal: ' + JSON.stringify(q.questions.map((x) => x.id)));
+  const cov = computeCoverage(loadModel(dir));
+  assert.ok(cov.draft > cov.overall, 'nothing confirmed yet: draft is above the score');
+  ops.confirmElements(dir, ['goal-purpose'], 'confirmed', 'Owner');
+  q = nextQuestions(loadModel(dir), 'identity', 20);
+  assert.ok(q.skipped_ids.includes(purposeQ!.id));
+  assert.ok(computeGaps(loadModel(dir)).some((g) => g.code === 'G18' && g.element === 'seg-smb'));
+});

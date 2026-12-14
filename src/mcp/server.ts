@@ -152,10 +152,24 @@ export function toolDefinitions(dir: () => string) {
     {
       name: 'mme_get',
       title: 'Get an element',
-      description: 'Read one element with its outgoing relations, incoming relations and children (names resolved).',
-      input: { id: z.string() },
+      description: 'Read one element (id) or up to 50 (ids) with outgoing relations, incoming relations and children (names resolved).',
+      input: { id: z.string().optional(), ids: z.array(z.string()).max(50).optional().describe('Read several elements at once') },
       readOnly: true,
-      handler: (a) => getElement(dir(), a.id as string),
+      handler: (a) => {
+        const ids = [...((a.ids as string[] | undefined) ?? []), ...(a.id ? [a.id as string] : [])];
+        if (!ids.length) throw new Error('Give id or ids.');
+        if (ids.length === 1) return getElement(dir(), ids[0]);
+        const found = [];
+        const unknown: string[] = [];
+        for (const id of ids) {
+          try {
+            found.push(getElement(dir(), id));
+          } catch {
+            unknown.push(id);
+          }
+        }
+        return { elements: found, unknown };
+      },
     },
     {
       name: 'mme_search',
@@ -258,7 +272,7 @@ export function toolDefinitions(dir: () => string) {
       name: 'mme_gaps',
       title: 'Gaps and coverage',
       description:
-        'Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without business owner (vendors do not count), G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner, G15 low-confidence proposed relations, G16 several master systems, G17 information object without data owner. Use it in the review phase and to decide what to ask next.',
+        'Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without business owner (vendors do not count), G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner, G15 low-confidence proposed relations, G16 several master systems, G17 information object without data owner, G18 customer segment without channel or product. Use it in the review phase and to decide what to ask next.',
       input: {
         codes: z.array(z.string()).optional().describe('Filter, e.g. ["G01","G03"]'),
         facet: z.enum(['identity', 'experience', 'capabilities', 'organisation', 'applications', 'information', 'value-streams', 'change']).optional(),
