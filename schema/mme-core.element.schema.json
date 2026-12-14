@@ -612,9 +612,10 @@
             "division",
             "department",
             "team",
-            "location"
+            "location",
+            "board"
           ],
-          "description": "Unit kind"
+          "description": "Unit kind; board = governance body such as a supervisory or management board"
         },
         "headcount": {
           "type": "integer",

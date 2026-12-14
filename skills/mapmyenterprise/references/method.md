@@ -101,6 +101,7 @@ How to read it:
 | G11 | warning | Orphan element | Link it or delete it |
 | G12 | warning | Proposed element with low confidence | Verify or delete |
 | G13 | warning | Capability with importance − maturity ≥ 2 and high criticality | Candidate for investment, highlight in review |
+| G14 | info | Capability with more than one responsible owner | Agree one accountable owner in the organisation phase |
 
 ## Scales
 

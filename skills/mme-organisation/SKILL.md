@@ -23,7 +23,7 @@ Facet: **organisation** (`org_unit`, `role`, `partner`).
 
 ## Procedure
 
-1. **Structure.** If a spreadsheet exists, import it with `mme_import` (`type: "org_unit"`, `dry_run: true` first). Otherwise propose units from research. Use `parent` for the hierarchy: legal entity → division → department → team. Stop at the level where accountability for capabilities sits; teams below that are noise for an MVM.
+1. **Structure.** If a spreadsheet exists, import it with `mme_import` (`type: "org_unit"`, `dry_run: true` first). Otherwise propose units from research. Use `parent` for the hierarchy: legal entity → division → department → team. Stop at the level where accountability for capabilities sits; teams below that are noise for an MVM. Governance bodies (supervisory board, management board, country boards) are `kind: "board"`. Give each capability one accountable owner; `G14` flags capabilities with several.
 2. **Roles.** Create one `role` per accountable position (Head of Logistics, IT Lead, CFO). Link each role to its unit: `role-… part_of org-…`. Never create elements for named people.
 3. **Partners.** Ask which external organisations perform or support important work: logistics carriers, IT service providers, outsourced accounting, key suppliers, regulators. Create `partner` elements; use generic names ("Regional cold-chain carrier") if the client prefers not to name them.
 4. **Ownership round.** Show the L1 capabilities (and critical L2s) as a batch with a proposed owner role or unit each. Ask "Who decides how this works and is accountable for results?" Record with `mme_link`:

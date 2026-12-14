@@ -407,7 +407,15 @@ export function assessCapabilities(dir: string, list: AssessInput[]) {
 
 export function updateProgress(
   dir: string,
-  input: { phase?: Phase; phase_status?: PhaseStatus; answered?: string[]; note?: string; engagement?: Engagement; organisation?: Partial<Manifest['organisation']> },
+  input: {
+    phase?: Phase;
+    phase_status?: PhaseStatus;
+    answered?: string[];
+    partly_answered?: Record<string, string>;
+    note?: string;
+    engagement?: Engagement;
+    organisation?: Partial<Manifest['organisation']>;
+  },
 ) {
   const model = requireModel(dir);
   const m = model.manifest!;
@@ -426,6 +434,15 @@ export function updateProgress(
     m.progress.phases[input.phase] = input.phase_status ?? 'in_progress';
   }
   for (const q of input.answered ?? []) if (!m.progress.answered_questions.includes(q)) m.progress.answered_questions.push(q);
+  for (const [q, missing] of Object.entries(input.partly_answered ?? {})) {
+    if (m.progress.answered_questions.includes(q)) continue;
+    (m.progress.partly_answered ??= {})[q] = missing;
+  }
+  // A question answered in full is no longer partly answered.
+  if (m.progress.partly_answered) {
+    for (const q of m.progress.answered_questions) delete m.progress.partly_answered[q];
+    if (!Object.keys(m.progress.partly_answered).length) delete m.progress.partly_answered;
+  }
   if (input.note) (m.progress.log ??= []).push({ at: new Date().toISOString().slice(0, 16).replace('T', ' '), note: input.note });
   writeManifest(model, m);
   return { progress: m.progress, engagement: m.engagement ?? null, organisation: m.organisation, current_phase: currentPhase(model) };

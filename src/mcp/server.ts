@@ -76,7 +76,7 @@ const elementInput = z
   })
   .catchall(z.unknown())
   .describe(
-    'Partial element. Type-specific fields: goal{kind: purpose|goal|outcome, kpi, horizon}; capability{level, assessment{maturity 0-5, importance 0-5, criticality none|low|medium|high, note, confidence, source}}; value_stream{stages[{name, description}], trigger, value}; process{kind: core|management|support}; customer_segment{kind: b2b|b2c|public|internal}; product{kind: product|service|digital}; channel{kind: digital|physical|personal|partner}; org_unit{kind: legal_entity|division|department|team|location, headcount}; partner{kind: supplier|service_provider|alliance|regulator|other}; information_object{classification: public|internal|confidential|secret, personal_data}; application{vendor, product_name, hosting: on_premise|private_cloud|public_cloud|saas|hybrid, disposition: tolerate|invest|migrate|eliminate, users, annual_cost}; technology{kind, vendor, version}; initiative{kind: project|programme|epic, state: idea|planned|running|done|stopped, start, end}. Custom data goes into "extra". Set a field to null to remove it.',
+    'Partial element. Type-specific fields: goal{kind: purpose|goal|outcome, kpi, horizon}; capability{level, assessment{maturity 0-5, importance 0-5, criticality none|low|medium|high, note, confidence, source}}; value_stream{stages[{name, description}], trigger, value}; process{kind: core|management|support}; customer_segment{kind: b2b|b2c|public|internal}; product{kind: product|service|digital}; channel{kind: digital|physical|personal|partner}; org_unit{kind: legal_entity|division|department|team|location|board, headcount}; partner{kind: supplier|service_provider|alliance|regulator|other}; information_object{classification: public|internal|confidential|secret, personal_data}; application{vendor, product_name, hosting: on_premise|private_cloud|public_cloud|saas|hybrid, disposition: tolerate|invest|migrate|eliminate, users, annual_cost}; technology{kind, vendor, version}; initiative{kind: project|programme|epic, state: idea|planned|running|done|stopped, start, end}. Custom data goes into "extra". Set a field to null to remove it.',
   );
 
 function ok(data: unknown) {
@@ -256,7 +256,7 @@ export function toolDefinitions(dir: () => string) {
       name: 'mme_gaps',
       title: 'Gaps and coverage',
       description:
-        'Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without owner, G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality. Use it in the review phase and to decide what to ask next.',
+        'Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without owner, G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner. Use it in the review phase and to decide what to ask next.',
       input: {
         codes: z.array(z.string()).optional().describe('Filter, e.g. ["G01","G03"]'),
         facet: z.enum(['identity', 'experience', 'capabilities', 'organisation', 'applications', 'information', 'value-streams', 'change']).optional(),
@@ -307,6 +307,7 @@ export function toolDefinitions(dir: () => string) {
         phase: z.enum(PHASES).optional(),
         phase_status: z.enum(PHASE_STATUSES).optional().describe('Default in_progress when phase is given'),
         answered: z.array(z.string()).optional().describe('Question ids answered'),
+        partly_answered: z.record(z.string(), z.string()).optional().describe('Question id -> what is still missing, for questions sources answered only in part'),
         note: z.string().optional(),
         engagement: engagementInput.optional().describe('Merge engagement facts into mme.yaml as they become known (sponsor, decisions, deadline, scope, confirmers, interviewees)'),
         organisation: z

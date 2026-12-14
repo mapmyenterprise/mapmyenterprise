@@ -282,3 +282,21 @@ test('assessment: importance first, own confidence; coverage does not penalise l
   assert.ok(cov && cov.connection > 0, JSON.stringify(cov));
   assert.equal(cov?.connection_gaps.G01, undefined);
 });
+
+test('organisation: board kind, G14 for several owners, partly answered questions', async () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Owner test' }, occasion: 'baseline' });
+  const r = ops.upsertElements(dir, [
+    { id: 'org-supervisory-board', type: 'org_unit', name: 'Supervisory Board', kind: 'board', provenance: { source: 'test' } },
+    { id: 'org-a', type: 'org_unit', name: 'A', relations: [{ type: 'responsible_for', target: 'cap-x' }], provenance: { source: 'test' } },
+    { id: 'org-b', type: 'org_unit', name: 'B', relations: [{ type: 'responsible_for', target: 'cap-x' }], provenance: { source: 'test' } },
+    { id: 'cap-x', type: 'capability', name: 'X', provenance: { source: 'test' } },
+  ]);
+  assert.equal(r.rejected.length, 0, JSON.stringify(r.rejected));
+  assert.ok(computeGaps(loadModel(dir)).some((g) => g.code === 'G14' && g.element === 'cap-x'));
+  ops.updateProgress(dir, { partly_answered: { 'q-identity-goals': 'Ranking of the goals' } });
+  const q = nextQuestions(loadModel(dir), 'identity', 20);
+  assert.equal(q.questions.find((x) => x.id === 'q-identity-goals')?.still_missing, 'Ranking of the goals');
+  ops.updateProgress(dir, { answered: ['q-identity-goals'] });
+  assert.equal(loadModel(dir).manifest?.progress?.partly_answered, undefined);
+});

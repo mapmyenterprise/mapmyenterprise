@@ -55,7 +55,7 @@ Options:
 ```text
 Usage: mapmyenterprise gaps [--model dir] [--json] [--all]
 
-List gaps (G01–G13) and coverage per facet.
+List gaps (G01–G14) and coverage per facet.
 
 Options:
   --model <dir>            Model folder

@@ -65,6 +65,8 @@ progress:
     init: done
     research: in_progress
   answered_questions: [q-init-occasion]   # question ids already answered
+  partly_answered:                         # question id -> what is still missing
+    q-org-owners: Owners below group management
   log:                           # optional decisions/notes, newest last
     - at: 2026-12-14
       note: Scope limited to Austrian entity.
@@ -129,7 +131,7 @@ Ids match `^[a-z][a-z0-9]*(-[a-z0-9]+)+$`, at most 80 characters, start with the
 | `customer_segment` | `kind` | `b2b`, `b2c`, `public`, `internal` |
 | `product` | `kind` | `product`, `service`, `digital` |
 | `channel` | `kind` | `digital`, `physical`, `personal`, `partner` |
-| `org_unit` | `kind` | `legal_entity`, `division`, `department`, `team`, `location` |
+| `org_unit` | `kind` | `legal_entity`, `division`, `department`, `team`, `location`, `board` (governance body) |
 | | `headcount` | integer |
 | `role` | – | – |
 | `partner` | `kind` | `supplier`, `service_provider`, `alliance`, `regulator`, `other` |
@@ -251,6 +253,7 @@ Warnings: `W001` duplicate relation, `W002` element name used by two elements of
 | `G11` | info | Element without any relation, parent or child (orphan); goals of kind `purpose` excepted. Never add placeholder relations to silence it |
 | `G12` | warning | `proposed` element with `confidence: low`, except elements whose source is a catalog (`catalog:…`) |
 | `G13` | warning | High gap: capability with importance − maturity ≥ 2 and criticality `high` |
+| `G14` | info | Capability with more than one responsible owner (`owner` plus incoming `responsible_for`) |
 
 ### 6.2 Facets and coverage
 
@@ -358,7 +361,7 @@ Name `mapmyenterprise`, transport stdio. One server works on one model folder (r
 | `mme_gaps` | `codes?`, `facet?`, `severity?` | Gaps `{code, severity, element, message}` and coverage per facet |
 | `mme_impact` | `id`, `depth?` (3) | Elements reachable through relations and hierarchy, upstream and downstream, grouped by type |
 | `mme_next_questions` | `phase?` (default: current phase), `limit?` (5) | Open questions for the phase filtered by occasion depth, answered list and `skip_if_exists` |
-| `mme_progress` | `phase?`, `phase_status?`, `answered?` (question ids), `note?`, `engagement?`, `organisation?` | Updated progress, engagement and organisation facts |
+| `mme_progress` | `phase?`, `phase_status?`, `answered?` (question ids), `partly_answered?` (id → what is missing), `note?`, `engagement?`, `organisation?` | Updated progress, engagement and organisation facts |
 | `mme_catalog` | `action`: `list` / `show` / `apply` / `playbook`; `catalog?` (catalog or playbook id); `include?` (L1 ids); `max_level?` (default 2) | List or tree; apply creates capabilities as `proposed`, `confidence: low` (a template is not evidence) with `source: "catalog:<id>@<version>"` and `catalog_ref`, skipping existing ids; playbook returns the occasion's playbook as Markdown |
 | `mme_import` | `type` (default `application`), `csv` (text) or `path`, `mapping?` {column: field}, `dry_run?` (true) | Plan or result: create / update (matched by id, name or alias, case- and punctuation-insensitive) / skip |
 | `mme_export` | `formats` (list of `markdown`, `context`, `archimate`, `csv`, `mermaid`, `html`, or `all`), `out?` (default `<model>/exports`) | Written file paths |

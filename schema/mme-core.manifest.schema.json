@@ -137,6 +137,13 @@
             },
             "additionalProperties": false
           }
+        },
+        "partly_answered": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Question id -> what is still missing"
         }
       },
       "additionalProperties": false

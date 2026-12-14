@@ -246,7 +246,7 @@ No input.
 
 **Gaps and coverage** · read-only
 
-Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without owner, G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality. Use it in the review phase and to decide what to ask next.
+Gap check and coverage per facet. Codes: G01 leaf capability without application, G02 application without owner, G03 information object without master system, G04 L1 capability without responsible unit, G05 capability not assessed, G06 goal without contributors, G07 value stream without stages/capabilities, G08 still proposed, G09 application without disposition/lifecycle, G10 product without enabling capability, G11 orphan, G12 proposed with low confidence, G13 high gap and high criticality, G14 capability with more than one owner. Use it in the review phase and to decide what to ask next.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -288,6 +288,7 @@ Record progress in mme.yaml: set a phase status (not_started | in_progress | rea
 | `phase` | `init` \| `research` \| `identity` \| `capabilities` \| `organisation` \| `applications` \| `information` \| `value-streams` \| `review` |  |  |
 | `phase_status` | `not_started` \| `in_progress` \| `ready_for_review` \| `done` \| `skipped` |  | Default in_progress when phase is given |
 | `answered` | string[] |  | Question ids answered |
+| `partly_answered` | map |  | Question id -> what is still missing, for questions sources answered only in part |
 | `note` | string |  |  |
 | `engagement` | object |  | Merge engagement facts into mme.yaml as they become known (sponsor, decisions, deadline, scope, confirmers, interviewees) |
 | `engagement.sponsor` | string |  | Role that commissioned the map |

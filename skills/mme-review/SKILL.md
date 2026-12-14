@@ -1,6 +1,6 @@
 ---
 name: mme-review
-description: Phase 9 of /mapmyenterprise. Reviews and releases the map. Runs validation and gap checks (G01-G13), reports coverage per facet against the occasion, runs a final confirmation round for proposed elements, captures initiatives that already change the map, approves elements, and produces the exports - Map Viewer and poster, report, AI context pack, ArchiMate exchange file, CSV, Mermaid. Use when the user wants to review, check, finish, approve, publish or hand over a map, check coverage or gaps, or produce exports for management, architects or other AI agents.
+description: Phase 9 of /mapmyenterprise. Reviews and releases the map. Runs validation and gap checks (G01-G14), reports coverage per facet against the occasion, runs a final confirmation round for proposed elements, captures initiatives that already change the map, approves elements, and produces the exports - Map Viewer and poster, report, AI context pack, ArchiMate exchange file, CSV, Mermaid. Use when the user wants to review, check, finish, approve, publish or hand over a map, check coverage or gaps, or produce exports for management, architects or other AI agents.
 license: Apache-2.0
 metadata:
   part-of: mapmyenterprise

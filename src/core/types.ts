@@ -224,6 +224,8 @@ export interface Manifest {
   progress?: {
     phases?: Partial<Record<Phase, PhaseStatus>>;
     answered_questions?: string[];
+    /** Question id -> what is still missing. */
+    partly_answered?: Record<string, string>;
     log?: { at: string; note: string }[];
   };
   created?: string;

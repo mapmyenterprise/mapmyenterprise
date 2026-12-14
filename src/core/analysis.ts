@@ -61,6 +61,8 @@ export function computeGaps(model: Model): Gap[] {
           const owned = ids.some((id) => inc(id, 'responsible_for').length > 0 || !!els.get(id)?.owner);
           if (!owned) add('G04', 'warning', el, `Level-1 capability "${el.name}" has no responsible org unit, role or partner.`);
         }
+        const owners = inc(el.id, 'responsible_for').length + (el.owner ? 1 : 0);
+        if (owners > 1) add('G14', 'info', el, `Capability "${el.name}" has ${owners} responsible owners; the method expects one accountable owner (others contribute).`);
         const a = el.assessment ?? {};
         if (!a.importance) add('G05', 'info', el, `Capability "${el.name}" is not assessed (importance 1–5, then maturity where importance is 3 or more).`);
         else if (!a.maturity && a.importance >= 3) add('G05', 'info', el, `Capability "${el.name}" has importance ${a.importance} but no maturity.`);
@@ -281,6 +283,7 @@ export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
     ? (facets.map((f) => depth[f]).sort((a, b) => depthRank(b) - depthRank(a))[0] ?? 'standard')
     : 'standard';
   const answered = new Set(model.manifest?.progress?.answered_questions ?? []);
+  const partly = model.manifest?.progress?.partly_answered ?? {};
   const all = loadQuestions(p, model);
   const open: Question[] = [];
   let skippedKnown = 0;
@@ -303,7 +306,14 @@ export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
     answered: all.filter((q) => answered.has(q.id)).length,
     skipped_already_known: skippedKnown,
     open_count: open.length,
-    questions: open.slice(0, limit).map((q) => ({ id: q.id, text: q.text, why: q.why, creates: q.creates, follow_ups: q.follow_ups })),
+    questions: open.slice(0, limit).map((q) => ({
+      id: q.id,
+      text: q.text,
+      why: q.why,
+      creates: q.creates,
+      follow_ups: q.follow_ups,
+      ...(partly[q.id] ? { still_missing: partly[q.id] } : {}),
+    })),
     playbook: playbookForOccasion(model),
     hint:
       open.length === 0
