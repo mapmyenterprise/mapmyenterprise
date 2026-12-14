@@ -46,3 +46,15 @@ test('CLI: help, version, init, catalog, import, validate, export', () => {
   const st = run('status', '--model', dir, '--json');
   assert.equal(JSON.parse(st.stdout).elements, 7);
 });
+
+test('CLI: a relative --out is resolved against the working directory', () => {
+  const base = tempDir();
+  const dir = join(base, 'map');
+  assert.equal(run('init', dir, '--org', 'Out Test GmbH', '--occasion', 'baseline').status, 0);
+  const res = spawnSync(process.execPath, [CLI, 'export', '--model', dir, '--format', 'csv', '--out', 'rel-out'], {
+    encoding: 'utf8', cwd: base, env: { ...process.env, MME_CATALOGS_DIR: FIXTURE_CATALOGS, MME_MODEL_DIR: '' },
+  });
+  assert.equal(res.status, 0, res.stderr);
+  assert.ok(existsSync(join(base, 'rel-out', 'csv', 'elements.csv')), 'export lands next to the working directory');
+  assert.ok(!existsSync(join(dir, 'rel-out')), 'not inside the model folder');
+});

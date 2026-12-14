@@ -110,7 +110,7 @@ Write exports (default all formats into <model>/exports).
 Options:
   --model <dir>            Model folder
   --format <list>          Comma-separated formats or all (repeatable)
-  --out <dir>              Output folder, relative to the model folder
+  --out <dir>              Output folder, relative to the current directory (default: <model>/exports)
 
 Examples:
   mapmyenterprise export --format html,archimate

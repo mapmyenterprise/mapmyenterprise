@@ -224,7 +224,7 @@ async function main(argv: string[]): Promise<number> {
         return 1;
       }
       const formats = (values.format ?? ['all']).flatMap((f) => f.split(','));
-      const res = exportModel(model, formats, values.out);
+      const res = exportModel(model, formats, values.out ? resolve(values.out) : undefined);
       if (values.json) out(JSON.stringify(res, null, 2));
       else {
         out(`Exported ${res.formats.join(', ')} to ${res.out}:`);

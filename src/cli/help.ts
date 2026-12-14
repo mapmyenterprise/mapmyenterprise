@@ -71,7 +71,7 @@ export const COMMANDS: CommandHelp[] = [
     name: 'export',
     usage: 'mapmyenterprise export [--format all|markdown|context|archimate|csv|mermaid|html] [--out dir]',
     summary: 'Write exports (default all formats into <model>/exports).',
-    options: [['--model <dir>', 'Model folder'], ['--format <list>', 'Comma-separated formats or all (repeatable)'], ['--out <dir>', 'Output folder, relative to the model folder']],
+    options: [['--model <dir>', 'Model folder'], ['--format <list>', 'Comma-separated formats or all (repeatable)'], ['--out <dir>', 'Output folder, relative to the current directory (default: <model>/exports)']],
     examples: ['mapmyenterprise export --format html,archimate'],
   },
   {
