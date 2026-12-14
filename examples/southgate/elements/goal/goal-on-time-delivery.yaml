@@ -1,0 +1,14 @@
+id: goal-on-time-delivery
+type: goal
+name: Keep on-time delivery at 98 % or better
+description: Deliveries arrive in the agreed time window, complete and in perfect condition.
+kind: goal
+owner: role-head-of-logistics
+kpi: 'On-time-in-full rate >= 98 % (2026: 98.1 %)'
+horizon: '2027'
+provenance:
+  status: approved
+  confidence: high
+  source: Interview CEO, 2026-12-08; KPI from logistics dashboard
+  by: human
+  updated: 2026-12-11

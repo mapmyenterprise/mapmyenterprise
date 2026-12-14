@@ -1,0 +1,139 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to (re)release, e.g. v0.1.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - id: v
+        name: Tag matches package.json
+        run: |
+          tag="${{ inputs.tag || github.ref_name }}"
+          version="$(node -p "require('./package.json').version")"
+          [ "$tag" = "v$version" ] || { echo "::error::Tag $tag does not match package.json version $version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  github-release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build example exports
+        run: |
+          node dist/mapmyenterprise.mjs export --model examples/southgate --format all --out out/southgate
+          (cd out && zip -qr ../southgate-example-exports.zip southgate)
+          cp out/southgate/viewer/index.html southgate-map-viewer.html
+          cp out/southgate/archimate/model.xml southgate-exchange-format.xml
+      - name: Release notes from CHANGELOG
+        run: |
+          v="${{ needs.verify.outputs.version }}"
+          awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          printf '\n---\nInstall: `/plugin marketplace add mapmyenterprise/mapmyenterprise` in Claude Code, or `npx -y mapmyenterprise setup` for any agent. Docs: https://mapmyenterprise.com/docs/\n' >> notes.md
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ needs.verify.outputs.tag }}"
+          pre=""; case "$tag" in v0.*) pre="--prerelease";; esac
+          gh release view "$tag" >/dev/null 2>&1 && gh release delete "$tag" --yes
+          gh release create "$tag" $pre --title "/mapmyenterprise $tag" --notes-file notes.md \
+            dist/mapmyenterprise.mjs southgate-example-exports.zip southgate-map-viewer.html southgate-exchange-format.xml
+
+  npm:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Publish to npm
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::warning::NPM_TOKEN secret not set; skipping npm publish."
+            exit 0
+          fi
+          npm publish --provenance --access public
+
+  docker:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.tag }}
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: |
+            ghcr.io/mapmyenterprise/mapmyenterprise:${{ needs.verify.outputs.version }}
+            ghcr.io/mapmyenterprise/mapmyenterprise:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/mapmyenterprise/mapmyenterprise
+            org.opencontainers.image.description=/mapmyenterprise MCP server and CLI
+            org.opencontainers.image.licenses=Apache-2.0
+            org.opencontainers.image.version=${{ needs.verify.outputs.version }}
+
+  website:
+    needs: [github-release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger website rebuild
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::SITE_DISPATCH_TOKEN not set; the website picks up the release with its nightly build."
+            exit 0
+          fi
+          gh api repos/mapmyenterprise/mapmyenterprise.github.io/dispatches -f event_type=toolkit-release

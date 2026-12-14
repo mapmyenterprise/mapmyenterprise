@@ -1,0 +1,95 @@
+# Question catalog, phase 4: capabilities
+# Licence: CC BY-SA 4.0 · Authors: mapmyenterprise contributors
+phase: capabilities
+questions:
+  - id: q-capabilities-shape
+    text: Here are the main areas of what organisations like yours must be able to do. Which of them do you do, which not, and what is missing?
+    why: Tailors the catalog's L1 capabilities to the organisation.
+    creates: [capability]
+    depth: light
+    occasions: [all]
+    follow_ups: [q-capabilities-detail]
+
+  - id: q-capabilities-detail
+    text: Within each area, are these the right building blocks? Is anything here really two things, or are two things really one?
+    why: Tailors L2 capabilities and fixes the granularity.
+    creates: [capability]
+    depth: standard
+    occasions: [all]
+
+  - id: q-capabilities-unique
+    text: Which abilities are special to your business and would not appear in a generic list?
+    why: Industry and company-specific capabilities are usually the differentiating ones.
+    creates: [capability]
+    depth: light
+    occasions: [all]
+
+  - id: q-capabilities-importance
+    text: For each building block, would a customer notice if you were only average at it? How important is it for your strategy, from 1 (commodity) to 5 (why customers choose you)?
+    why: Strategic importance, the first axis of the heatmap.
+    creates: [capability]
+    depth: light
+    occasions: [all]
+
+  - id: q-capabilities-maturity
+    text: How well does it work today? 1 ad hoc and dependent on individuals, 2 works but informal, 3 documented and consistent, 4 measured and steered, 5 continuously improved.
+    why: Maturity, the second axis; the gap between importance and maturity shows where to invest.
+    creates: [capability]
+    depth: standard
+    occasions: [all]
+
+  - id: q-capabilities-criticality
+    text: If this stopped working for a day, what would break? Would revenue stop or would you miss a legal obligation?
+    why: Operational criticality, decisive for NIS2/DORA and for continuity planning.
+    creates: [capability]
+    depth: standard
+    occasions: [all]
+
+  - id: q-capabilities-goals
+    text: Which of these building blocks contribute most to the goals we captured earlier?
+    why: Links capabilities to goals so importance is grounded in strategy.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-capabilities-offering
+    text: Which building blocks make your main products, services and channels possible?
+    why: Links capabilities to the experience facet (enables).
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-capabilities-outsourced
+    text: Which of these do partners do for you, fully or partly?
+    why: Outsourced capabilities need partner ownership and supplier risk attention.
+    creates: [partner]
+    depth: standard
+    occasions: [nis2-dora, erp-replacement, m-and-a, reorganisation]
+
+  - id: q-capabilities-ai-potential
+    text: Where do people spend a lot of time on repetitive reading, writing, checking, answering or planning?
+    why: Repetitive knowledge work is where AI use cases usually pay off first.
+    creates: [capability]
+    depth: standard
+    occasions: [ai-adoption]
+
+  - id: q-capabilities-critical-services
+    text: Which services must keep running even during a cyber attack or outage, and for how long could each be down at most?
+    why: Identifies critical and important functions and their tolerance for disruption.
+    creates: [capability, product]
+    depth: standard
+    occasions: [nis2-dora]
+
+  - id: q-capabilities-erp-fit
+    text: Which of these building blocks should the ERP support, and where does today's solution fall short?
+    why: Defines the functional scope and the pain points for ERP selection.
+    creates: []
+    depth: standard
+    occasions: [erp-replacement]
+
+  - id: q-capabilities-duplicates
+    text: Which building blocks exist in both organisations, and which only in one?
+    why: Shows overlaps to consolidate and complements to protect after a merger.
+    creates: []
+    depth: standard
+    occasions: [m-and-a]

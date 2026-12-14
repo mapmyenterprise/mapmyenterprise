@@ -1,0 +1,80 @@
+# Question catalog, phase 2: research
+# Licence: CC BY-SA 4.0 · Authors: mapmyenterprise contributors
+# Research questions are answered by the agent from documents, not asked in interviews.
+# The last questions go to the user only when documents are missing.
+phase: research
+questions:
+  - id: q-research-purpose
+    text: What does the organisation say about its purpose, mission or promise (website, annual report)?
+    why: First proposal for the purpose goal, to be confirmed in the identity phase.
+    creates: [goal]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: goal, kind: purpose }
+
+  - id: q-research-offering
+    text: What does the organisation sell, to whom, and through which channels (website, product pages, price lists)?
+    why: Seeds the experience facet so the identity interview can confirm instead of collect.
+    creates: [customer_segment, product, channel]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: product }
+
+  - id: q-research-structure
+    text: Which legal entities, sites, departments and leadership roles are visible (imprint, about page, org chart, register entries)?
+    why: Seeds the organisation facet and the ownership round.
+    creates: [org_unit, role]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: org_unit }
+
+  - id: q-research-partners
+    text: Which partners, important suppliers and service providers are named (press releases, references, privacy policy processor list)?
+    why: Partners often run critical capabilities; the processor list also reveals SaaS applications.
+    creates: [partner, application]
+    depth: standard
+    occasions: [all]
+
+  - id: q-research-systems
+    text: Which systems and technologies are mentioned in job ads, case studies, login pages, app stores or the privacy policy?
+    why: Gives the application inventory a head start before the IT interview.
+    creates: [application, technology]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: application }
+
+  - id: q-research-goals
+    text: Which goals, figures or ambitions are published (strategy statements, annual report, news, sustainability report)?
+    why: Seeds goals and outcomes with KPIs.
+    creates: [goal]
+    depth: standard
+    occasions: [all]
+    skip_if_exists: { type: goal, kind: goal }
+
+  - id: q-research-initiatives
+    text: Which projects, investments, new sites, acquisitions or system changes have been announced?
+    why: Initiatives already changing the map matter for every occasion.
+    creates: [initiative]
+    depth: light
+    occasions: [all]
+
+  - id: q-research-industry-capabilities
+    text: Which industry-specific abilities does the business clearly need (e.g. cold chain for fresh food, field service for machines)?
+    why: Flags capabilities to add on top of the catalog in phase 4.
+    creates: [capability]
+    depth: standard
+    occasions: [all]
+
+  - id: q-research-regulation
+    text: Which regulations and certifications are mentioned (ISO certificates, food safety, financial supervision, critical infrastructure)?
+    why: Hints at compliance capabilities and the criticality of services.
+    creates: [capability, partner]
+    depth: standard
+    occasions: [nis2-dora, erp-replacement, m-and-a]
+
+  - id: q-research-missing-documents
+    text: The public sources do not cover some areas. Could you share an org chart, an application or licence list, or a strategy paper?
+    why: Asked to the user only when public research leaves facets empty.
+    creates: []
+    depth: light
+    occasions: [all]

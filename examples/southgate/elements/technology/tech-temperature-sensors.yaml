@@ -1,0 +1,14 @@
+id: tech-temperature-sensors
+type: technology
+name: Temperature Sensors
+description: Sensors in cold rooms and trucks feeding the cold chain portal.
+kind: device
+provenance:
+  status: proposed
+  confidence: medium
+  source: Interview Head of Logistics, 2026-12-09 (mentioned in passing)
+  by: agent
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-temperature-monitoring

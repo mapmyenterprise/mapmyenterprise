@@ -1,0 +1,28 @@
+id: cap-account-management
+type: capability
+name: Key Account Management
+description: 'Personal care for the largest customers: visits, assortment advice, annual agreements. Renamed from the catalog''s ''Customer Account Management''.'
+parent: cap-sales-and-service
+level: 2
+assessment:
+  maturity: 4
+  importance: 4
+  criticality: medium
+  note: Nine key account managers cover about 70 % of revenue.
+catalog_ref: cross-industry@0.1.0#cap-account-management
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: enables
+  target: seg-restaurants-catering
+- type: enables
+  target: seg-public-institutions
+- type: enables
+  target: chan-field-sales
+- type: accesses
+  target: info-customer
+  mode: create

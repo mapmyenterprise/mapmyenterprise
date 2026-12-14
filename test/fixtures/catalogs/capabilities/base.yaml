@@ -1,0 +1,21 @@
+id: base
+name: Test base catalog
+version: 1.0.0
+license: CC-BY-SA-4.0
+extends: null
+capabilities:
+  - id: cap-sales
+    name: Sales
+    children:
+      - id: cap-order-management
+        name: Order Management
+        children:
+          - id: cap-order-entry
+            name: Order Entry
+      - id: cap-pricing
+        name: Pricing
+  - id: cap-finance
+    name: Finance
+    children:
+      - id: cap-accounting
+        name: Accounting

@@ -1,0 +1,18 @@
+id: cap-workforce-planning
+type: capability
+name: Workforce and Shift Planning
+description: Plan warehouse and driver shifts against expected volume.
+parent: cap-people-management
+level: 2
+assessment:
+  maturity: 2
+  importance: 4
+  criticality: medium
+  note: Shifts planned in Excel one week ahead; the volume forecast is not used.
+catalog_ref: cross-industry@0.1.0#cap-workforce-planning
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08

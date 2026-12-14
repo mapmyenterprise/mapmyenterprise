@@ -1,0 +1,84 @@
+# Question catalog, phase 5: organisation
+# Licence: CC BY-SA 4.0 · Authors: mapmyenterprise contributors
+phase: organisation
+questions:
+  - id: q-organisation-structure
+    text: Which departments or business units are there, and how are they grouped?
+    why: Org units are the home of ownership.
+    creates: [org_unit]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: org_unit }
+
+  - id: q-organisation-leaders
+    text: Which leadership positions exist, and which unit does each lead?
+    why: Roles carry accountability; we store roles, never named people.
+    creates: [role]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: role }
+
+  - id: q-organisation-sites
+    text: At which sites or locations does the organisation work, and what happens at each?
+    why: Sites matter for logistics, continuity and reorganisation decisions.
+    creates: [org_unit]
+    depth: standard
+    occasions: [all]
+
+  - id: q-organisation-ownership
+    text: For each main area of what you do, who decides how it works and is accountable for its results?
+    why: Ownership per capability; gaps here are among the most valuable findings.
+    creates: []
+    depth: light
+    occasions: [all]
+    follow_ups: [q-organisation-shared-ownership]
+
+  - id: q-organisation-shared-ownership
+    text: Are there areas where several people feel responsible, or where nobody does?
+    why: Overlaps and blind spots in accountability, a classic reorganisation finding.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-organisation-partners
+    text: Which external companies do important work for you, for example logistics, IT operations, accounting or production?
+    why: Partners that perform capabilities are dependencies and risks.
+    creates: [partner]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: partner }
+
+  - id: q-organisation-headcount
+    text: Roughly how many people work in each unit? Please only from the org chart or HR figures.
+    why: Shows where effort goes; used in reorganisation and M&A.
+    creates: [org_unit]
+    depth: deep
+    occasions: [reorganisation, m-and-a]
+
+  - id: q-organisation-ict-providers
+    text: Which IT and cloud providers support your critical services, and is there a contract with service levels and exit options for each?
+    why: Third-party ICT risk is a core topic in NIS2 and DORA.
+    creates: [partner]
+    depth: standard
+    occasions: [nis2-dora]
+
+  - id: q-organisation-security-roles
+    text: Who is responsible for information security, data protection and business continuity?
+    why: Security and continuity need clear owners, especially for NIS2/DORA.
+    creates: [role]
+    depth: standard
+    occasions: [nis2-dora, ai-adoption]
+
+  - id: q-organisation-ai-roles
+    text: Who would own AI use cases, data quality and the rules for using AI tools?
+    why: AI adoption fails without business owners and governance.
+    creates: [role]
+    depth: standard
+    occasions: [ai-adoption]
+
+  - id: q-organisation-future
+    text: If you could redesign the organisation, which responsibilities would you move, merge or split?
+    why: Captures the target picture for reorganisation.
+    creates: [initiative]
+    depth: deep
+    occasions: [reorganisation, m-and-a]

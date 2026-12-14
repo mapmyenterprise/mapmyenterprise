@@ -1,0 +1,26 @@
+id: vs-onboard-new-customer
+type: value_stream
+name: Prospect to Active Customer
+description: From first contact to a customer who orders regularly online.
+trigger: A food business shows interest.
+value: A new customer orders easily and regularly.
+stages:
+- name: Qualify
+- name: Agree conditions
+- name: Set up account and credit limit
+- name: First orders and app training
+provenance:
+  status: confirmed
+  confidence: high
+  source: Value stream workshop, 2026-12-10
+  by: human
+  updated: 2026-12-10
+relations:
+- type: uses
+  target: cap-account-management
+- type: uses
+  target: cap-credit-management
+- type: uses
+  target: cap-customer-conditions-management
+- type: contributes_to
+  target: goal-grow-digital-share

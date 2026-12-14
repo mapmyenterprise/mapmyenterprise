@@ -1,0 +1,103 @@
+# Manufacturing capability catalog for /mapmyenterprise
+# Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+# Authors: mapmyenterprise contributors
+# Original work. Extends the cross-industry catalog for discrete and process manufacturers.
+id: manufacturing
+name: Manufacturing capability catalog
+version: 0.1.0
+license: CC-BY-SA-4.0
+description: >-
+  For discrete and process manufacturers, from engineering to production, plant maintenance and
+  after-sales service. Apply after cross-industry.
+extends: cross-industry
+capabilities:
+  # --- New L1: product engineering ---------------------------------------------------------
+  - id: cap-product-engineering
+    name: Product Engineering
+    description: Research, design and engineer products so they can be manufactured reliably and economically.
+    children:
+      - id: cap-research-and-development
+        name: Research and Development
+        description: Explore new technologies, materials and concepts and turn them into product ideas.
+      - id: cap-product-design
+        name: Product Design and Engineering
+        description: Design products and their parts, including drawings, models and simulations.
+      - id: cap-bill-of-materials-management
+        name: Bill of Materials Management
+        description: Maintain engineering and manufacturing bills of materials and their variants.
+      - id: cap-engineering-change-management
+        name: Engineering Change Management
+        description: Propose, approve and implement changes to products and their documentation.
+      - id: cap-product-compliance
+        name: Product Compliance and Certification
+        description: Make sure products meet standards and regulations and obtain the required certificates.
+      - id: cap-variant-management
+        name: Variant and Configuration Management
+        description: Define which product variants and options can be combined and how they are built.
+
+  # --- New L1: production ------------------------------------------------------------------
+  - id: cap-production
+    name: Production
+    description: Turn materials into finished products in the required quantity, quality and time.
+    children:
+      - id: cap-production-planning
+        name: Production Planning and Scheduling
+        description: Plan production orders, sequence them and balance capacity, material and people.
+      - id: cap-manufacturing-execution
+        name: Manufacturing Execution
+        description: Run production orders on the shop floor and record quantities, times and scrap.
+      - id: cap-production-quality-control
+        name: Production Quality Control
+        description: Inspect and test during and after production and stop defects early.
+      - id: cap-production-engineering
+        name: Production Engineering
+        description: Design production processes, lines, tools and work instructions.
+      - id: cap-plant-maintenance
+        name: Plant Maintenance
+        description: Keep machines and equipment available through preventive and predictive maintenance.
+      - id: cap-industrial-automation
+        name: Industrial Automation and OT
+        description: Run machine control, sensors and shop-floor networks and connect them to IT.
+      - id: cap-contract-manufacturing-management
+        name: Contract Manufacturing Management
+        description: Steer external producers and subcontracted production steps.
+
+  # --- Supply chain detail -----------------------------------------------------------------
+  - id: cap-material-requirements-planning
+    parent: cap-demand-and-supply-planning
+    name: Material Requirements Planning
+    description: Calculate which materials are needed when, based on production plans and bills of materials.
+  - id: cap-sales-and-operations-planning
+    parent: cap-demand-and-supply-planning
+    name: Sales and Operations Planning
+    description: Agree one plan across sales, production, purchasing and finance every month.
+  - id: cap-intralogistics
+    parent: cap-warehouse-management
+    name: Intralogistics and Line Supply
+    description: Supply production lines with material just in time and move goods within the plant.
+
+  # --- Sales and after-sales ---------------------------------------------------------------
+  - id: cap-configure-price-quote
+    parent: cap-pricing-and-quotation
+    name: Configure, Price, Quote
+    description: Configure customer-specific products, calculate prices and create quotes.
+  - id: cap-after-sales-service
+    parent: cap-sales-and-service
+    name: After-Sales Service
+    description: Support products after delivery with installation, repair, maintenance and spare parts.
+    children:
+      - id: cap-field-service-management
+        name: Field Service Management
+        description: Plan and dispatch technicians for installation, maintenance and repair at customer sites.
+      - id: cap-spare-parts-management
+        name: Spare Parts Management
+        description: Plan, stock and deliver spare parts quickly over the product's lifetime.
+      - id: cap-warranty-management
+        name: Warranty and Claims Management
+        description: Assess warranty claims, handle them and feed findings back to engineering.
+
+  # --- Security in the plant ---------------------------------------------------------------
+  - id: cap-ot-security
+    parent: cap-information-security-management
+    name: OT Security
+    description: Protect machines, control systems and shop-floor networks against cyber attacks.

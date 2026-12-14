@@ -1,0 +1,17 @@
+id: tech-sql-server
+type: technology
+name: SQL Server
+description: Database for ERP and WMS.
+kind: database
+lifecycle: phasing_out
+vendor: Microsoft
+version: '2016'
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: runs_on
+  target: tech-on-prem-servers

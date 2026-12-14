@@ -1,0 +1,1152 @@
+{
+  "mme": "0.1",
+  "generated_at": "2026-12-14T20:00:00Z",
+  "generator": "mapmyenterprise 0.1.0 (viewer fixture)",
+  "model": {
+    "name": "SouthGate enterprise map",
+    "organisation": {
+      "name": "SouthGate Inc.",
+      "industry": "wholesale-distribution",
+      "size": "about 240 employees",
+      "country": "AT"
+    },
+    "occasion": "ai-adoption",
+    "description": "Where can AI help first, and what has to be in place for it?",
+    "language": "en"
+  },
+  "elements": [
+    {
+      "id": "goal-purpose",
+      "type": "goal",
+      "name": "Fresh food, simply ordered",
+      "description": "Make fresh, high-quality food easy to order for every business kitchen in the region.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "SouthGate website, about page, read 2026-12-08",
+      "fields": {
+        "kind": "purpose"
+      }
+    },
+    {
+      "id": "goal-on-time-delivery",
+      "type": "goal",
+      "name": "Deliver on time, every time",
+      "description": "Keep delivery reliability at the level customers quote us for.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "goal",
+        "kpi": "On-time delivery at least 98 %",
+        "horizon": "2027"
+      }
+    },
+    {
+      "id": "goal-digital-orders",
+      "type": "goal",
+      "name": "Most orders arrive digitally",
+      "description": "Shift phone and fax orders to the webshop and app.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "goal",
+        "kpi": "70 % of orders via webshop or app",
+        "horizon": "2028"
+      }
+    },
+    {
+      "id": "goal-co2-per-delivery",
+      "type": "goal",
+      "name": "Less CO2 per delivery",
+      "description": null,
+      "status": "proposed",
+      "confidence": "medium",
+      "source": "SouthGate website, about page, read 2026-12-08",
+      "fields": {
+        "kind": "outcome",
+        "kpi": "CO2 per delivery down 20 %",
+        "horizon": "2028"
+      }
+    },
+    {
+      "id": "seg-retailers",
+      "type": "customer_segment",
+      "name": "Independent retailers",
+      "description": "Grocery shops and delis buying fresh and dry goods weekly.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "b2b"
+      }
+    },
+    {
+      "id": "seg-gastronomy",
+      "type": "customer_segment",
+      "name": "Restaurants and caterers",
+      "description": "Kitchens ordering daily, often late in the evening.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "b2b"
+      }
+    },
+    {
+      "id": "prod-food-assortment",
+      "type": "product",
+      "name": "Food assortment",
+      "description": "Over 500 fresh, dry, chilled and frozen products.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "SouthGate website, about page, read 2026-12-08",
+      "fields": {
+        "kind": "product"
+      }
+    },
+    {
+      "id": "prod-digital-ordering",
+      "type": "product",
+      "name": "Digital ordering service",
+      "description": "Webshop and app with real-time stock and order history.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "digital"
+      }
+    },
+    {
+      "id": "chan-webshop",
+      "type": "channel",
+      "name": "Webshop",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "digital"
+      }
+    },
+    {
+      "id": "chan-mobile-app",
+      "type": "channel",
+      "name": "Mobile app",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "digital"
+      }
+    },
+    {
+      "id": "chan-phone-orders",
+      "type": "channel",
+      "name": "Phone and fax orders",
+      "description": "Still a third of gastronomy orders.",
+      "status": "proposed",
+      "confidence": "medium",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "personal"
+      }
+    },
+    {
+      "id": "cap-sales-service",
+      "type": "capability",
+      "name": "Sales and customer service",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "level": 1,
+      "assessment": {
+        "maturity": 3,
+        "importance": 5,
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "cap-order-management",
+      "type": "capability",
+      "name": "Order management",
+      "description": "Capture, confirm and track customer orders across all channels.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-sales-service",
+      "level": 2,
+      "owner": "role-head-of-sales",
+      "assessment": {
+        "maturity": 3,
+        "importance": 5,
+        "criticality": "high",
+        "note": "Webshop orders are automated, phone orders are keyed in manually."
+      }
+    },
+    {
+      "id": "cap-order-capture",
+      "type": "capability",
+      "name": "Order capture",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-order-management",
+      "level": 3,
+      "assessment": {
+        "maturity": 2,
+        "importance": 5,
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "cap-order-tracking",
+      "type": "capability",
+      "name": "Order tracking",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-order-management",
+      "level": 3,
+      "assessment": {
+        "maturity": 4,
+        "importance": 4,
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "cap-customer-service",
+      "type": "capability",
+      "name": "Customer service",
+      "description": "Complaints, returns and questions by phone, chat and email.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-sales-service",
+      "level": 2,
+      "assessment": {
+        "maturity": 3,
+        "importance": 4,
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "cap-key-accounts",
+      "type": "capability",
+      "name": "Key account management",
+      "description": null,
+      "status": "proposed",
+      "confidence": "medium",
+      "source": "Catalog: cross-industry@0.1.0",
+      "parent": "cap-sales-service",
+      "level": 2,
+      "assessment": {
+        "maturity": 2,
+        "importance": 3,
+        "criticality": "low"
+      }
+    },
+    {
+      "id": "cap-supply-chain",
+      "type": "capability",
+      "name": "Logistics and warehousing",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "level": 1,
+      "assessment": {
+        "maturity": 3,
+        "importance": 5,
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "cap-warehousing",
+      "type": "capability",
+      "name": "Warehousing",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-supply-chain",
+      "level": 2,
+      "assessment": {
+        "maturity": 4,
+        "importance": 4,
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "cap-cold-chain",
+      "type": "capability",
+      "name": "Cold chain monitoring",
+      "description": "Temperature logging from receipt to delivery.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-warehousing",
+      "level": 3,
+      "assessment": {
+        "maturity": 3,
+        "importance": 5,
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "cap-route-planning",
+      "type": "capability",
+      "name": "Route planning",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-supply-chain",
+      "level": 2,
+      "assessment": {
+        "maturity": 4,
+        "importance": 4,
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "cap-delivery",
+      "type": "capability",
+      "name": "Delivery and proof of delivery",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-supply-chain",
+      "level": 2,
+      "assessment": {
+        "maturity": 3,
+        "importance": 5,
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "cap-assortment",
+      "type": "capability",
+      "name": "Assortment and purchasing",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "level": 1,
+      "assessment": {
+        "maturity": 3,
+        "importance": 4,
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "cap-supplier-management",
+      "type": "capability",
+      "name": "Supplier management",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-assortment",
+      "level": 2,
+      "assessment": {
+        "maturity": 3,
+        "importance": 3,
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "cap-demand-forecasting",
+      "type": "capability",
+      "name": "Demand forecasting",
+      "description": "Forecast demand per article and day to cut waste.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-assortment",
+      "level": 2,
+      "assessment": {
+        "maturity": 2,
+        "importance": 5,
+        "criticality": "high",
+        "note": "Done in spreadsheets by two buyers."
+      }
+    },
+    {
+      "id": "cap-seasonal-planning",
+      "type": "capability",
+      "name": "Seasonal planning",
+      "description": null,
+      "status": "proposed",
+      "confidence": "low",
+      "source": "Catalog: wholesale-distribution@0.1.0",
+      "parent": "cap-demand-forecasting",
+      "level": 3
+    },
+    {
+      "id": "cap-corporate",
+      "type": "capability",
+      "name": "Corporate management",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "level": 1,
+      "assessment": {
+        "maturity": 3,
+        "importance": 3,
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "cap-finance",
+      "type": "capability",
+      "name": "Finance and accounting",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "cap-corporate",
+      "level": 2,
+      "assessment": {
+        "maturity": 4,
+        "importance": 3,
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "cap-sustainability-reporting",
+      "type": "capability",
+      "name": "Sustainability reporting",
+      "description": null,
+      "status": "proposed",
+      "confidence": "medium",
+      "source": "SouthGate website, about page, read 2026-12-08",
+      "parent": "cap-corporate",
+      "level": 2
+    },
+    {
+      "id": "org-southgate",
+      "type": "org_unit",
+      "name": "SouthGate Inc.",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "legal_entity",
+        "headcount": 240
+      }
+    },
+    {
+      "id": "org-sales",
+      "type": "org_unit",
+      "name": "Sales",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "org-southgate",
+      "fields": {
+        "kind": "department",
+        "headcount": 38
+      }
+    },
+    {
+      "id": "org-logistics",
+      "type": "org_unit",
+      "name": "Logistics",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "parent": "org-southgate",
+      "fields": {
+        "kind": "department",
+        "headcount": 120
+      }
+    },
+    {
+      "id": "role-head-of-sales",
+      "type": "role",
+      "name": "Head of Sales",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10"
+    },
+    {
+      "id": "role-logistics-lead",
+      "type": "role",
+      "name": "Head of Logistics",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10"
+    },
+    {
+      "id": "partner-coldtrans",
+      "type": "partner",
+      "name": "Regional cold-chain carrier",
+      "description": "Delivers frozen goods to remote customers.",
+      "status": "proposed",
+      "confidence": "medium",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "service_provider"
+      }
+    },
+    {
+      "id": "info-customer",
+      "type": "information_object",
+      "name": "Customer",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "classification": "confidential",
+        "personal_data": true
+      }
+    },
+    {
+      "id": "info-order",
+      "type": "information_object",
+      "name": "Customer order",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "classification": "internal",
+        "personal_data": false
+      }
+    },
+    {
+      "id": "info-article",
+      "type": "information_object",
+      "name": "Article",
+      "description": "Product master data incl. prices and allergens.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "classification": "internal",
+        "personal_data": false
+      }
+    },
+    {
+      "id": "app-erp",
+      "type": "application",
+      "name": "ERP",
+      "description": "Finance, purchasing and inventory.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "owner": "role-head-of-sales",
+      "lifecycle": "active",
+      "fields": {
+        "vendor": "Microsoft",
+        "product_name": "Dynamics 365 Business Central",
+        "hosting": "saas",
+        "disposition": "invest",
+        "users": 140,
+        "annual_cost": 86000
+      }
+    },
+    {
+      "id": "app-webshop",
+      "type": "application",
+      "name": "Webshop and app",
+      "description": "B2B shop with real-time stock.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "owner": "org-sales",
+      "lifecycle": "active",
+      "fields": {
+        "vendor": "Shopware",
+        "hosting": "public_cloud",
+        "disposition": "invest",
+        "users": "2,300 customers"
+      }
+    },
+    {
+      "id": "app-wms",
+      "type": "application",
+      "name": "Warehouse management",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "lifecycle": "phasing_out",
+      "fields": {
+        "vendor": "In-house",
+        "hosting": "on_premise",
+        "disposition": "migrate",
+        "users": 60
+      }
+    },
+    {
+      "id": "app-route-planner",
+      "type": "application",
+      "name": "Route planner",
+      "description": null,
+      "status": "proposed",
+      "confidence": "medium",
+      "source": "Licence list, IT, 2026-12-09",
+      "lifecycle": "active",
+      "fields": {
+        "hosting": "saas"
+      }
+    },
+    {
+      "id": "tech-cloud",
+      "type": "technology",
+      "name": "Public cloud platform",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "platform",
+        "vendor": "Hyperscaler"
+      }
+    },
+    {
+      "id": "vs-order-to-delivery",
+      "type": "value_stream",
+      "name": "Order to delivery",
+      "description": "From the customer order to goods in the customer kitchen.",
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "stages": [
+          {
+            "name": "Order",
+            "description": "Webshop, app or phone"
+          },
+          {
+            "name": "Confirm"
+          },
+          {
+            "name": "Pick and pack",
+            "description": "Chilled zones first"
+          },
+          {
+            "name": "Deliver",
+            "description": "Tracked tours"
+          },
+          {
+            "name": "Invoice"
+          }
+        ],
+        "trigger": "Customer places an order",
+        "value": "Fresh goods on time, invoiced correctly"
+      }
+    },
+    {
+      "id": "proc-picking",
+      "type": "process",
+      "name": "Picking and packing",
+      "description": null,
+      "status": "confirmed",
+      "confidence": "high",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "core"
+      }
+    },
+    {
+      "id": "init-ai-forecasting",
+      "type": "initiative",
+      "name": "AI demand forecasting pilot",
+      "description": null,
+      "status": "proposed",
+      "confidence": "medium",
+      "source": "Interview, management team, 2026-12-10",
+      "fields": {
+        "kind": "project",
+        "state": "planned",
+        "start": "2027-02-01",
+        "end": "2027-06-30"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "source": "cap-order-management",
+      "type": "contributes_to",
+      "target": "goal-digital-orders",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "cap-delivery",
+      "type": "contributes_to",
+      "target": "goal-on-time-delivery",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "cap-route-planning",
+      "type": "contributes_to",
+      "target": "goal-co2-per-delivery",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "cap-route-planning",
+      "type": "contributes_to",
+      "target": "goal-on-time-delivery",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "cap-order-management",
+      "type": "enables",
+      "target": "prod-digital-ordering",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "cap-supplier-management",
+      "type": "enables",
+      "target": "prod-food-assortment",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "cap-order-capture",
+      "type": "enables",
+      "target": "chan-webshop",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "seg-retailers",
+      "type": "uses",
+      "target": "chan-webshop",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "seg-retailers",
+      "type": "uses",
+      "target": "prod-food-assortment",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "seg-gastronomy",
+      "type": "uses",
+      "target": "chan-mobile-app",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "seg-gastronomy",
+      "type": "uses",
+      "target": "chan-phone-orders",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "seg-gastronomy",
+      "type": "uses",
+      "target": "prod-food-assortment",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "org-sales",
+      "type": "responsible_for",
+      "target": "cap-sales-service",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "org-logistics",
+      "type": "responsible_for",
+      "target": "cap-supply-chain",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "role-head-of-sales",
+      "type": "responsible_for",
+      "target": "cap-order-management",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "role-logistics-lead",
+      "type": "responsible_for",
+      "target": "cap-warehousing",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "role-logistics-lead",
+      "type": "responsible_for",
+      "target": "app-wms",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "partner-coldtrans",
+      "type": "responsible_for",
+      "target": "cap-cold-chain",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "role-head-of-sales",
+      "type": "part_of",
+      "target": "org-sales",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "role-logistics-lead",
+      "type": "part_of",
+      "target": "org-logistics",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-erp",
+      "type": "supports",
+      "target": "cap-finance",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-erp",
+      "type": "supports",
+      "target": "cap-supplier-management",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-erp",
+      "type": "supports",
+      "target": "cap-order-management",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-webshop",
+      "type": "supports",
+      "target": "cap-order-capture",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-webshop",
+      "type": "supports",
+      "target": "cap-order-tracking",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-wms",
+      "type": "supports",
+      "target": "cap-warehousing",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-wms",
+      "type": "supports",
+      "target": "cap-cold-chain",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-route-planner",
+      "type": "supports",
+      "target": "cap-route-planning",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-route-planner",
+      "type": "supports",
+      "target": "cap-delivery",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-webshop",
+      "type": "supports",
+      "target": "cap-customer-service",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-webshop",
+      "type": "runs_on",
+      "target": "tech-cloud",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-route-planner",
+      "type": "runs_on",
+      "target": "tech-cloud",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "vs-order-to-delivery",
+      "type": "uses",
+      "target": "cap-order-capture",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "vs-order-to-delivery",
+      "type": "uses",
+      "target": "cap-warehousing",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "vs-order-to-delivery",
+      "type": "uses",
+      "target": "cap-route-planning",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "vs-order-to-delivery",
+      "type": "uses",
+      "target": "cap-delivery",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "vs-order-to-delivery",
+      "type": "uses",
+      "target": "cap-finance",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "vs-order-to-delivery",
+      "type": "contributes_to",
+      "target": "goal-on-time-delivery",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "proc-picking",
+      "type": "part_of",
+      "target": "vs-order-to-delivery",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "init-ai-forecasting",
+      "type": "changes",
+      "target": "cap-demand-forecasting",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "init-ai-forecasting",
+      "type": "contributes_to",
+      "target": "goal-co2-per-delivery",
+      "mode": null,
+      "status": "confirmed"
+    },
+    {
+      "source": "app-erp",
+      "type": "accesses",
+      "target": "info-customer",
+      "mode": "master",
+      "status": "confirmed"
+    },
+    {
+      "source": "app-erp",
+      "type": "accesses",
+      "target": "info-order",
+      "mode": "master",
+      "status": "confirmed"
+    },
+    {
+      "source": "app-webshop",
+      "type": "accesses",
+      "target": "info-order",
+      "mode": "create",
+      "status": "confirmed"
+    },
+    {
+      "source": "app-webshop",
+      "type": "accesses",
+      "target": "info-article",
+      "mode": "read",
+      "status": "confirmed"
+    },
+    {
+      "source": "app-wms",
+      "type": "accesses",
+      "target": "info-article",
+      "mode": "read",
+      "status": "confirmed"
+    },
+    {
+      "source": "cap-order-management",
+      "type": "accesses",
+      "target": "info-order",
+      "mode": "update",
+      "status": "confirmed"
+    }
+  ],
+  "coverage": {
+    "overall": 68,
+    "facets": {
+      "identity": {
+        "score": 80,
+        "elements": 4,
+        "confirmed": 3,
+        "depth": "standard"
+      },
+      "experience": {
+        "score": 74,
+        "elements": 7,
+        "confirmed": 6,
+        "depth": "standard"
+      },
+      "capabilities": {
+        "score": 71,
+        "elements": 18,
+        "confirmed": 15,
+        "depth": "deep"
+      },
+      "organisation": {
+        "score": 66,
+        "elements": 6,
+        "confirmed": 5,
+        "depth": "standard"
+      },
+      "applications": {
+        "score": 62,
+        "elements": 5,
+        "confirmed": 4,
+        "depth": "standard"
+      },
+      "information": {
+        "score": 58,
+        "elements": 3,
+        "confirmed": 3,
+        "depth": "standard"
+      },
+      "value-streams": {
+        "score": 70,
+        "elements": 2,
+        "confirmed": 2,
+        "depth": "light"
+      },
+      "change": {
+        "score": 45,
+        "elements": 1,
+        "confirmed": 0,
+        "depth": "light"
+      }
+    }
+  },
+  "gaps": [
+    {
+      "code": "G01",
+      "severity": "warning",
+      "element": "cap-key-accounts",
+      "message": "No application or technology supports this leaf capability."
+    },
+    {
+      "code": "G01",
+      "severity": "warning",
+      "element": "cap-seasonal-planning",
+      "message": "No application or technology supports this leaf capability."
+    },
+    {
+      "code": "G01",
+      "severity": "warning",
+      "element": "cap-sustainability-reporting",
+      "message": "No application or technology supports this leaf capability."
+    },
+    {
+      "code": "G01",
+      "severity": "warning",
+      "element": "cap-demand-forecasting",
+      "message": "Only spreadsheets support this capability."
+    },
+    {
+      "code": "G02",
+      "severity": "warning",
+      "element": "app-route-planner",
+      "message": "No owner and no responsible unit or role."
+    },
+    {
+      "code": "G03",
+      "severity": "warning",
+      "element": "info-article",
+      "message": "No application is master for this information object."
+    },
+    {
+      "code": "G05",
+      "severity": "info",
+      "element": "cap-seasonal-planning",
+      "message": "Maturity and importance are not assessed."
+    },
+    {
+      "code": "G05",
+      "severity": "info",
+      "element": "cap-sustainability-reporting",
+      "message": "Maturity and importance are not assessed."
+    },
+    {
+      "code": "G08",
+      "severity": "info",
+      "element": "cap-key-accounts",
+      "message": "Still proposed by the catalog."
+    },
+    {
+      "code": "G08",
+      "severity": "info",
+      "element": "partner-coldtrans",
+      "message": "Still proposed."
+    },
+    {
+      "code": "G09",
+      "severity": "info",
+      "element": "app-route-planner",
+      "message": "No disposition (tolerate, invest, migrate, eliminate)."
+    },
+    {
+      "code": "G12",
+      "severity": "warning",
+      "element": "cap-seasonal-planning",
+      "message": "Proposed with low confidence: confirm or delete."
+    },
+    {
+      "code": "G13",
+      "severity": "warning",
+      "element": "cap-demand-forecasting",
+      "message": "Importance 5, maturity 2, criticality high."
+    },
+    {
+      "code": "G13",
+      "severity": "warning",
+      "element": "cap-order-capture",
+      "message": "Importance 5, maturity 2, criticality high."
+    }
+  ]
+}

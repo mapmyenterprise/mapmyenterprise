@@ -1,0 +1,285 @@
+import { childIndex, incomingIndex } from './model.ts';
+import { depthRank, loadQuestions, occasionDepth, playbookForOccasion } from './catalogs.ts';
+import type { Question } from './catalogs.ts';
+import type { Depth, Element, ElementType, Facet, Model, Phase, Problem } from './types.ts';
+import { FACET_OF, FACETS, PHASE_FACETS, PHASES } from './types.ts';
+
+// ---------------- gaps ----------------
+
+export interface Gap extends Problem {
+  element: string;
+}
+
+/** Gap codes that count for the "connection" part of coverage (spec §6.2). */
+const CONNECTION_CODES = new Set(['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G09', 'G10', 'G11']);
+
+export function computeGaps(model: Model): Gap[] {
+  const gaps: Gap[] = [];
+  const els = model.elements;
+  const incoming = incomingIndex(model);
+  const children = childIndex(model);
+  const add = (code: string, severity: Gap['severity'], el: Element, message: string) => gaps.push({ code, severity, element: el.id, message });
+  const inc = (id: string, type?: string) => (incoming.get(id) ?? []).filter((r) => !type || r.type === type);
+  const descendants = (id: string): string[] => {
+    const out: string[] = [];
+    const stack = [...(children.get(id) ?? [])];
+    while (stack.length) {
+      const c = stack.pop()!;
+      out.push(c);
+      stack.push(...(children.get(c) ?? []));
+    }
+    return out;
+  };
+
+  for (const el of els.values()) {
+    const prov = el.provenance ?? ({} as Element['provenance']);
+    switch (el.type) {
+      case 'capability': {
+        const kids = children.get(el.id) ?? [];
+        if (kids.length === 0) {
+          const supported = inc(el.id, 'supports').some((r) => {
+            const s = els.get(r.source);
+            return s && (s.type === 'application' || s.type === 'technology');
+          });
+          if (!supported) add('G01', 'warning', el, `Leaf capability "${el.name}" has no supporting application or technology.`);
+        }
+        if (el.level === 1) {
+          const ids = [el.id, ...descendants(el.id)];
+          const owned = ids.some((id) => inc(id, 'responsible_for').length > 0 || !!els.get(id)?.owner);
+          if (!owned) add('G04', 'warning', el, `Level-1 capability "${el.name}" has no responsible org unit, role or partner.`);
+        }
+        const a = el.assessment ?? {};
+        if (!a.maturity || !a.importance) add('G05', 'info', el, `Capability "${el.name}" is not assessed (maturity and importance 1–5).`);
+        if (a.maturity && a.importance && a.importance - a.maturity >= 2 && a.criticality === 'high') {
+          add('G13', 'warning', el, `High gap: "${el.name}" importance ${a.importance}, maturity ${a.maturity}, criticality high.`);
+        }
+        break;
+      }
+      case 'application': {
+        if (!el.owner && inc(el.id, 'responsible_for').length === 0) add('G02', 'warning', el, `Application "${el.name}" has no owner.`);
+        if (!el.disposition || !el.lifecycle) {
+          const missing = [!el.disposition && 'disposition (tolerate/invest/migrate/eliminate)', !el.lifecycle && 'lifecycle'].filter(Boolean).join(' and ');
+          add('G09', 'info', el, `Application "${el.name}" has no ${missing}.`);
+        }
+        break;
+      }
+      case 'information_object': {
+        const master = inc(el.id, 'accesses').some((r) => r.mode === 'master' && els.get(r.source)?.type === 'application');
+        if (!master) add('G03', 'warning', el, `Information object "${el.name}" has no master system (application with accesses mode: master).`);
+        break;
+      }
+      case 'goal': {
+        const kind = (el.kind as string) ?? 'goal';
+        if (kind !== 'purpose') {
+          const ids = [el.id, ...descendants(el.id)];
+          if (!ids.some((id) => inc(id, 'contributes_to').length > 0)) add('G06', 'info', el, `Goal "${el.name}" has nothing contributing to it.`);
+        }
+        break;
+      }
+      case 'value_stream': {
+        const stages = Array.isArray(el.stages) ? el.stages : [];
+        const usesCap = (el.relations ?? []).some((r) => r.type === 'uses' && els.get(r.target)?.type === 'capability');
+        if (!stages.length || !usesCap) {
+          add('G07', 'info', el, `Value stream "${el.name}" ${!stages.length ? 'has no stages' : ''}${!stages.length && !usesCap ? ' and ' : ''}${!usesCap ? 'uses no capability' : ''}.`);
+        }
+        break;
+      }
+      case 'product': {
+        const enabled = inc(el.id, 'enables').some((r) => els.get(r.source)?.type === 'capability');
+        if (!enabled) add('G10', 'info', el, `Product "${el.name}" has no enabling capability.`);
+        break;
+      }
+    }
+    if (prov.status === 'proposed') add('G08', 'info', el, `"${el.name}" is still proposed (not confirmed by a human).`);
+    if (prov.status === 'proposed' && prov.confidence === 'low') add('G12', 'warning', el, `"${el.name}" is proposed with low confidence; verify or remove.`);
+    const isPurpose = el.type === 'goal' && ((el.kind as string) ?? 'goal') === 'purpose';
+    const hasAny = (el.relations?.length ?? 0) > 0 || (incoming.get(el.id)?.length ?? 0) > 0 || !!el.parent || (children.get(el.id)?.length ?? 0) > 0;
+    if (!hasAny && !isPurpose) add('G11', 'warning', el, `"${el.name}" is not connected to anything (orphan).`);
+  }
+  const sevRank = { error: 0, warning: 1, info: 2 } as const;
+  return gaps.sort((a, b) => sevRank[a.severity] - sevRank[b.severity] || a.code.localeCompare(b.code) || a.element.localeCompare(b.element));
+}
+
+// ---------------- coverage ----------------
+
+export interface FacetCoverage {
+  score: number;
+  elements: number;
+  confirmed: number;
+  depth: Depth;
+  presence: number;
+  confirmation: number;
+  connection: number;
+}
+
+export interface Coverage {
+  overall: number;
+  facets: Partial<Record<Facet, FacetCoverage>>;
+}
+
+const MIN_ELEMENTS: Record<Depth, number> = { none: 0, light: 1, standard: 3, deep: 5 };
+
+export function computeCoverage(model: Model, gaps: Gap[] = computeGaps(model)): Coverage {
+  const depth = occasionDepth(model);
+  const failing = new Set(gaps.filter((g) => CONNECTION_CODES.has(g.code)).map((g) => g.element));
+  const facets: Partial<Record<Facet, FacetCoverage>> = {};
+  const scores: number[] = [];
+  for (const f of FACETS) {
+    const d = depth[f];
+    if (d === 'none') continue;
+    const els = [...model.elements.values()].filter((e) => FACET_OF[e.type as ElementType] === f);
+    const n = els.length;
+    const confirmed = els.filter((e) => e.provenance?.status === 'confirmed' || e.provenance?.status === 'approved').length;
+    const presence = Math.min(100, (n / MIN_ELEMENTS[d]) * 100);
+    const confirmation = n ? (confirmed / n) * 100 : 0;
+    const connection = n ? (els.filter((e) => !failing.has(e.id)).length / n) * 100 : 0;
+    const score = Math.round((presence + confirmation + connection) / 3);
+    facets[f] = { score, elements: n, confirmed, depth: d, presence: Math.round(presence), confirmation: Math.round(confirmation), connection: Math.round(connection) };
+    scores.push(score);
+  }
+  const overall = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+  return { overall, facets };
+}
+
+// ---------------- impact ----------------
+
+export interface ImpactEntry {
+  id: string;
+  type: string;
+  name: string;
+  distance: number;
+  via: string;
+}
+
+/**
+ * Dependency semantics: an edge "X depends on Y".
+ *  A supports B -> B depends on A; A runs_on B -> A depends on B; A uses B -> A depends on B;
+ *  A accesses B -> A depends on B; A enables B -> B depends on A; A contributes_to B -> B depends on A;
+ *  A responsible_for B -> B depends on A; A changes B -> B depends on A; A part_of B -> B depends on A;
+ *  parent P of child C -> P depends on C.
+ */
+function dependencyEdges(model: Model): { from: string; to: string; via: string }[] {
+  const edges: { from: string; to: string; via: string }[] = [];
+  for (const el of model.elements.values()) {
+    for (const r of el.relations ?? []) {
+      if (!model.elements.has(r.target)) continue;
+      const forward = ['runs_on', 'uses', 'accesses'].includes(r.type);
+      if (forward) edges.push({ from: el.id, to: r.target, via: r.type });
+      else edges.push({ from: r.target, to: el.id, via: r.type });
+    }
+    if (el.parent && model.elements.has(el.parent)) edges.push({ from: el.parent, to: el.id, via: 'parent' });
+  }
+  return edges;
+}
+
+export function computeImpact(model: Model, id: string, maxDepth = 3) {
+  const root = model.elements.get(id);
+  if (!root) throw new Error(`Unknown element "${id}".`);
+  const edges = dependencyEdges(model);
+  const dependsOn = new Map<string, { to: string; via: string }[]>();
+  const dependents = new Map<string, { from: string; via: string }[]>();
+  for (const e of edges) {
+    (dependsOn.get(e.from) ?? dependsOn.set(e.from, []).get(e.from)!).push({ to: e.to, via: e.via });
+    (dependents.get(e.to) ?? dependents.set(e.to, []).get(e.to)!).push({ from: e.from, via: e.via });
+  }
+  const bfs = (next: (n: string) => { id: string; via: string }[]): ImpactEntry[] => {
+    const seen = new Map<string, ImpactEntry>();
+    let frontier = [id];
+    for (let d = 1; d <= maxDepth && frontier.length; d++) {
+      const nf: string[] = [];
+      for (const n of frontier) {
+        for (const m of next(n)) {
+          if (m.id === id || seen.has(m.id)) continue;
+          const el = model.elements.get(m.id)!;
+          seen.set(m.id, { id: m.id, type: el.type, name: el.name, distance: d, via: m.via });
+          nf.push(m.id);
+        }
+      }
+      frontier = nf;
+    }
+    return [...seen.values()];
+  };
+  const affected = bfs((n) => (dependents.get(n) ?? []).map((x) => ({ id: x.from, via: x.via })));
+  const depends = bfs((n) => (dependsOn.get(n) ?? []).map((x) => ({ id: x.to, via: x.via })));
+  const group = (list: ImpactEntry[]) => {
+    const g: Record<string, ImpactEntry[]> = {};
+    for (const e of list.sort((a, b) => a.distance - b.distance || a.id.localeCompare(b.id))) (g[e.type] ??= []).push(e);
+    return g;
+  };
+  return {
+    element: { id: root.id, type: root.type, name: root.name },
+    max_depth: maxDepth,
+    affected_if_changed_or_failing: group(affected),
+    depends_on: group(depends),
+    counts: { affected: affected.length, depends_on: depends.length },
+  };
+}
+
+// ---------------- phases and questions ----------------
+
+export function currentPhase(model: Model): Phase {
+  const phases = model.manifest?.progress?.phases ?? {};
+  for (const p of PHASES) {
+    const s = phases[p];
+    if (s !== 'done' && s !== 'skipped') return p;
+  }
+  return 'review';
+}
+
+function matchesSkip(model: Model, cond: Record<string, unknown> | undefined): boolean {
+  if (!cond || typeof cond !== 'object') return false;
+  const { type, ...rest } = cond as { type?: string } & Record<string, unknown>;
+  for (const el of model.elements.values()) {
+    if (type && el.type !== type) continue;
+    let ok = true;
+    for (const [k, v] of Object.entries(rest)) {
+      const actual = k === 'kind' && el.type === 'goal' && el.kind === undefined ? 'goal' : el[k];
+      if (actual !== v) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+
+export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
+  const p = phase ?? currentPhase(model);
+  const occasion = model.manifest?.occasion ?? 'baseline';
+  const depth = occasionDepth(model);
+  const facets = PHASE_FACETS[p];
+  const phaseDepth: Depth = facets.length
+    ? (facets.map((f) => depth[f]).sort((a, b) => depthRank(b) - depthRank(a))[0] ?? 'standard')
+    : 'standard';
+  const answered = new Set(model.manifest?.progress?.answered_questions ?? []);
+  const all = loadQuestions(p, model);
+  const open: Question[] = [];
+  let skippedKnown = 0;
+  for (const q of all) {
+    if (answered.has(q.id)) continue;
+    const occ = q.occasions ?? ['all'];
+    if (!occ.includes('all') && !occ.includes(occasion)) continue;
+    if (depthRank(q.depth ?? 'light') > depthRank(phaseDepth)) continue;
+    if (matchesSkip(model, q.skip_if_exists)) {
+      skippedKnown++;
+      continue;
+    }
+    open.push(q);
+  }
+  return {
+    phase: p,
+    occasion,
+    depth: phaseDepth,
+    total_in_catalog: all.length,
+    answered: all.filter((q) => answered.has(q.id)).length,
+    skipped_already_known: skippedKnown,
+    open_count: open.length,
+    questions: open.slice(0, limit).map((q) => ({ id: q.id, text: q.text, why: q.why, creates: q.creates, follow_ups: q.follow_ups })),
+    playbook: playbookForOccasion(model),
+    hint:
+      open.length === 0
+        ? `No open questions for phase ${p}. Review the gaps (mme_gaps) and mark the phase done with mme_progress.`
+        : 'Only ask what documents and the model cannot answer. After an answer: write elements with mme_upsert, then mark the question answered with mme_progress.',
+  };
+}

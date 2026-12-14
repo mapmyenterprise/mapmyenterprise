@@ -1,0 +1,20 @@
+id: app-pos-system
+type: application
+name: Point of Sale
+description: Cash registers in all four shops.
+owner: role-head-baker
+lifecycle: active
+hosting: saas
+disposition: tolerate
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview with the owner, 2026-12-15
+  by: human
+  updated: 2026-12-15
+relations:
+- type: supports
+  target: cap-store-sales
+- type: accesses
+  target: info-daily-sales
+  mode: master

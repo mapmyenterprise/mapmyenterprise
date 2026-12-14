@@ -1,0 +1,142 @@
+# Wholesale and distribution capability catalog for /mapmyenterprise
+# Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+# Authors: mapmyenterprise contributors
+# Original work. Extends the cross-industry catalog with what B2B wholesalers and distributors
+# need, with extra depth for food and fresh goods (cold chain, traceability, shelf life).
+id: wholesale-distribution
+name: Wholesale and distribution capability catalog
+version: 0.1.0
+license: CC-BY-SA-4.0
+description: >-
+  For B2B wholesalers and distributors that buy, store and deliver goods to retailers, restaurants,
+  resellers and businesses. Includes food and fresh-goods specifics. Apply after cross-industry.
+extends: cross-industry
+capabilities:
+  # --- Offering: assortment instead of product development -------------------------------
+  - id: cap-assortment-management
+    parent: cap-offering-management
+    name: Assortment Management
+    description: Decide which articles to carry, for which customer groups, and keep the range profitable.
+    children:
+      - id: cap-range-planning
+        name: Range Planning
+        description: Plan the range per category and season and balance breadth, depth and margin.
+      - id: cap-listing-and-delisting
+        name: Article Listing and Delisting
+        description: Evaluate, introduce and remove articles together with suppliers.
+      - id: cap-private-label-management
+        name: Private Label Management
+        description: Develop and source own-brand articles and manage their specifications.
+
+  # --- Sales: B2B e-commerce and customer conditions ---------------------------------------
+  - id: cap-b2b-e-commerce
+    parent: cap-sales-and-service
+    name: B2B E-Commerce
+    description: Let business customers browse, order and reorder online around the clock.
+    children:
+      - id: cap-webshop-and-app-management
+        name: Webshop and App Management
+        description: Run and improve the online shop and ordering app, including search and recommendations.
+      - id: cap-customer-specific-catalogues
+        name: Customer-Specific Catalogues
+        description: Show each customer their own range, prices and order templates.
+      - id: cap-electronic-ordering
+        name: Electronic Order Exchange
+        description: Exchange orders, confirmations and invoices electronically with larger customers (EDI, punch-out).
+  - id: cap-customer-conditions-management
+    parent: cap-sales-and-service
+    name: Customer Conditions Management
+    description: Manage customer-specific price lists, rebates, bonuses and promotions and settle them correctly.
+  - id: cap-field-sales
+    parent: cap-sales-and-service
+    name: Field Sales and Telesales
+    description: Visit and call customers to take orders, advise them and introduce new articles.
+
+  # --- Procurement: buying for resale -----------------------------------------------------
+  - id: cap-trade-buying
+    parent: cap-procurement
+    name: Trade Buying
+    description: Buy goods for resale from producers and importers, negotiate annual terms and supplier rebates.
+    children:
+      - id: cap-supplier-terms-and-rebates
+        name: Supplier Terms and Rebates
+        description: Agree purchase conditions, track supplier rebates and claim them.
+      - id: cap-replenishment
+        name: Automatic Replenishment
+        description: Reorder stock automatically based on sales, forecasts and lead times.
+      - id: cap-international-sourcing
+        name: International Sourcing
+        description: Source specialities from abroad, including import documentation and quality checks.
+
+  # --- Supply chain: warehouse and transport detail ----------------------------------------
+  - id: cap-goods-receipt-and-inspection
+    parent: cap-warehouse-management
+    name: Goods Receipt and Inspection
+    description: Receive deliveries, check quantity, quality, temperature and best-before dates.
+  - id: cap-picking-and-packing
+    parent: cap-warehouse-management
+    name: Picking and Packing
+    description: Pick customer orders accurately and pack them for safe and compliant transport.
+  - id: cap-cross-docking
+    parent: cap-warehouse-management
+    name: Cross-Docking
+    description: Move goods from incoming to outgoing transport without storing them.
+  - id: cap-route-planning
+    parent: cap-transport-management
+    name: Route Planning
+    description: Plan delivery routes and time windows so goods arrive on time at the lowest cost and emissions.
+  - id: cap-delivery-slot-management
+    parent: cap-transport-management
+    name: Delivery Slot Management
+    description: Offer, book and keep delivery time windows agreed with customers.
+  - id: cap-last-mile-delivery
+    parent: cap-transport-management
+    name: Last-Mile Delivery
+    description: Deliver goods to the customer's door with own drivers or carriers.
+  - id: cap-proof-of-delivery
+    parent: cap-transport-management
+    name: Proof of Delivery
+    description: Capture signatures, photos, temperatures and deviations at delivery and share them with the customer.
+  - id: cap-cold-chain-management
+    parent: cap-supply-chain-and-logistics
+    name: Cold Chain Management
+    description: Keep chilled and frozen goods at the right temperature from receipt to delivery and prove it.
+    children:
+      - id: cap-temperature-monitoring
+        name: Temperature Monitoring
+        description: Measure and record temperatures in storage and vehicles and alert on deviations.
+      - id: cap-cold-chain-documentation
+        name: Cold Chain Documentation
+        description: Keep the temperature records that customers and authorities require.
+  - id: cap-returns-and-waste-management
+    parent: cap-supply-chain-and-logistics
+    name: Returns and Waste Management
+    description: Handle returned goods and returnable packaging and reduce food and packaging waste.
+    children:
+      - id: cap-returnable-packaging-management
+        name: Returnable Packaging Management
+        description: Track crates, pallets and roll containers and their deposits.
+      - id: cap-food-waste-reduction
+        name: Food Waste Reduction
+        description: Sell, donate or recycle goods close to their best-before date instead of discarding them.
+
+  # --- New L1: food safety and traceability ------------------------------------------------
+  - id: cap-food-safety-and-traceability
+    name: Food Safety and Traceability
+    description: Guarantee that food is safe and that every batch can be traced from supplier to customer.
+    children:
+      - id: cap-batch-tracking
+        name: Batch and Lot Tracking
+        description: Record which batch came from which supplier and went to which customer.
+      - id: cap-shelf-life-management
+        name: Shelf-Life Management
+        description: Track best-before and use-by dates and ship goods first-expired, first-out.
+      - id: cap-hygiene-management
+        name: Hygiene and HACCP Management
+        description: Run the hygiene concept, critical control points and their checks.
+      - id: cap-product-recall-management
+        name: Product Recall Management
+        description: Withdraw or recall affected goods quickly and inform customers and authorities.
+      - id: cap-product-specification-management
+        name: Allergen and Specification Management
+        description: Keep ingredient, allergen, origin and labelling information complete and correct.

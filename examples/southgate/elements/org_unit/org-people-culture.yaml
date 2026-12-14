@@ -1,0 +1,16 @@
+id: org-people-culture
+type: org_unit
+name: People and Culture
+description: Recruiting, payroll and training.
+kind: team
+parent: org-finance-administration
+headcount: 5
+provenance:
+  status: approved
+  confidence: high
+  source: Org chart (sources/org-chart.md), received 2026-12-07; confirmed in Interview CEO, 2026-12-08
+  by: human
+  updated: 2026-12-11
+relations:
+- type: responsible_for
+  target: cap-people-management

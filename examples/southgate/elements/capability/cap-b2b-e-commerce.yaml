@@ -1,0 +1,27 @@
+id: cap-b2b-e-commerce
+type: capability
+name: B2B E-Commerce
+description: Run the webshop and app with customer-specific prices, reorder lists and real-time stock.
+parent: cap-sales-and-service
+level: 2
+assessment:
+  maturity: 4
+  importance: 5
+  criticality: high
+  note: Own e-commerce team of four plus an agency; 1,900 customer accounts.
+catalog_ref: wholesale-distribution@0.1.0#cap-b2b-e-commerce
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:wholesale-distribution@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: enables
+  target: chan-webshop
+- type: enables
+  target: chan-mobile-app
+- type: enables
+  target: prod-digital-ordering-services
+- type: contributes_to
+  target: goal-grow-digital-share

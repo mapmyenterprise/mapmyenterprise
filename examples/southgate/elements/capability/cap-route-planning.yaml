@@ -1,0 +1,26 @@
+id: cap-route-planning
+type: capability
+name: Route Planning
+description: Plan daily tours that meet time windows with the fewest kilometres.
+parent: cap-transport-management
+level: 3
+assessment:
+  maturity: 4
+  importance: 4
+  criticality: high
+  note: Daily tour optimisation; CO2-optimised routes since 2024.
+catalog_ref: wholesale-distribution@0.1.0#cap-route-planning
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:wholesale-distribution@0.1.0); assessment from Interview Head of Logistics, 2026-12-09
+  by: human
+  updated: 2026-12-08
+relations:
+- type: contributes_to
+  target: goal-on-time-delivery
+- type: contributes_to
+  target: goal-lower-co2-per-delivery
+- type: accesses
+  target: info-delivery-tour
+  mode: create

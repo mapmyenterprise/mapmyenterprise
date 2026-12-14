@@ -1,0 +1,12 @@
+id: info-sales-history
+type: information_object
+name: Sales History
+description: Order lines per customer and article over time, across webshop, app and order desk.
+classification: confidential
+personal_data: false
+provenance:
+  status: confirmed
+  confidence: medium
+  source: Information workshop, 2026-12-10; spread over ERP, webshop and Excel, no agreed master
+  by: human
+  updated: 2026-12-10

@@ -1,0 +1,130 @@
+# Occasions for /mapmyenterprise: why an organisation is mapped, and how deep each facet goes.
+# Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+# Authors: mapmyenterprise contributors
+#
+# depth values: none | light | standard | deep
+# facets: identity, experience, capabilities, organisation, applications, information, value-streams, change
+version: 0.1.0
+license: CC-BY-SA-4.0
+occasions:
+  - id: baseline
+    name: Baseline map
+    description: >-
+      A balanced first map of the whole organisation, without a specific decision in mind. Good for
+      new architects, new management, strategy work or as the starting point for later occasions.
+    decisions:
+      - Where are the biggest capability gaps relative to strategy?
+      - Which areas need attention first?
+      - What should the architecture roadmap focus on?
+    depth:
+      identity: standard
+      experience: standard
+      capabilities: standard
+      organisation: standard
+      applications: standard
+      information: light
+      value-streams: light
+      change: light
+    playbook: null
+
+  - id: nis2-dora
+    name: NIS2 / DORA readiness
+    description: >-
+      Establish which services, capabilities, systems, data and suppliers are critical, as the basis
+      for scoping, risk assessment and resilience measures under the EU NIS2 Directive or the Digital
+      Operational Resilience Act (DORA). The map supports the work; it is not legal advice.
+    decisions:
+      - Which services and capabilities are critical, and which systems and suppliers do they depend on?
+      - Where are single points of failure and unowned critical assets?
+      - Which ICT third-party providers support critical or important functions?
+    depth:
+      identity: light
+      experience: light
+      capabilities: deep
+      organisation: standard
+      applications: deep
+      information: deep
+      value-streams: standard
+      change: light
+    playbook: nis2-dora
+
+  - id: ai-adoption
+    name: AI adoption
+    description: >-
+      Find where AI creates value first, and whether data, systems and ownership are ready for it.
+      Produces a use-case shortlist tied to capabilities, data and goals, and an AI context pack
+      for agents.
+    decisions:
+      - Which capabilities and value streams benefit most from AI?
+      - Is the data these use cases need available, owned and of sufficient quality?
+      - Which use cases to pilot first, and who owns them?
+    depth:
+      identity: standard
+      experience: standard
+      capabilities: deep
+      organisation: standard
+      applications: deep
+      information: deep
+      value-streams: standard
+      change: standard
+    playbook: ai-adoption
+
+  - id: erp-replacement
+    name: ERP replacement or upgrade
+    description: >-
+      Prepare the decision to replace, upgrade or consolidate the ERP: which capabilities it must
+      support, which satellites and data it touches, and what the target scope is.
+    decisions:
+      - Which capabilities must the new ERP cover, and which stay in specialised systems?
+      - Which applications can be retired, which must be integrated?
+      - Which master data needs cleaning before migration?
+    depth:
+      identity: light
+      experience: standard
+      capabilities: deep
+      organisation: standard
+      applications: deep
+      information: deep
+      value-streams: standard
+      change: standard
+    playbook: erp-replacement
+
+  - id: m-and-a
+    name: Mergers and acquisitions
+    description: >-
+      Understand a target or a newly combined organisation quickly: offering, capabilities,
+      organisation and systems, overlaps and integration risks.
+    decisions:
+      - Where do the organisations overlap or complement each other?
+      - Which systems and capabilities to keep, merge or retire?
+      - What are the integration risks and the first 100 days priorities?
+    depth:
+      identity: standard
+      experience: deep
+      capabilities: deep
+      organisation: deep
+      applications: deep
+      information: standard
+      value-streams: standard
+      change: standard
+    playbook: m-and-a
+
+  - id: reorganisation
+    name: Reorganisation
+    description: >-
+      Redesign the organisation around capabilities and value streams: who should own what, where
+      responsibilities overlap or are missing, and what the change means for people and systems.
+    decisions:
+      - Which capabilities lack a clear owner, or have several?
+      - Which organisational design fits the value streams best?
+      - What must change in roles, responsibilities and systems?
+    depth:
+      identity: standard
+      experience: standard
+      capabilities: deep
+      organisation: deep
+      applications: light
+      information: light
+      value-streams: standard
+      change: standard
+    playbook: reorganisation

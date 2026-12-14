@@ -1,0 +1,22 @@
+id: app-cold-chain-portal
+type: application
+name: Cold Chain Monitoring Portal
+description: Web portal showing temperature curves of cold rooms and trucks; found in the SSO list.
+aliases:
+- Cold chain portal
+- Temp portal
+lifecycle: active
+hosting: saas
+provenance:
+  status: proposed
+  confidence: low
+  source: Application list (sources/application-list.csv), imported 2026-12-09 (SSO export); vendor and owner unknown
+  by: agent
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-temperature-monitoring
+  provenance:
+    status: proposed
+    confidence: low
+    source: Name suggests it; not confirmed

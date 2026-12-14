@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+# generated exports of example and local models
+examples/*/exports/
+exports/
+# local scratch
+.tmp/

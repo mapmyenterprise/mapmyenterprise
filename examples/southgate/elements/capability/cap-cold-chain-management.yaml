@@ -1,0 +1,24 @@
+id: cap-cold-chain-management
+type: capability
+name: Cold Chain Management
+description: Keep chilled and frozen goods at the right temperature from receipt to delivery.
+parent: cap-supply-chain-and-logistics
+level: 2
+assessment:
+  maturity: 4
+  importance: 5
+  criticality: high
+catalog_ref: wholesale-distribution@0.1.0#cap-cold-chain-management
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:wholesale-distribution@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: enables
+  target: prod-fresh-food
+- type: enables
+  target: prod-frozen-food
+- type: contributes_to
+  target: goal-on-time-delivery

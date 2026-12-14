@@ -1,0 +1,506 @@
+# Cross-industry capability catalog for /mapmyenterprise
+# Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+# Authors: mapmyenterprise contributors
+# Original work. Inspired by common practice in business architecture (e.g. the APQC Process
+# Classification Framework as a reference point), but not derived from or copied from any framework.
+id: cross-industry
+name: Cross-industry capability catalog
+version: 0.1.0
+license: CC-BY-SA-4.0
+description: >-
+  Capabilities almost every organisation has, regardless of industry. Start here and add an
+  industry catalog for the core of the business. L1 and L2 fit most mid-sized organisations;
+  L3 is given where decisions typically need more detail (finance, people, sales, procurement, IT).
+extends: null
+capabilities:
+  - id: cap-strategy-management
+    name: Strategy Management
+    description: Set the direction of the organisation, decide priorities and steer the portfolio of activities towards its goals.
+    children:
+      - id: cap-strategic-planning
+        name: Strategic Planning
+        description: Analyse the environment, define strategy and goals, and translate them into plans and priorities.
+      - id: cap-business-performance-management
+        name: Business Performance Management
+        description: Define key figures, track performance against goals and trigger corrective action.
+      - id: cap-portfolio-management
+        name: Portfolio and Investment Management
+        description: Decide which initiatives and investments to fund, balance the portfolio and track the benefits.
+      - id: cap-enterprise-architecture-management
+        name: Enterprise Architecture Management
+        description: Keep a shared map of the business and its systems and use it to guide change decisions.
+      - id: cap-innovation-management
+        name: Innovation Management
+        description: Collect, evaluate and test new ideas for offerings, operations and business models.
+      - id: cap-partnership-management
+        name: Partnership and Alliance Management
+        description: Build and steer strategic partnerships, alliances, acquisitions and joint ventures.
+
+  - id: cap-governance-risk-compliance
+    name: Governance, Risk and Compliance
+    description: Make sure the organisation is directed responsibly, knows its risks and meets its legal and contractual obligations.
+    children:
+      - id: cap-corporate-governance
+        name: Corporate Governance
+        description: Organise decision rights, boards, policies and the oversight of management.
+      - id: cap-risk-management
+        name: Risk Management
+        description: Identify, assess, treat and monitor business, operational and financial risks.
+      - id: cap-compliance-management
+        name: Compliance Management
+        description: Know the applicable laws, regulations and standards, implement controls and prove adherence.
+      - id: cap-legal-services
+        name: Legal Services
+        description: Advise on legal matters, draft and review contracts and handle disputes.
+      - id: cap-data-protection-management
+        name: Data Protection Management
+        description: Protect personal data, keep records of processing and handle data subject requests and breaches.
+      - id: cap-business-continuity-management
+        name: Business Continuity Management
+        description: Prepare for disruptions, plan recovery and keep critical operations running in a crisis.
+      - id: cap-internal-audit
+        name: Internal Audit
+        description: Independently check whether controls, processes and governance work as intended.
+      - id: cap-sustainability-management
+        name: Sustainability and ESG Management
+        description: Set environmental and social targets, measure the footprint and report on sustainability.
+
+  - id: cap-marketing
+    name: Marketing
+    description: Understand markets and customers, build the brand and create demand for the offering.
+    children:
+      - id: cap-market-research
+        name: Market and Customer Research
+        description: Gather and analyse information about markets, competitors and customer needs.
+      - id: cap-brand-management
+        name: Brand Management
+        description: Define and protect the brand, its positioning and its visual and verbal identity.
+      - id: cap-campaign-management
+        name: Campaign Management
+        description: Plan, run and measure marketing campaigns across channels.
+      - id: cap-digital-marketing
+        name: Digital and Content Marketing
+        description: Create content and reach customers through the website, search, social media and newsletters.
+      - id: cap-customer-insight-management
+        name: Customer Insight Management
+        description: Turn customer data and feedback into segments, personas and actionable insights.
+
+  - id: cap-sales-and-service
+    name: Sales and Service
+    description: Win customers, take and fulfil their orders and look after them during the whole relationship.
+    children:
+      - id: cap-lead-and-opportunity-management
+        name: Lead and Opportunity Management
+        description: Find, qualify and pursue sales opportunities until they are won or lost.
+        children:
+          - id: cap-lead-qualification
+            name: Lead Qualification
+            description: Decide which prospects are worth pursuing and route them to the right salesperson.
+          - id: cap-sales-pipeline-management
+            name: Sales Pipeline Management
+            description: Track opportunities by stage, forecast sales and focus effort on the most promising deals.
+      - id: cap-account-management
+        name: Customer Account Management
+        description: Develop relationships with existing customers, plan accounts and grow their business.
+      - id: cap-pricing-and-quotation
+        name: Pricing and Quotation
+        description: Set prices and conditions and produce quotes and offers for customers.
+        children:
+          - id: cap-price-management
+            name: Price Management
+            description: Define list prices, discounts and price changes and keep them consistent across channels.
+          - id: cap-quotation-management
+            name: Quotation Management
+            description: Prepare, approve and follow up on customer quotes and offers.
+      - id: cap-order-management
+        name: Order Management
+        description: Capture, confirm, change and track customer orders across all channels.
+        children:
+          - id: cap-order-capture
+            name: Order Capture
+            description: Receive orders from all channels and record them completely and correctly.
+          - id: cap-order-confirmation
+            name: Order Confirmation and Availability Check
+            description: Check availability and delivery dates and confirm orders to the customer.
+          - id: cap-order-tracking
+            name: Order Tracking
+            description: Give customers and staff a current view of where each order stands.
+      - id: cap-channel-management
+        name: Sales Channel Management
+        description: Run and develop the channels through which customers buy, online and offline.
+      - id: cap-customer-contract-management
+        name: Customer Contract Management
+        description: Agree, store and monitor contracts and framework agreements with customers.
+      - id: cap-customer-service
+        name: Customer Service
+        description: Answer customer questions and requests and solve their problems quickly.
+        children:
+          - id: cap-service-request-handling
+            name: Service Request Handling
+            description: Receive, route and resolve customer requests across phone, email, chat and portal.
+          - id: cap-customer-self-service
+            name: Customer Self-Service
+            description: Let customers find answers and handle routine requests themselves.
+      - id: cap-complaint-and-returns-management
+        name: Complaint and Returns Management
+        description: Handle complaints, returns and credit notes fairly and learn from their causes.
+
+  - id: cap-offering-management
+    name: Product and Service Management
+    description: Decide what the organisation offers, develop the offering and manage it over its lifetime.
+    children:
+      - id: cap-offering-strategy
+        name: Offering Strategy
+        description: Decide which products and services to offer to which segments and how they differ from competitors.
+      - id: cap-offering-development
+        name: Offering Development
+        description: Design and launch new or improved products and services.
+      - id: cap-offering-lifecycle-management
+        name: Offering Lifecycle Management
+        description: Manage products and services from launch through changes to withdrawal.
+      - id: cap-product-information-management
+        name: Product Information Management
+        description: Maintain complete and correct product data, descriptions and media for all channels.
+
+  - id: cap-procurement
+    name: Procurement
+    description: Buy the goods and services the organisation needs at the right quality, cost and risk.
+    children:
+      - id: cap-category-management
+        name: Category Management
+        description: Define buying strategies per category of spend and pool demand across the organisation.
+      - id: cap-sourcing
+        name: Sourcing and Tendering
+        description: Find suppliers, run tenders and negotiations and award contracts.
+      - id: cap-supplier-management
+        name: Supplier Management
+        description: Onboard suppliers, evaluate their performance and manage the relationship and its risks.
+        children:
+          - id: cap-supplier-onboarding
+            name: Supplier Onboarding
+            description: Check, approve and set up new suppliers with their master data.
+          - id: cap-supplier-performance-management
+            name: Supplier Performance Management
+            description: Measure suppliers on quality, delivery and cost and agree improvements.
+          - id: cap-supplier-risk-management
+            name: Supplier Risk Management
+            description: Identify dependencies and risks in the supply base, including compliance and cyber risks.
+      - id: cap-purchasing
+        name: Purchasing
+        description: Turn needs into purchase orders, receive goods and services and clear them for payment.
+        children:
+          - id: cap-requisition-management
+            name: Requisition Management
+            description: Capture and approve internal requests to buy.
+          - id: cap-purchase-order-management
+            name: Purchase Order Management
+            description: Create, send, change and follow up purchase orders.
+          - id: cap-goods-and-service-receipt
+            name: Goods and Service Receipt
+            description: Confirm that ordered goods and services arrived as agreed.
+      - id: cap-supplier-contract-management
+        name: Supplier Contract Management
+        description: Store supplier contracts, monitor obligations, renewals and termination dates.
+
+  - id: cap-supply-chain-and-logistics
+    name: Supply Chain and Logistics
+    description: Plan supply and demand and move and store goods so they are where they are needed, when they are needed.
+    children:
+      - id: cap-demand-and-supply-planning
+        name: Demand and Supply Planning
+        description: Forecast demand and plan purchasing, production and stock to meet it.
+      - id: cap-inventory-management
+        name: Inventory Management
+        description: Keep stock levels right, value inventory and avoid shortages, overstock and waste.
+      - id: cap-warehouse-management
+        name: Warehouse Management
+        description: Receive, store, pick, pack and ship goods efficiently and accurately.
+      - id: cap-transport-management
+        name: Transport Management
+        description: Plan, execute and track the transport of goods, with own fleet or carriers.
+      - id: cap-trade-compliance
+        name: Customs and Trade Compliance
+        description: Handle customs, export controls and cross-border trade documentation.
+
+  - id: cap-operations-management
+    name: Operations Management
+    description: Plan, run and improve the core operations that produce and deliver the offering.
+    children:
+      - id: cap-operations-planning
+        name: Operations Planning and Control
+        description: Plan capacities and schedules for the core operations and steer them day to day.
+      - id: cap-quality-management
+        name: Quality Management
+        description: Define quality standards, check results and drive the correction of defects.
+      - id: cap-business-process-management
+        name: Business Process Management
+        description: Document, standardise and continuously improve how work is done.
+      - id: cap-health-safety-environment
+        name: Health, Safety and Environment
+        description: Keep people safe and healthy at work and meet environmental obligations at the sites.
+
+  - id: cap-finance
+    name: Finance
+    description: Plan and steer the organisation's money, record every transaction and report reliably.
+    children:
+      - id: cap-financial-planning-and-analysis
+        name: Financial Planning and Analysis
+        description: Prepare budgets and forecasts and analyse deviations for management.
+        children:
+          - id: cap-budgeting
+            name: Budgeting
+            description: Plan revenues, costs and investments for the coming period and agree them with management.
+          - id: cap-forecasting
+            name: Forecasting
+            description: Update the expected financial result during the year and show where it deviates from plan.
+      - id: cap-financial-accounting
+        name: Financial Accounting
+        description: Record all business transactions and produce the legally required accounts.
+        children:
+          - id: cap-general-ledger-accounting
+            name: General Ledger Accounting
+            description: Keep the general ledger and the chart of accounts complete and correct.
+          - id: cap-accounts-payable
+            name: Accounts Payable
+            description: Check, book and pay supplier invoices on time.
+          - id: cap-accounts-receivable
+            name: Accounts Receivable
+            description: Book customer invoices, monitor open items and collect payments.
+          - id: cap-fixed-asset-accounting
+            name: Fixed Asset Accounting
+            description: Record, depreciate and dispose of fixed assets.
+          - id: cap-financial-closing
+            name: Financial Closing and Reporting
+            description: Close the books monthly and yearly and produce financial statements.
+      - id: cap-management-accounting
+        name: Management Accounting
+        description: Show management the costs and profitability of products, customers and units.
+        children:
+          - id: cap-cost-accounting
+            name: Cost Accounting
+            description: Allocate costs to cost centres, products and services.
+          - id: cap-profitability-analysis
+            name: Profitability Analysis
+            description: Analyse margins by product, customer, channel and region.
+      - id: cap-billing
+        name: Billing and Invoicing
+        description: Create correct invoices for customers on time, on paper or electronically.
+      - id: cap-treasury-and-cash-management
+        name: Treasury and Cash Management
+        description: Keep the organisation liquid, manage payments, bank relations, credit and financing.
+        children:
+          - id: cap-payment-processing
+            name: Payment Processing
+            description: Execute incoming and outgoing payments securely and reconcile them with the bank.
+          - id: cap-liquidity-planning
+            name: Liquidity Planning
+            description: Forecast cash in and out and secure financing when needed.
+          - id: cap-credit-management
+            name: Credit Management
+            description: Assess customer creditworthiness, set limits and manage payment risks.
+      - id: cap-tax-management
+        name: Tax Management
+        description: Calculate, declare and pay taxes and keep the tax position compliant.
+
+  - id: cap-people-management
+    name: People Management
+    description: Attract, develop, pay and retain the people the organisation needs.
+    children:
+      - id: cap-workforce-planning
+        name: Workforce Planning
+        description: Plan the number and skills of people needed and how to get them.
+      - id: cap-talent-acquisition
+        name: Talent Acquisition
+        description: Find, select and welcome new employees.
+        children:
+          - id: cap-employer-branding
+            name: Employer Branding
+            description: Make the organisation attractive and visible to the people it wants to hire.
+          - id: cap-recruiting
+            name: Recruiting
+            description: Publish vacancies, select candidates and make offers.
+          - id: cap-onboarding
+            name: Onboarding
+            description: Prepare and introduce new employees so they are productive quickly.
+      - id: cap-talent-development
+        name: Talent Development
+        description: Develop people's skills, performance and careers.
+        children:
+          - id: cap-learning-and-training
+            name: Learning and Training
+            description: Plan, deliver and track training and learning.
+          - id: cap-performance-management
+            name: Performance Management
+            description: Agree objectives, give feedback and assess performance.
+          - id: cap-succession-planning
+            name: Career and Succession Planning
+            description: Plan careers and make sure key positions can be filled.
+      - id: cap-compensation-and-benefits
+        name: Compensation and Benefits
+        description: Define pay structures and benefits and pay people correctly and on time.
+        children:
+          - id: cap-payroll
+            name: Payroll
+            description: Calculate and pay salaries, deductions and social contributions.
+          - id: cap-benefits-administration
+            name: Benefits Administration
+            description: Manage benefits such as pensions, insurances, cars and allowances.
+      - id: cap-hr-administration
+        name: HR Administration
+        description: Keep employee records and handle the administrative side of employment.
+        children:
+          - id: cap-employee-records-management
+            name: Employee Records Management
+            description: Keep personnel files and employee master data complete, current and protected.
+          - id: cap-time-and-attendance
+            name: Time and Attendance Management
+            description: Plan shifts and record working time, absences and leave.
+          - id: cap-offboarding
+            name: Offboarding
+            description: Handle departures, hand-overs and the removal of access.
+      - id: cap-employee-relations
+        name: Employee Relations and Engagement
+        description: Work with employee representatives, measure engagement and shape the culture.
+
+  - id: cap-information-technology
+    name: Information Technology Management
+    description: Provide, run and protect the applications, infrastructure and IT services the business depends on.
+    children:
+      - id: cap-it-strategy-and-governance
+        name: IT Strategy and Governance
+        description: Align IT with the business, decide on IT investments, standards and sourcing.
+      - id: cap-application-management
+        name: Application Management
+        description: Select, build, integrate, run and retire business applications.
+        children:
+          - id: cap-application-portfolio-management
+            name: Application Portfolio Management
+            description: Know all applications, their value, cost and condition, and decide their future.
+          - id: cap-software-development
+            name: Software Development
+            description: Design, build and test software and changes to it.
+          - id: cap-integration-management
+            name: Integration Management
+            description: Connect applications and exchange data between them reliably.
+          - id: cap-application-operations
+            name: Application Operations
+            description: Run, monitor and update applications in daily operation.
+      - id: cap-it-infrastructure-management
+        name: IT Infrastructure Management
+        description: Provide and run the cloud, data centre, network and workplace infrastructure.
+        children:
+          - id: cap-cloud-and-hosting-management
+            name: Cloud and Hosting Management
+            description: Provide compute, storage and platforms in the cloud or own data centres.
+          - id: cap-network-management
+            name: Network Management
+            description: Provide secure connectivity between sites, people, machines and the internet.
+          - id: cap-workplace-management
+            name: Workplace and Device Management
+            description: Provide and manage laptops, phones, scanners and collaboration tools.
+      - id: cap-it-service-management
+        name: IT Service Management
+        description: Support users and keep IT services available, stable and changeable.
+        children:
+          - id: cap-service-desk
+            name: Service Desk
+            description: Be the single point of contact for users' IT questions and problems.
+          - id: cap-incident-and-problem-management
+            name: Incident and Problem Management
+            description: Restore services after disruptions and remove their root causes.
+          - id: cap-change-and-release-management
+            name: Change and Release Management
+            description: Plan, approve and deploy changes to IT services with controlled risk.
+      - id: cap-information-security-management
+        name: Information Security Management
+        description: Protect information and systems against attacks, misuse and loss.
+        children:
+          - id: cap-identity-and-access-management
+            name: Identity and Access Management
+            description: Give the right people the right access at the right time and remove it when no longer needed.
+          - id: cap-security-monitoring-and-response
+            name: Security Monitoring and Incident Response
+            description: Detect attacks and security incidents and respond to them.
+          - id: cap-vulnerability-management
+            name: Vulnerability Management
+            description: Find and fix weaknesses in systems and software before they are exploited.
+          - id: cap-backup-and-recovery
+            name: Backup and Recovery
+            description: Back up data and systems and restore them after loss or attack.
+      - id: cap-it-vendor-management
+        name: IT Vendor and Licence Management
+        description: Manage IT suppliers, contracts, subscriptions and software licences.
+
+  - id: cap-data-and-analytics
+    name: Data and Analytics
+    description: Treat data as an asset, keep it trustworthy and turn it into insight and automation.
+    children:
+      - id: cap-data-governance
+        name: Data Governance
+        description: Define data ownership, rules and quality standards and make sure they are followed.
+      - id: cap-master-data-management
+        name: Master Data Management
+        description: Keep shared master data such as customers, suppliers and articles unique, correct and in sync.
+      - id: cap-reporting-and-business-intelligence
+        name: Reporting and Business Intelligence
+        description: Provide reports and dashboards that people trust and use for decisions.
+      - id: cap-advanced-analytics-and-ai
+        name: Advanced Analytics and AI
+        description: Use statistics, machine learning and AI agents to predict, optimise and automate.
+      - id: cap-data-platform-management
+        name: Data Platform Management
+        description: Provide and run the platforms that store, integrate and serve data for analysis and AI.
+
+  - id: cap-asset-and-facility-management
+    name: Asset and Facility Management
+    description: Provide and maintain the buildings, vehicles and equipment the organisation works with.
+    children:
+      - id: cap-facility-management
+        name: Facility Management
+        description: Run buildings and sites, including cleaning, security, energy and workplace services.
+      - id: cap-real-estate-management
+        name: Real Estate Management
+        description: Plan, buy, rent and dispose of land and buildings.
+      - id: cap-fleet-management
+        name: Fleet Management
+        description: Provide, maintain and track vehicles and manage their costs.
+      - id: cap-maintenance-management
+        name: Maintenance Management
+        description: Inspect, maintain and repair equipment and installations to keep them available.
+      - id: cap-energy-management
+        name: Energy Management
+        description: Track and reduce energy consumption and secure energy supply.
+
+  - id: cap-corporate-communication
+    name: Corporate Communication
+    description: Communicate clearly with employees, the public, media and owners.
+    children:
+      - id: cap-internal-communication
+        name: Internal Communication
+        description: Keep employees informed and connected.
+      - id: cap-public-relations
+        name: Public and Media Relations
+        description: Shape the public image of the organisation and work with the media.
+      - id: cap-stakeholder-relations
+        name: Owner and Stakeholder Relations
+        description: Inform owners, investors, authorities and the community and maintain their trust.
+      - id: cap-crisis-communication
+        name: Crisis Communication
+        description: Communicate quickly and consistently when something goes wrong.
+
+  - id: cap-change-management
+    name: Change and Project Management
+    description: Deliver change to the organisation through projects and bring people along.
+    children:
+      - id: cap-project-management
+        name: Project Management
+        description: Plan, run and close projects on time, within budget and with the agreed result.
+      - id: cap-programme-management
+        name: Programme Management
+        description: Coordinate related projects towards a common goal and manage their dependencies.
+      - id: cap-organisational-change-management
+        name: Organisational Change Management
+        description: Prepare people for change, communicate and support adoption.
+      - id: cap-benefits-realisation
+        name: Benefits Realisation
+        description: Define the expected benefits of change and check that they are achieved.

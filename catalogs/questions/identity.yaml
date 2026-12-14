@@ -1,0 +1,94 @@
+# Question catalog, phase 3: identity and experience
+# Licence: CC BY-SA 4.0 · Authors: mapmyenterprise contributors
+phase: identity
+questions:
+  - id: q-identity-purpose
+    text: In one sentence, why does the organisation exist beyond making money?
+    why: Anchors goals and the value proposition.
+    creates: [goal]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: goal, kind: purpose }
+    follow_ups: [q-identity-goals]
+
+  - id: q-identity-goals
+    text: What are the three to five most important things the organisation wants to achieve in the next two to three years?
+    why: Goals are the yardstick for the importance of capabilities.
+    creates: [goal]
+    depth: light
+    occasions: [all]
+    follow_ups: [q-identity-measures]
+
+  - id: q-identity-measures
+    text: For each of these goals, how would you know it has been achieved? Is there a figure you track?
+    why: Turns goals into measurable outcomes with KPIs.
+    creates: [goal]
+    depth: standard
+    occasions: [all]
+
+  - id: q-identity-customers
+    text: Who are your customers? Which groups have clearly different needs or buy differently?
+    why: Customer segments drive which capabilities and channels matter.
+    creates: [customer_segment]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: customer_segment }
+    follow_ups: [q-identity-key-segment]
+
+  - id: q-identity-key-segment
+    text: Which customer group brings the most revenue, which grows fastest, and which is hardest to serve?
+    why: Prioritises segments and reveals strain on capabilities.
+    creates: [customer_segment]
+    depth: standard
+    occasions: [all]
+
+  - id: q-identity-offering
+    text: What do you offer them? Please group it into a handful of product or service families rather than single articles.
+    why: Products and services connect customers to capabilities.
+    creates: [product]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: product }
+
+  - id: q-identity-why-us
+    text: Why do customers choose you over a competitor? What would they miss if you disappeared?
+    why: Reveals the differentiating capabilities, which get importance 5 in the next phase.
+    creates: [goal, capability]
+    depth: standard
+    occasions: [all]
+
+  - id: q-identity-channels
+    text: How do customers find you, order, get support and pay? Which of these ways is growing?
+    why: Channels show where the customer experience is made and which systems carry it.
+    creates: [channel]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: channel }
+
+  - id: q-identity-pain-points
+    text: Where do customers complain most, or where do you lose customers?
+    why: Points to weak capabilities and value-stream bottlenecks.
+    creates: [capability]
+    depth: standard
+    occasions: [all]
+
+  - id: q-identity-other-beneficiaries
+    text: Besides customers, who else must be satisfied by what you do, for example owners, authorities, employees, the public?
+    why: Stakeholders with obligations (regulators, owners) shape compliance and goals.
+    creates: [customer_segment, partner]
+    depth: deep
+    occasions: [nis2-dora, m-and-a, reorganisation]
+
+  - id: q-identity-strategy-change
+    text: Is the strategy changing? Are there new markets, offerings or business models you want to enter or leave?
+    why: Changes in strategy change which capabilities need investment.
+    creates: [goal, initiative]
+    depth: standard
+    occasions: [baseline, ai-adoption, m-and-a, reorganisation]
+
+  - id: q-identity-overlap
+    text: Where do the offerings, customers and brands of the combining organisations overlap or complement each other?
+    why: The core question of commercial due diligence and integration planning.
+    creates: [customer_segment, product, channel]
+    depth: deep
+    occasions: [m-and-a]

@@ -1,0 +1,11 @@
+id: partner-international-importers
+type: partner
+name: International Importers
+description: Importers for specialities from 12 countries, ordered via EDI.
+kind: supplier
+provenance:
+  status: confirmed
+  confidence: high
+  source: SouthGate website (about, products, sustainability pages), read 2026-12-07; confirmed in Interview Category Manager, 2026-12-10
+  by: human
+  updated: 2026-12-10

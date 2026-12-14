@@ -1,0 +1,13 @@
+id: info-delivery-tour
+type: information_object
+name: Delivery Tour
+description: Planned and actual tour with stops, times, vehicle and driver.
+owner: role-dispatcher
+classification: internal
+personal_data: true
+provenance:
+  status: confirmed
+  confidence: high
+  source: Information workshop, 2026-12-10
+  by: human
+  updated: 2026-12-10

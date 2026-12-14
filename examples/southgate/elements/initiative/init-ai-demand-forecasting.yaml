@@ -1,0 +1,30 @@
+id: init-ai-demand-forecasting
+type: initiative
+name: AI Demand Forecasting Pilot
+description: Forecast demand for fresh food per article and day with weather, season and promotions; share forecasts with regional producers.
+kind: project
+owner: role-category-manager
+state: planned
+start: 2027-02-01
+end: 2027-07-31
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview Category Manager, 2026-12-10; prioritised in Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11
+relations:
+- type: changes
+  target: cap-demand-and-supply-planning
+- type: changes
+  target: cap-replenishment
+- type: changes
+  target: cap-shelf-life-management
+- type: changes
+  target: app-forecast-workbooks
+- type: changes
+  target: partner-regional-producers
+- type: contributes_to
+  target: goal-reduce-food-waste
+- type: contributes_to
+  target: goal-ai-where-it-pays-off

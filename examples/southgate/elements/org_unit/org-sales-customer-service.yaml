@@ -1,0 +1,26 @@
+id: org-sales-customer-service
+type: org_unit
+name: Sales and Customer Service
+description: Key account management, inside sales, order desk, marketing and e-commerce.
+kind: division
+parent: org-southgate-inc
+headcount: 40
+provenance:
+  status: approved
+  confidence: high
+  source: Org chart (sources/org-chart.md), received 2026-12-07; confirmed in Interview CEO, 2026-12-08
+  by: human
+  updated: 2026-12-11
+relations:
+- type: responsible_for
+  target: cap-sales-and-service
+- type: responsible_for
+  target: cap-marketing
+- type: responsible_for
+  target: vs-onboard-new-customer
+- type: responsible_for
+  target: vs-complaint-to-resolution
+- type: responsible_for
+  target: chan-webshop
+- type: responsible_for
+  target: chan-mobile-app

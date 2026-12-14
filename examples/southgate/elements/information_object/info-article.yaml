@@ -1,0 +1,13 @@
+id: info-article
+type: information_object
+name: Article
+description: Sellable product with descriptions, allergens, origin, packaging units and shelf life.
+owner: role-category-manager
+classification: internal
+personal_data: false
+provenance:
+  status: confirmed
+  confidence: high
+  source: Information workshop, 2026-12-10
+  by: human
+  updated: 2026-12-10

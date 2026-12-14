@@ -1,0 +1,17 @@
+id: cap-proof-of-delivery
+type: capability
+name: Proof of Delivery
+description: Confirm handover with signature, photo and temperature reading.
+parent: cap-transport-management
+level: 3
+assessment:
+  maturity: 4
+  importance: 3
+  criticality: medium
+catalog_ref: wholesale-distribution@0.1.0#cap-proof-of-delivery
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:wholesale-distribution@0.1.0)
+  by: human
+  updated: 2026-12-08

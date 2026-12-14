@@ -1,0 +1,17 @@
+id: cap-people-management
+type: capability
+name: People Management
+description: Recruit, plan, pay and develop employees.
+level: 1
+owner: role-cfo
+assessment:
+  maturity: 3
+  importance: 3
+  criticality: low
+catalog_ref: cross-industry@0.1.0#cap-people-management
+provenance:
+  status: approved
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

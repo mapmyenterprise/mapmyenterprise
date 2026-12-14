@@ -1,0 +1,21 @@
+id: seg-public-institutions
+type: customer_segment
+name: Public Institutions
+description: Canteens in schools, hospitals and care homes buying through framework agreements.
+kind: public
+owner: role-head-of-sales
+provenance:
+  status: confirmed
+  confidence: medium
+  source: Interview Head of Sales, 2026-12-10; share of revenue to be checked
+  by: human
+  updated: 2026-12-10
+relations:
+- type: uses
+  target: chan-order-desk
+- type: uses
+  target: chan-field-sales
+- type: uses
+  target: prod-frozen-food
+- type: uses
+  target: prod-fresh-food

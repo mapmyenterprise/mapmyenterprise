@@ -1,0 +1,17 @@
+id: role-cfo
+type: role
+name: Chief Financial Officer
+description: Finance, administration, HR; sponsor of the ERP migration.
+provenance:
+  status: confirmed
+  confidence: high
+  source: Org chart (sources/org-chart.md), received 2026-12-07; confirmed in Interview CEO, 2026-12-08
+  by: human
+  updated: 2026-12-08
+relations:
+- type: part_of
+  target: org-finance-administration
+- type: responsible_for
+  target: init-erp-migration
+- type: responsible_for
+  target: info-invoice

@@ -1,0 +1,20 @@
+{
+  "name": "mapmyenterprise",
+  "owner": {
+    "name": "mapmyenterprise",
+    "url": "https://mapmyenterprise.com"
+  },
+  "metadata": {
+    "description": "Open, AI-first toolkit to map an enterprise in a week: guided survey skill, mme-core metamodel and MCP server."
+  },
+  "plugins": [
+    {
+      "name": "mapmyenterprise",
+      "source": "./",
+      "description": "Guided enterprise survey (/mapmyenterprise) with nine phase skills and a bundled MCP server that writes the map as YAML into your Git repository.",
+      "category": "productivity",
+      "homepage": "https://mapmyenterprise.com",
+      "keywords": ["enterprise-architecture", "capability-map", "mcp", "agent-skills", "edgy"]
+    }
+  ]
+}

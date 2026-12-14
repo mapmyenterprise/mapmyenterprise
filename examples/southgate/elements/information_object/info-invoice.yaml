@@ -1,0 +1,13 @@
+id: info-invoice
+type: information_object
+name: Invoice
+description: Customer invoice and credit note, mostly sent as e-invoice.
+owner: role-cfo
+classification: confidential
+personal_data: false
+provenance:
+  status: confirmed
+  confidence: high
+  source: Information workshop, 2026-12-10
+  by: human
+  updated: 2026-12-10

@@ -1,0 +1,34 @@
+id: app-power-bi
+type: application
+name: Power BI
+description: Dashboards for finance; first logistics reports in preparation.
+aliases:
+- PowerBI
+- Power BI Pro
+owner: role-head-of-it
+lifecycle: active
+vendor: Microsoft
+product_name: Power BI Pro
+hosting: saas
+disposition: invest
+users: 12
+annual_cost: 1700
+provenance:
+  status: confirmed
+  confidence: high
+  source: Application list (sources/application-list.csv), imported 2026-12-09; details from Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-reporting-and-business-intelligence
+- type: supports
+  target: cap-management-accounting
+- type: accesses
+  target: info-sales-history
+  mode: read
+- type: accesses
+  target: info-stock-level
+  mode: read
+- type: runs_on
+  target: tech-azure

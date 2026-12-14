@@ -1,0 +1,16 @@
+id: cap-innovation-management
+type: capability
+name: Innovation Management
+description: Find, test and scale new ideas, including AI use cases.
+parent: cap-strategy-management
+level: 2
+catalog_ref: cross-industry@0.1.0#cap-innovation-management
+provenance:
+  status: proposed
+  confidence: medium
+  source: catalog:cross-industry@0.1.0
+  by: agent
+  updated: 2026-12-08
+relations:
+- type: contributes_to
+  target: goal-ai-where-it-pays-off

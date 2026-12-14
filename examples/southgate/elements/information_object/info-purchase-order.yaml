@@ -1,0 +1,13 @@
+id: info-purchase-order
+type: information_object
+name: Purchase Order
+description: Order to a supplier with lines, prices and delivery date.
+owner: role-category-manager
+classification: internal
+personal_data: false
+provenance:
+  status: confirmed
+  confidence: high
+  source: Information workshop, 2026-12-10
+  by: human
+  updated: 2026-12-10

@@ -1,0 +1,17 @@
+id: cap-finance
+type: capability
+name: Finance
+description: Keep the books, bill customers, manage cash and steer margins.
+level: 1
+owner: role-cfo
+assessment:
+  maturity: 3
+  importance: 4
+  criticality: medium
+catalog_ref: cross-industry@0.1.0#cap-finance
+provenance:
+  status: approved
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

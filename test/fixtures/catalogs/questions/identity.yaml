@@ -1,0 +1,19 @@
+phase: identity
+questions:
+  - id: q-identity-purpose
+    text: Why does the organisation exist?
+    creates: [goal]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: goal, kind: purpose }
+  - id: q-identity-goals
+    text: What are the three most important goals?
+    creates: [goal]
+    depth: light
+  - id: q-identity-deep
+    text: Deep question
+    depth: deep
+  - id: q-identity-nis2
+    text: NIS2 only question
+    depth: light
+    occasions: [nis2-dora]

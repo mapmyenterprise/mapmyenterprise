@@ -1,0 +1,21 @@
+id: cap-store-sales
+type: capability
+name: Store Sales
+description: Sell in the shops and take orders for cakes.
+level: 1
+assessment:
+  maturity: 4
+  importance: 4
+  criticality: high
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview with the owner, 2026-12-15
+  by: human
+  updated: 2026-12-15
+relations:
+- type: enables
+  target: chan-shops
+- type: accesses
+  target: info-daily-sales
+  mode: create

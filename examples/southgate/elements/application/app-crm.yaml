@@ -1,0 +1,29 @@
+id: app-crm
+type: application
+name: CRM
+description: Accounts, contacts, visit reports, opportunities and campaigns.
+aliases:
+- Salesforce
+- SFDC
+owner: role-head-of-sales
+lifecycle: active
+vendor: Salesforce
+product_name: Sales Cloud
+hosting: saas
+disposition: invest
+users: 45
+annual_cost: 56000
+provenance:
+  status: confirmed
+  confidence: high
+  source: Application list (sources/application-list.csv), imported 2026-12-09; details from Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-account-management
+- type: supports
+  target: cap-campaign-management
+- type: accesses
+  target: info-customer
+  mode: update

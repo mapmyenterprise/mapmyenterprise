@@ -1,0 +1,15 @@
+id: role-ceo
+type: role
+name: Chief Executive Officer
+description: Leads the company and the management board.
+provenance:
+  status: confirmed
+  confidence: high
+  source: Org chart (sources/org-chart.md), received 2026-12-07; confirmed in Interview CEO, 2026-12-08
+  by: human
+  updated: 2026-12-08
+relations:
+- type: part_of
+  target: org-executive-office
+- type: responsible_for
+  target: cap-strategy-management

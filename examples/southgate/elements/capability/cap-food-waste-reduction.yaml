@@ -1,0 +1,21 @@
+id: cap-food-waste-reduction
+type: capability
+name: Food Waste Reduction
+description: Sell, donate or reuse goods before they become waste.
+parent: cap-returns-and-waste-management
+level: 3
+assessment:
+  maturity: 2
+  importance: 5
+  criticality: medium
+  note: Short-dated goods are donated weekly; no systematic markdowns.
+catalog_ref: wholesale-distribution@0.1.0#cap-food-waste-reduction
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:wholesale-distribution@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: contributes_to
+  target: goal-reduce-food-waste

@@ -1,0 +1,86 @@
+# Professional services capability catalog for /mapmyenterprise
+# Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+# Authors: mapmyenterprise contributors
+# Original work. Extends the cross-industry catalog for consultancies, agencies, engineering
+# offices, law, tax and audit firms and other knowledge-based service providers.
+id: professional-services
+name: Professional services capability catalog
+version: 0.1.0
+license: CC-BY-SA-4.0
+description: >-
+  For firms that sell expertise and time: consultancies, agencies, engineering and architecture
+  offices, law, tax and audit firms, IT service providers. Apply after cross-industry.
+extends: cross-industry
+capabilities:
+  # --- New L1: engagement delivery ---------------------------------------------------------
+  - id: cap-engagement-delivery
+    name: Engagement Delivery
+    description: Deliver client engagements with the agreed result, quality, time and budget.
+    children:
+      - id: cap-engagement-planning
+        name: Engagement Planning
+        description: Turn a signed proposal into scope, plan, team, budget and milestones.
+      - id: cap-resource-management
+        name: Resource and Staffing Management
+        description: Match people and skills to engagements and keep utilisation healthy.
+      - id: cap-engagement-execution
+        name: Engagement Execution
+        description: Do the client work, steer progress and manage scope changes.
+      - id: cap-time-and-expense-capture
+        name: Time and Expense Capture
+        description: Record hours and expenses per engagement accurately and promptly.
+      - id: cap-deliverable-quality-assurance
+        name: Deliverable Quality Assurance
+        description: Review work results before they reach the client, including the four-eyes principle.
+      - id: cap-engagement-closure
+        name: Engagement Closure
+        description: Close engagements formally, collect feedback and capture lessons learned.
+
+  # --- New L1: knowledge and practice ------------------------------------------------------
+  - id: cap-knowledge-and-practice-management
+    name: Knowledge and Practice Management
+    description: Build and reuse the firm's expertise, methods and intellectual property.
+    children:
+      - id: cap-knowledge-management
+        name: Knowledge Management
+        description: Capture, find and reuse knowledge, templates and past work.
+      - id: cap-method-and-ip-management
+        name: Method and IP Management
+        description: Develop and protect the firm's methods, tools and other intellectual property.
+      - id: cap-practice-development
+        name: Practice Development
+        description: Develop service lines and expertise areas and decide where to build competence.
+      - id: cap-thought-leadership
+        name: Thought Leadership
+        description: Publish insights, speak and teach to build reputation in the market.
+
+  # --- Sales: proposals and client relationships -------------------------------------------
+  - id: cap-proposal-management
+    parent: cap-sales-and-service
+    name: Proposal Management
+    description: Qualify requests, write proposals and tenders and decide bid or no bid.
+    children:
+      - id: cap-bid-decision
+        name: Bid Decision
+        description: Decide quickly and consistently which requests and tenders to pursue.
+      - id: cap-proposal-writing
+        name: Proposal Writing and Estimation
+        description: Estimate effort, price the work and write convincing proposals.
+  - id: cap-client-conflict-check
+    parent: cap-governance-risk-compliance
+    name: Client Acceptance and Conflict Check
+    description: Check new clients and engagements for conflicts of interest, sanctions and reputational risk.
+
+  # --- Finance and people specifics --------------------------------------------------------
+  - id: cap-engagement-billing
+    parent: cap-billing
+    name: Engagement Billing
+    description: Bill time, materials, fixed prices and milestones per engagement.
+  - id: cap-work-in-progress-management
+    parent: cap-management-accounting
+    name: Work-in-Progress Management
+    description: Value unbilled work, monitor engagement margins and write-offs.
+  - id: cap-skills-management
+    parent: cap-talent-development
+    name: Skills and Certification Management
+    description: Track skills, certifications and professional licences and plan their development.

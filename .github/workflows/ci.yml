@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit and integration tests
+        run: npm test
+      - name: Bundle
+        run: npm run build
+      - name: Bundle is up to date
+        if: matrix.node == 22
+        run: git diff --exit-code -- dist/ || (echo "::error::dist/ is out of date. Run 'npm run build' and commit the result." && exit 1)
+      - name: Generated reference is up to date
+        if: matrix.node == 22
+        run: npm run docs && (git diff --exit-code -- docs/reference/ || (echo "::error::docs/reference is out of date. Run 'npm run docs' and commit the result." && exit 1))
+
+  content:
+    name: Validate examples, catalogs and skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate example models
+        run: |
+          set -e
+          for m in examples/*/; do
+            if [ -f "$m/mme.yaml" ]; then
+              echo "::group::validate $m"
+              node dist/mapmyenterprise.mjs validate --model "$m"
+              echo "::endgroup::"
+            fi
+          done
+      - name: Load all catalogs
+        run: node dist/mapmyenterprise.mjs catalog list
+      - name: Export the SouthGate example
+        run: node dist/mapmyenterprise.mjs export --model examples/southgate --format all --out "$RUNNER_TEMP/southgate"
+      - name: Exchange format XML is well-formed
+        run: |
+          sudo apt-get install -y --no-install-recommends libxml2-utils >/dev/null
+          xmllint --noout "$RUNNER_TEMP/southgate/archimate/model.xml"
+      - name: Check skills and plugin manifests
+        run: node .github/scripts/check-skills.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: southgate-exports
+          path: ${{ runner.temp }}/southgate
+
+  dco:
+    name: DCO sign-off
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Every commit is signed off
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            if ! git show -s --format=%B "$c" | grep -qE '^Signed-off-by: .+ <.+>'; then
+              echo "::error::Commit $c has no Signed-off-by line. See CONTRIBUTING.md#developer-certificate-of-origin-dco"
+              missing=1
+            fi
+          done
+          exit $missing

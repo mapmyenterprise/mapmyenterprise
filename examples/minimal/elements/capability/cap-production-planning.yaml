@@ -1,0 +1,23 @@
+id: cap-production-planning
+type: capability
+name: Production Planning
+description: Decide each afternoon how much of each product to bake for the next morning.
+parent: cap-production
+level: 2
+assessment:
+  maturity: 2
+  importance: 5
+  criticality: high
+  note: Planned from memory and a paper list; weather and holidays are not considered.
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview with the owner, 2026-12-15
+  by: human
+  updated: 2026-12-15
+relations:
+- type: contributes_to
+  target: goal-reduce-leftovers
+- type: accesses
+  target: info-daily-sales
+  mode: read

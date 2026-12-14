@@ -1,0 +1,31 @@
+id: app-recommendation-engine
+type: application
+name: Recommendation Engine
+description: Planned service that turns sales history into personalised recommendations in webshop, app and for key account managers.
+owner: role-head-of-sales
+lifecycle: planned
+product_name: to be selected
+hosting: public_cloud
+disposition: invest
+provenance:
+  status: proposed
+  confidence: medium
+  source: Interview Head of Sales, 2026-12-10; Review with management board, 2026-12-11; product not yet selected
+  by: agent
+  updated: 2026-12-11
+relations:
+- type: supports
+  target: cap-personalised-recommendations
+- type: supports
+  target: cap-customer-insight-management
+- type: accesses
+  target: info-sales-history
+  mode: read
+- type: accesses
+  target: info-customer
+  mode: read
+- type: accesses
+  target: info-article
+  mode: read
+- type: runs_on
+  target: tech-azure

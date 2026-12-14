@@ -1,0 +1,17 @@
+id: cap-purchasing
+type: capability
+name: Purchasing
+description: Turn needs into purchase orders and follow them up.
+parent: cap-procurement
+level: 2
+assessment:
+  maturity: 3
+  importance: 4
+  criticality: medium
+catalog_ref: cross-industry@0.1.0#cap-purchasing
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08

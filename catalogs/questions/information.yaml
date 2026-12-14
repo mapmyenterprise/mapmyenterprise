@@ -1,0 +1,75 @@
+# Question catalog, phase 7: information
+# Licence: CC BY-SA 4.0 · Authors: mapmyenterprise contributors
+phase: information
+questions:
+  - id: q-information-core-data
+    text: Which kinds of business data does the organisation run on, such as customers, articles, prices, orders, stock, invoices, employees?
+    why: Information objects at business level, the backbone of the information facet.
+    creates: [information_object]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: information_object }
+
+  - id: q-information-truth
+    text: For each of these, if two systems disagree, which one is right?
+    why: Identifies the master system; disagreement here is a key finding.
+    creates: []
+    depth: light
+    occasions: [all]
+    follow_ups: [q-information-who-maintains]
+
+  - id: q-information-who-maintains
+    text: Who maintains this data and who is accountable for its quality?
+    why: Data ownership is a precondition for master data management and AI.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-information-created-where
+    text: In which part of the business is each kind of data created, and who mainly uses it?
+    why: Links capabilities to data (create, read, update) to show lineage.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-information-quality
+    text: Where is data quality a known problem, for example duplicates, gaps or outdated entries?
+    why: Data quality limits AI, reporting and migration more than anything else.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-information-personal
+    text: Which of these contain personal data, and which are confidential or secret?
+    why: Classification drives security measures, GDPR obligations and what AI may use.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-information-flows
+    text: Which data flows between which systems are most important, and how often do they run?
+    why: Key flows matter for integration, continuity and migration.
+    creates: []
+    depth: deep
+    occasions: [nis2-dora, ai-adoption, erp-replacement]
+
+  - id: q-information-ai-sources
+    text: Which documents, emails, tickets or knowledge bases hold knowledge that people search for every day?
+    why: Unstructured knowledge sources are the raw material of AI assistants.
+    creates: [information_object]
+    depth: standard
+    occasions: [ai-adoption]
+
+  - id: q-information-recovery
+    text: For the most important data, how much loss could you tolerate after an incident, and how fast must it be back?
+    why: Recovery point and time objectives for critical data.
+    creates: []
+    depth: deep
+    occasions: [nis2-dora]
+
+  - id: q-information-migration
+    text: Which data would have to be migrated to a new system, and how much history is needed?
+    why: Scopes data migration, often the most underestimated part of an ERP project.
+    creates: []
+    depth: deep
+    occasions: [erp-replacement, m-and-a]

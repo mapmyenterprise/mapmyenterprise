@@ -1,0 +1,13 @@
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Setup
+      description: Agent/client and toolkit version, if relevant.
+      placeholder: Claude Code + plugin 0.1.0, Cursor + MCP, CLI only …

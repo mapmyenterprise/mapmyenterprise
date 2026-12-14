@@ -1,0 +1,40 @@
+title: "[Map] "
+labels: [showcase]
+body:
+  - type: markdown
+    attributes:
+      value: Show a map you built with /mapmyenterprise. Anonymise company names and anything confidential.
+  - type: input
+    id: industry
+    attributes:
+      label: Industry and size
+      placeholder: e.g. food wholesale, ~250 employees
+    validations:
+      required: true
+  - type: input
+    id: occasion
+    attributes:
+      label: Occasion
+      placeholder: e.g. AI adoption, ERP replacement, NIS2 scope
+  - type: input
+    id: effort
+    attributes:
+      label: Effort
+      description: Roughly how many hours or days until the first map you could use?
+  - type: textarea
+    id: story
+    attributes:
+      label: What worked, what didn't?
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or a link to the viewer
+      description: Drag images here. The Map Viewer has a "Print poster" button.
+  - type: checkboxes
+    id: gallery
+    attributes:
+      label: Gallery
+      options:
+        - label: You may feature this in the showcase gallery on mapmyenterprise.com.

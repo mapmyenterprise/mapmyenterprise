@@ -1,0 +1,13 @@
+id: cap-campaign-management
+type: capability
+name: Campaign Management
+description: Plan and run seasonal campaigns, newsletters and special offers.
+parent: cap-marketing
+level: 2
+catalog_ref: cross-industry@0.1.0#cap-campaign-management
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08

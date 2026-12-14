@@ -1,0 +1,27 @@
+Name,Vendor,Used by,Users,Hosting,Annual cost (EUR),Notes
+Navision,Microsoft,All departments,140,On-prem,85000,ERP since 2012
+MS Dynamics NAV 2018,Microsoft,Finance,,on premise,,same as Navision? (from licence list)
+ERP (NAV),,Purchasing,,,,
+Shopware,shopware AG,E-Commerce,1900 customers,Azure,60000,B2B webshop
+Webshop B2B,,Sales,,cloud,,
+SouthGate App,Digital agency,E-Commerce,1100,Azure,45000,iOS and Android
+Akeneo,Akeneo,Category Management,8,SaaS,18000,PIM
+WMS,Local software house,Warehouse,95,On-prem,52000,custom since 2016
+Lagerverwaltung,,Warehouse,,,,old name for WMS
+PTV Route Optimiser,PTV Group,Transport,6,SaaS,24000,tour planning
+Webfleet,Webfleet,Transport,50,SaaS,21000,telematics
+Driver App,Local software house,Transport,48,Private cloud,9000,proof of delivery
+Salesforce,Salesforce,Sales,45,SaaS,56000,CRM
+SFDC,Salesforce,Marketing,,SaaS,,
+Zendesk,Zendesk,Order Desk,14,SaaS,11000,tickets
+BMD NTCS,BMD Systemhaus,Finance,12,On-prem,16000,accounting and payroll
+BMD,,HR,,,,payroll
+Personio,Personio,People and Culture,6,SaaS,9000,
+Microsoft 365,Microsoft,All,240,SaaS,62000,Business Premium
+Teams,Microsoft,All,,SaaS,,part of M365
+PowerBI,Microsoft,Finance,12,SaaS,1700,Power BI Pro
+Forecast Excel,Microsoft,Purchasing,6,SharePoint,,one workbook per category
+Dispo-Listen,,Purchasing,,,,
+EDI (via provider),EDI service provider,Purchasing,,SaaS,7000,importers
+Cold chain portal,,,,SaaS,,found in SSO export only
+ChatGPT,OpenAI,Marketing,2,SaaS,,personal accounts; test only

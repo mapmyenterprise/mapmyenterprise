@@ -1,0 +1,24 @@
+id: vs-complaint-to-resolution
+type: value_stream
+name: Issue to Resolution
+description: From a customer's complaint to a fair resolution and a lesson learned.
+trigger: A customer reports a missing, wrong or damaged item.
+value: Quick, fair resolution; the cause does not recur.
+stages:
+- name: Report
+- name: Assess
+- name: Credit or redeliver
+- name: Learn
+provenance:
+  status: confirmed
+  confidence: medium
+  source: Value stream workshop, 2026-12-10; stages only sketched
+  by: human
+  updated: 2026-12-10
+relations:
+- type: uses
+  target: cap-complaint-and-returns-management
+- type: uses
+  target: cap-returns-and-waste-management
+- type: uses
+  target: cap-billing

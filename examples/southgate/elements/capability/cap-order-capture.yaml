@@ -1,0 +1,21 @@
+id: cap-order-capture
+type: capability
+name: Order Capture
+description: Take orders from webshop, app, phone, e-mail and chat.
+parent: cap-order-management
+level: 3
+assessment:
+  maturity: 3
+  importance: 4
+  criticality: high
+  note: 72 % of order lines arrive via webshop and app. Phone and e-mail orders are typed in by hand and cause about one in five complaints.
+catalog_ref: cross-industry@0.1.0#cap-order-capture
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: enables
+  target: chan-order-desk

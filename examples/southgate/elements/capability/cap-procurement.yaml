@@ -1,0 +1,17 @@
+id: cap-procurement
+type: capability
+name: Procurement
+description: Buy the right goods from the right suppliers at the right time.
+level: 1
+owner: role-category-manager
+assessment:
+  maturity: 3
+  importance: 4
+  criticality: high
+catalog_ref: cross-industry@0.1.0#cap-procurement
+provenance:
+  status: approved
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

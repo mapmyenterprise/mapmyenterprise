@@ -1,0 +1,67 @@
+# Question catalog, phase 9: review
+# Licence: CC BY-SA 4.0 · Authors: mapmyenterprise contributors
+phase: review
+questions:
+  - id: q-review-surprises
+    text: Looking at the map, what surprises you, and what is clearly wrong?
+    why: Fast check of the overall picture before going into detail.
+    creates: []
+    depth: light
+    occasions: [all]
+
+  - id: q-review-findings
+    text: Here are the most important gaps we found. Do you agree with them, and which matter most for the decision ahead?
+    why: Prioritises findings with the sponsor.
+    creates: []
+    depth: light
+    occasions: [all]
+
+  - id: q-review-open-proposals
+    text: These items are still unconfirmed. Can you confirm, correct or reject them, or name someone who can?
+    why: Final confirmation round for proposed elements.
+    creates: []
+    depth: light
+    occasions: [all]
+
+  - id: q-review-initiatives
+    text: Which projects are already running or planned that change any of this?
+    why: Captures initiatives and shows whether important gaps are already addressed.
+    creates: [initiative]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: initiative }
+
+  - id: q-review-conflicts
+    text: Some answers contradict each other. Who decides, and what is the decision?
+    why: Resolves disagreements on ownership, master systems or assessments.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-review-approval
+    text: Are you willing to approve the map, or the parts you have reviewed, as the basis for decisions?
+    why: Approval moves elements to status approved.
+    creates: []
+    depth: light
+    occasions: [all]
+
+  - id: q-review-audience
+    text: "Who should receive which result: management, IT, architects, teams building AI tools, auditors?"
+    why: Decides the export formats and what to anonymise or leave out.
+    creates: []
+    depth: light
+    occasions: [all]
+
+  - id: q-review-owner
+    text: Who will own the map from now on, and how often should it be reviewed?
+    why: A map without an owner and rhythm goes stale within months.
+    creates: [role]
+    depth: standard
+    occasions: [all]
+
+  - id: q-review-next-steps
+    text: Which next step should follow from the map, for example a project, a deeper analysis or a decision meeting?
+    why: Turns findings into action and connects to the occasion's playbook.
+    creates: [initiative]
+    depth: standard
+    occasions: [all]

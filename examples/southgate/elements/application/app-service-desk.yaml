@@ -1,0 +1,34 @@
+id: app-service-desk
+type: application
+name: Customer Service Desk
+description: Tickets for questions and complaints from phone, e-mail and chat.
+aliases:
+- Zendesk
+- Ticketsystem
+owner: role-head-of-sales
+lifecycle: active
+vendor: Zendesk
+product_name: Zendesk Suite
+hosting: saas
+disposition: tolerate
+users: 14
+annual_cost: 11000
+provenance:
+  status: confirmed
+  confidence: high
+  source: Application list (sources/application-list.csv), imported 2026-12-09; details from Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-customer-service
+- type: supports
+  target: cap-complaint-and-returns-management
+- type: supports
+  target: proc-complaint-handling
+- type: accesses
+  target: info-complaint
+  mode: master
+- type: accesses
+  target: info-customer
+  mode: read

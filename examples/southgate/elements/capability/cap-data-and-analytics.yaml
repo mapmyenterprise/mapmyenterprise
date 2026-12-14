@@ -1,0 +1,17 @@
+id: cap-data-and-analytics
+type: capability
+name: Data and Analytics
+description: 'Treat data as an asset: ownership, quality, reporting and AI.'
+level: 1
+assessment:
+  maturity: 1
+  importance: 5
+  criticality: high
+  note: No data owner and no common data model. This is the bottleneck for AI.
+catalog_ref: cross-industry@0.1.0#cap-data-and-analytics
+provenance:
+  status: approved
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

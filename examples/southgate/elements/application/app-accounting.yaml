@@ -1,0 +1,35 @@
+id: app-accounting
+type: application
+name: Accounting and Payroll
+description: Financial accounting, receivables, payroll and statutory reporting (Austrian standard software).
+aliases:
+- BMD
+- BMD NTCS
+owner: role-cfo
+lifecycle: active
+vendor: BMD Systemhaus
+product_name: BMD NTCS
+hosting: on_premise
+disposition: tolerate
+users: 12
+annual_cost: 16000
+provenance:
+  status: confirmed
+  confidence: high
+  source: Application list (sources/application-list.csv), imported 2026-12-09; details from Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-financial-accounting
+- type: supports
+  target: cap-credit-management
+- type: supports
+  target: cap-payroll
+- type: supports
+  target: cap-management-accounting
+- type: accesses
+  target: info-invoice
+  mode: read
+- type: runs_on
+  target: tech-on-prem-servers

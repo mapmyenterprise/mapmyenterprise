@@ -1,0 +1,113 @@
+# SouthGate Inc. is a fictional company. Names, figures and roles are invented for this example.
+mme: "0.1"
+name: SouthGate Enterprise Map
+organisation:
+  name: SouthGate Inc.
+  industry: wholesale-distribution
+  size: about 240 employees, EUR 95 million revenue
+  country: AT
+  website: https://github.com/mapmyenterprise/southgateinc
+occasion: ai-adoption
+language: en
+description: >-
+  A baseline map of SouthGate, a B2B food wholesaler in Vienna, built in five days to decide where AI should be
+  applied first and what has to be in place before it can work.
+catalogs: [cross-industry, wholesale-distribution]
+progress:
+  phases:
+    init: done
+    research: done
+    identity: done
+    capabilities: done
+    organisation: done
+    applications: done
+    information: done
+    value-streams: done
+    review: in_progress
+  answered_questions:
+    - q-init-organisation
+    - q-init-scope
+    - q-init-occasion
+    - q-init-decisions
+    - q-init-deadline
+    - q-init-sponsor
+    - q-init-industry-size
+    - q-init-documents
+    - q-init-people
+    - q-research-purpose
+    - q-research-offering
+    - q-research-structure
+    - q-research-partners
+    - q-research-systems
+    - q-research-goals
+    - q-identity-purpose
+    - q-identity-goals
+    - q-identity-measures
+    - q-identity-customers
+    - q-identity-key-segment
+    - q-identity-offering
+    - q-identity-why-us
+    - q-identity-channels
+    - q-identity-pain-points
+    - q-capabilities-shape
+    - q-capabilities-detail
+    - q-capabilities-unique
+    - q-capabilities-importance
+    - q-capabilities-maturity
+    - q-capabilities-criticality
+    - q-capabilities-goals
+    - q-capabilities-ai-potential
+    - q-organisation-structure
+    - q-organisation-leaders
+    - q-organisation-ownership
+    - q-organisation-partners
+    - q-organisation-headcount
+    - q-organisation-ai-roles
+    - q-applications-list
+    - q-applications-core
+    - q-applications-manual
+    - q-applications-owner
+    - q-applications-hosting
+    - q-applications-future
+    - q-applications-ai-tools
+    - q-information-core-data
+    - q-information-truth
+    - q-information-who-maintains
+    - q-information-quality
+    - q-information-ai-sources
+    - q-value-streams-select
+    - q-value-streams-trigger
+    - q-value-streams-stages
+    - q-value-streams-capabilities
+    - q-value-streams-bottleneck
+    - q-review-surprises
+    - q-review-findings
+  log:
+    - at: 2026-12-07
+      note: >-
+        Kick-off with the CEO. Occasion ai-adoption; scope SouthGate Inc. (Vienna) with all facets; catalogs
+        cross-industry and wholesale-distribution. Sponsor CEO, model owner Head of IT and Digital.
+    - at: 2026-12-07
+      note: >-
+        Research: website, company profile, org chart and the SSO application export read. 71 elements proposed,
+        each with source and confidence.
+    - at: 2026-12-08
+      note: >-
+        Identity and capability workshops. Purpose, six goals, four segments, seven offerings and four channels
+        confirmed. Catalogs tailored to 64 capabilities (L1-L3): 63 of 181 catalog entries kept, 6 moved, 5 renamed,
+        1 added (Personalised Recommendations). All but 6 capabilities assessed.
+    - at: 2026-12-09
+      note: >-
+        Organisation and applications. 26 rows in the application list became 17 applications after
+        de-duplication; 2 planned applications added. Owner and vendor of the cold chain portal unknown.
+    - at: 2026-12-10
+      note: >-
+        Information objects and value streams. No agreed master for sales history: it is spread over ERP,
+        webshop and Excel. Four value streams in stages.
+    - at: 2026-12-11
+      note: >-
+        Review with the management board. Data governance has no owner (gap G04) and is the main blocker for AI.
+        Decision: start the data foundation in January 2027 and the demand forecasting pilot in February 2027;
+        personalised recommendations stay an idea until sales history is consolidated.
+created: 2026-12-07
+updated: 2026-12-11

@@ -1,0 +1,95 @@
+# Question catalog, phase 6: applications
+# Licence: CC BY-SA 4.0 · Authors: mapmyenterprise contributors
+phase: applications
+questions:
+  - id: q-applications-list
+    text: Is there any list of your systems, such as a licence list, an SSO app list, an IT asset export or a spreadsheet? Even a partial one helps.
+    why: Importing a list saves most of the interview.
+    creates: [application]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: application }
+
+  - id: q-applications-per-area
+    text: For each main area of the business, which systems do people use every day?
+    why: Collects applications by capability and links them at the same time.
+    creates: [application]
+    depth: light
+    occasions: [all]
+
+  - id: q-applications-core
+    text: Which three systems could the business not survive a week without?
+    why: Identifies business-critical applications quickly.
+    creates: [application]
+    depth: light
+    occasions: [all]
+
+  - id: q-applications-manual
+    text: Where do people work with Excel, email or paper instead of a system?
+    why: Manual work explains capabilities without application support and shows automation potential.
+    creates: [application]
+    depth: standard
+    occasions: [all]
+
+  - id: q-applications-owner
+    text: For each system, who on the business side decides about changes to it?
+    why: Applications without owners are not managed.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-applications-hosting
+    text: Where does each system run, in your own data centre, a private cloud, a public cloud or as a service from the vendor?
+    why: Hosting matters for security, cost and migration planning.
+    creates: [technology]
+    depth: standard
+    occasions: [all]
+
+  - id: q-applications-future
+    text: For each system, should you keep it as is, invest in it, move it to something else, or retire it?
+    why: TIME disposition (tolerate, invest, migrate, eliminate), the core of application portfolio decisions.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-applications-pain
+    text: Which systems cause the most complaints, outages or workarounds?
+    why: Pain points support migrate or eliminate decisions and show where users suffer.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-applications-end-of-support
+    text: Are any systems out of vendor support, or will be within the next two years?
+    why: End of support is a security and continuity risk and a migration trigger.
+    creates: []
+    depth: standard
+    occasions: [nis2-dora, erp-replacement]
+
+  - id: q-applications-platforms
+    text: On which central platforms do your systems depend, for example cloud tenants, databases, integration platform, network, mobile devices?
+    why: Shared platforms are single points of failure and must be in scope for NIS2/DORA.
+    creates: [technology]
+    depth: deep
+    occasions: [nis2-dora, erp-replacement, m-and-a]
+
+  - id: q-applications-integrations
+    text: Which systems exchange data with each other, and which of these connections break most often?
+    why: Integration hot spots drive ERP scope and migration risk.
+    creates: []
+    depth: deep
+    occasions: [erp-replacement, m-and-a]
+
+  - id: q-applications-ai-tools
+    text: Which AI tools or assistants are already in use, officially or unofficially?
+    why: Shadow AI is both a risk and a signal of where AI is wanted.
+    creates: [application]
+    depth: standard
+    occasions: [ai-adoption]
+
+  - id: q-applications-cost
+    text: Do you know the yearly cost of the larger systems? Only figures from contracts or controlling, please.
+    why: Cost supports consolidation decisions; never estimated.
+    creates: []
+    depth: deep
+    occasions: [erp-replacement, m-and-a]

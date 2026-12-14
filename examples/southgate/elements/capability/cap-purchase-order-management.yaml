@@ -1,0 +1,21 @@
+id: cap-purchase-order-management
+type: capability
+name: Purchase Order Management
+description: Place, confirm and track purchase orders with suppliers.
+parent: cap-purchasing
+level: 3
+assessment:
+  maturity: 3
+  importance: 4
+  criticality: medium
+catalog_ref: cross-industry@0.1.0#cap-purchase-order-management
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: accesses
+  target: info-purchase-order
+  mode: update

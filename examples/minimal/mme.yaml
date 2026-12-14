@@ -1,0 +1,28 @@
+# Morgenrot Bakery is a fictional company made up for this example.
+mme: "0.1"
+name: Morgenrot Bakery Map
+organisation:
+  name: Morgenrot Bakery
+  industry: food-production-and-retail
+  size: 28 employees, one bakehouse, four shops
+  country: AT
+occasion: baseline
+language: en
+description: The smallest useful map, to show every core idea of mme-core in a few files.
+progress:
+  phases:
+    init: done
+    research: done
+    identity: done
+    capabilities: done
+    organisation: done
+    applications: done
+    information: done
+    value-streams: skipped
+    review: in_progress
+  answered_questions: [q-init-organisation, q-init-occasion, q-identity-purpose, q-identity-goals]
+  log:
+    - at: 2026-12-15
+      note: One-hour interview with the owner. Value streams skipped; the bakery has only one.
+created: 2026-12-14
+updated: 2026-12-15

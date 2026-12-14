@@ -1,0 +1,12 @@
+id: goal-simple-sustainable-food-supply
+type: goal
+name: Make good food supply simple and sustainable
+description: SouthGate exists so that independent food businesses get fresh, high-quality food as easily as ordering online, through a supply chain they can be proud of.
+kind: purpose
+owner: role-ceo
+provenance:
+  status: approved
+  confidence: high
+  source: Interview CEO, 2026-12-08; wording based on website claim 'Simple. Efficient. Sustainable.'
+  by: human
+  updated: 2026-12-11

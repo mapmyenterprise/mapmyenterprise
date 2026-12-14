@@ -1,0 +1,43 @@
+id: vs-order-to-delivery
+type: value_stream
+name: Order to Delivery
+description: From a customer's order to goods delivered and invoiced.
+trigger: A customer places an order in the webshop, app or at the order desk.
+value: The right goods, in perfect condition, in the agreed time window.
+stages:
+- name: Order
+  description: Customer orders with real-time availability.
+- name: Confirm and allocate
+  description: Order is checked, priced and stock is reserved.
+- name: Pick and pack
+  description: Goods are picked by temperature zone, FEFO.
+- name: Plan and load
+  description: Tours are optimised and trucks loaded in stop order.
+- name: Deliver
+  description: Driver delivers, records proof of delivery and empties.
+- name: Invoice
+  description: E-invoice is sent and receivable tracked.
+provenance:
+  status: confirmed
+  confidence: high
+  source: Value stream workshop, 2026-12-10
+  by: human
+  updated: 2026-12-10
+relations:
+- type: uses
+  target: cap-order-management
+- type: uses
+  target: cap-inventory-management
+- type: uses
+  target: cap-picking-and-packing
+- type: uses
+  target: cap-route-planning
+- type: uses
+  target: cap-last-mile-delivery
+- type: uses
+  target: cap-billing
+- type: contributes_to
+  target: goal-on-time-delivery
+- type: accesses
+  target: info-customer-order
+  mode: update

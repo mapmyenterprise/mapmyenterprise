@@ -1,0 +1,22 @@
+id: org-category-purchasing
+type: org_unit
+name: Category Management and Purchasing
+description: Category managers and buyers for all product groups.
+kind: department
+parent: org-southgate-inc
+headcount: 16
+provenance:
+  status: approved
+  confidence: high
+  source: Org chart (sources/org-chart.md), received 2026-12-07; confirmed in Interview CEO, 2026-12-08
+  by: human
+  updated: 2026-12-11
+relations:
+- type: responsible_for
+  target: cap-offering-management
+- type: responsible_for
+  target: cap-procurement
+- type: responsible_for
+  target: cap-demand-and-supply-planning
+- type: responsible_for
+  target: vs-procure-to-stock

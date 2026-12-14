@@ -1,0 +1,14 @@
+id: goal-ai-where-it-pays-off
+type: goal
+name: Use AI where it pays off first
+description: Put a small number of AI use cases into production with measured benefit instead of many experiments.
+kind: goal
+owner: role-ceo
+kpi: 3 AI use cases in production with measured benefit
+horizon: '2027'
+provenance:
+  status: approved
+  confidence: high
+  source: Interview CEO, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

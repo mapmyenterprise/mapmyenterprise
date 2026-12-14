@@ -1,0 +1,14 @@
+id: goal-reduce-food-waste
+type: goal
+name: Halve food waste in the warehouse
+description: Fewer write-offs of perishable stock through better forecasts and shelf-life management.
+kind: goal
+owner: role-head-of-logistics
+kpi: Write-offs of perishable stock -50 % compared with 2025
+horizon: '2028'
+provenance:
+  status: approved
+  confidence: high
+  source: Interview CEO, 2026-12-08; write-off figures from CFO
+  by: human
+  updated: 2026-12-11

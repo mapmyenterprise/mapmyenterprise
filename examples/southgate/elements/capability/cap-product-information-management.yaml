@@ -1,0 +1,22 @@
+id: cap-product-information-management
+type: capability
+name: Product Information Management
+description: Maintain product descriptions, allergens, origin and images for all channels.
+parent: cap-offering-management
+level: 2
+assessment:
+  maturity: 3
+  importance: 3
+  criticality: medium
+  note: Allergen data complete for 85 % of articles.
+catalog_ref: cross-industry@0.1.0#cap-product-information-management
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: accesses
+  target: info-article
+  mode: update

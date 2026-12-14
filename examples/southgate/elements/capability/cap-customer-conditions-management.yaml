@@ -1,0 +1,22 @@
+id: cap-customer-conditions-management
+type: capability
+name: Customer Conditions Management
+description: Set list prices, customer-specific conditions and promotions.
+parent: cap-sales-and-service
+level: 2
+assessment:
+  maturity: 2
+  importance: 4
+  criticality: high
+  note: About 6,000 customer-specific condition records maintained by hand in the ERP.
+catalog_ref: wholesale-distribution@0.1.0#cap-customer-conditions-management
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:wholesale-distribution@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: accesses
+  target: info-price-condition
+  mode: create

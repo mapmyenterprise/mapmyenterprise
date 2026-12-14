@@ -1,0 +1,82 @@
+# Question catalog, phase 1: init
+# Licence: CC BY-SA 4.0 · Authors: mapmyenterprise contributors
+phase: init
+questions:
+  - id: q-init-organisation
+    text: Which organisation are we mapping, and what is its website?
+    why: Names the map and gives research its first source.
+    creates: []
+    depth: light
+    occasions: [all]
+    follow_ups: [q-init-scope]
+
+  - id: q-init-scope
+    text: Where does the organisation end for this map? Which legal entities, countries and sites are in, and which are out?
+    why: A clear boundary prevents endless mapping and wrong comparisons.
+    creates: [org_unit]
+    depth: light
+    occasions: [all]
+
+  - id: q-init-occasion
+    text: Why do you want the map now? Which decision or event is it meant to support?
+    why: The occasion sets which facets are mapped in depth and which stay light.
+    creates: []
+    depth: light
+    occasions: [all]
+    follow_ups: [q-init-decisions, q-init-deadline]
+
+  - id: q-init-decisions
+    text: Which two or three decisions should be easier once the map exists?
+    why: "Keeps the map minimal: everything that does not help these decisions can wait."
+    creates: []
+    depth: light
+    occasions: [all]
+
+  - id: q-init-deadline
+    text: By when do you need a first usable result, and is there a hard date behind it?
+    why: Sets the pace and decides whether some phases are done light or skipped.
+    creates: []
+    depth: light
+    occasions: [all]
+
+  - id: q-init-sponsor
+    text: Who sponsors the map and will confirm the results? Please name the role, not the person.
+    why: Without a sponsor, nothing gets confirmed or approved.
+    creates: [role]
+    depth: light
+    occasions: [all]
+
+  - id: q-init-industry-size
+    text: In which industry does the organisation work, and roughly how many people does it employ?
+    why: Chooses the capability catalog and calibrates how detailed the map should be.
+    creates: []
+    depth: light
+    occasions: [all]
+
+  - id: q-init-documents
+    text: Which documents can you share? For example an org chart, a strategy paper, an annual report, an application or licence list.
+    why: Documents let the agent propose instead of asking, which saves interview time.
+    creates: []
+    depth: light
+    occasions: [all]
+
+  - id: q-init-people
+    text: Who should we talk to, and how much time can each of them give? Think of management, IT, sales and operations.
+    why: Plans the interviews of the following phases.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-init-existing-models
+    text: Do maps, process models or architecture models already exist, for example in Excel, Visio or an EA tool?
+    why: Reusing earlier work avoids duplicate effort and shows what people already accept.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-init-confidentiality
+    text: How confidential is this work? May documents be processed with the AI service we are using, and where may the map be stored?
+    why: Determines the AI client, hosting and whether the repository must stay private.
+    creates: []
+    depth: light
+    occasions: [all]

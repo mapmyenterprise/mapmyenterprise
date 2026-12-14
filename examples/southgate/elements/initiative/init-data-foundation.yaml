@@ -1,0 +1,30 @@
+id: init-data-foundation
+type: initiative
+name: Data Foundation
+description: Name data owners, agree master data rules and build one sales history on a data platform.
+kind: programme
+owner: role-head-of-it
+state: planned
+start: 2027-01-15
+end: 2027-09-30
+provenance:
+  status: confirmed
+  confidence: high
+  source: Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11
+relations:
+- type: changes
+  target: cap-data-and-analytics
+- type: changes
+  target: cap-data-governance
+- type: changes
+  target: cap-master-data-management
+- type: changes
+  target: cap-reporting-and-business-intelligence
+- type: changes
+  target: info-sales-history
+- type: changes
+  target: tech-data-platform
+- type: contributes_to
+  target: goal-ai-where-it-pays-off

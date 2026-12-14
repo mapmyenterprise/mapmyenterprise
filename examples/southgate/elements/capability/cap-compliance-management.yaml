@@ -1,0 +1,13 @@
+id: cap-compliance-management
+type: capability
+name: Compliance Management
+description: Know and meet food law, labelling, packaging and reporting duties.
+parent: cap-governance-risk-compliance
+level: 2
+catalog_ref: cross-industry@0.1.0#cap-compliance-management
+provenance:
+  status: proposed
+  confidence: medium
+  source: catalog:cross-industry@0.1.0
+  by: agent
+  updated: 2026-12-08

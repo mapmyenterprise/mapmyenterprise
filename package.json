@@ -1,0 +1,63 @@
+{
+  "name": "mapmyenterprise",
+  "version": "0.1.0",
+  "description": "Map a whole enterprise in days: guided, AI-first enterprise mapping with an open metamodel (mme-core), an MCP server, a CLI and exporters.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "mapmyenterprise": "dist/mapmyenterprise.mjs",
+    "mme": "dist/mapmyenterprise.mjs"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "catalogs",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/**/*.test.ts\" \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "validate-examples": "node scripts/validate-examples.mjs",
+    "docs": "node scripts/gen-docs.mjs",
+    "check": "npm run typecheck && npm run build && npm test && npm run validate-examples",
+    "start": "node src/cli/index.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mapmyenterprise/mapmyenterprise.git"
+  },
+  "homepage": "https://mapmyenterprise.com",
+  "bugs": {
+    "url": "https://github.com/mapmyenterprise/mapmyenterprise/issues"
+  },
+  "keywords": [
+    "enterprise-architecture",
+    "capability-map",
+    "business-capabilities",
+    "mcp",
+    "model-context-protocol",
+    "agent-skills",
+    "ai-agents",
+    "edgy",
+    "architecture-as-code",
+    "mapmyenterprise"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ajv": "^8.20.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

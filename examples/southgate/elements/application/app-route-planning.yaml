@@ -1,0 +1,33 @@
+id: app-route-planning
+type: application
+name: Route Planning
+description: Daily tour optimisation with time windows, vehicle capacities and CO2 calculation.
+aliases:
+- PTV
+- PTV Route Optimiser
+- Tourenplanung
+owner: role-head-of-logistics
+lifecycle: active
+vendor: PTV Group
+product_name: PTV Route Optimiser
+hosting: saas
+disposition: invest
+users: 6
+annual_cost: 24000
+provenance:
+  status: confirmed
+  confidence: high
+  source: Application list (sources/application-list.csv), imported 2026-12-09; Interview Head of Logistics, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-route-planning
+- type: supports
+  target: proc-tour-planning
+- type: accesses
+  target: info-delivery-tour
+  mode: master
+- type: accesses
+  target: info-customer-order
+  mode: read

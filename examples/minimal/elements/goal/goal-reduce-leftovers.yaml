@@ -1,0 +1,14 @@
+id: goal-reduce-leftovers
+type: goal
+name: Fewer leftovers at closing time
+description: Bake closer to real demand so that less bread is left over in the evening.
+kind: goal
+owner: role-head-baker
+kpi: Unsold bread below 5 % of daily production (today about 12 %)
+horizon: '2027'
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview with the owner, 2026-12-15
+  by: human
+  updated: 2026-12-15

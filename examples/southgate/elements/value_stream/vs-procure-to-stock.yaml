@@ -1,0 +1,32 @@
+id: vs-procure-to-stock
+type: value_stream
+name: Source to Shelf
+description: From forecast to goods ready for picking.
+trigger: Forecast or stock level shows a need.
+value: Fresh goods available when customers order, with little waste.
+stages:
+- name: Forecast demand
+- name: Propose and place orders
+- name: Receive and check
+- name: Store by zone and shelf life
+provenance:
+  status: confirmed
+  confidence: high
+  source: Value stream workshop, 2026-12-10
+  by: human
+  updated: 2026-12-10
+relations:
+- type: uses
+  target: cap-demand-and-supply-planning
+- type: uses
+  target: cap-replenishment
+- type: uses
+  target: cap-purchase-order-management
+- type: uses
+  target: cap-goods-receipt-and-inspection
+- type: uses
+  target: cap-inventory-management
+- type: uses
+  target: cap-supplier-management
+- type: contributes_to
+  target: goal-reduce-food-waste

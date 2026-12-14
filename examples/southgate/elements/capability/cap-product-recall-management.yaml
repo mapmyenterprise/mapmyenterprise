@@ -1,0 +1,13 @@
+id: cap-product-recall-management
+type: capability
+name: Product Recall Management
+description: Run recalls and withdrawals quickly and completely.
+parent: cap-food-safety-and-traceability
+level: 2
+catalog_ref: wholesale-distribution@0.1.0#cap-product-recall-management
+provenance:
+  status: proposed
+  confidence: medium
+  source: catalog:wholesale-distribution@0.1.0
+  by: agent
+  updated: 2026-12-08

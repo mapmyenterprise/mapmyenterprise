@@ -1,0 +1,17 @@
+id: init-demand-based-baking
+type: initiative
+name: Demand-based Baking
+description: Use daily sales, weather and holidays to suggest tomorrow's quantities.
+kind: project
+state: idea
+provenance:
+  status: proposed
+  confidence: medium
+  source: Suggested by the agent from the gap between importance and maturity of Production Planning
+  by: agent
+  updated: 2026-12-15
+relations:
+- type: changes
+  target: cap-production-planning
+- type: contributes_to
+  target: goal-reduce-leftovers

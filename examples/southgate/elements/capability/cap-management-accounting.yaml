@@ -1,0 +1,18 @@
+id: cap-management-accounting
+type: capability
+name: Management Accounting
+description: Plan and analyse margins per customer, category and tour.
+parent: cap-finance
+level: 2
+assessment:
+  maturity: 2
+  importance: 4
+  criticality: medium
+  note: Margin per customer only quarterly, built by hand in Excel.
+catalog_ref: cross-industry@0.1.0#cap-management-accounting
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08

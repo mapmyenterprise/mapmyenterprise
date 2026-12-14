@@ -1,0 +1,29 @@
+id: app-pim
+type: application
+name: Product Information Management
+description: Product descriptions, allergens, origin and images for webshop, app and print.
+aliases:
+- Akeneo
+- PIM
+owner: role-category-manager
+lifecycle: active
+vendor: Akeneo
+product_name: Akeneo PIM
+hosting: saas
+disposition: tolerate
+users: 8
+annual_cost: 18000
+provenance:
+  status: confirmed
+  confidence: high
+  source: Application list (sources/application-list.csv), imported 2026-12-09; details from Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-product-information-management
+- type: supports
+  target: cap-master-data-management
+- type: accesses
+  target: info-article
+  mode: update

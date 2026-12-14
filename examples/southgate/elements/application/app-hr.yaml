@@ -1,0 +1,23 @@
+id: app-hr
+type: application
+name: HR Suite
+description: Employee records, absences and recruiting.
+aliases:
+- Personio
+owner: role-cfo
+lifecycle: active
+vendor: Personio
+product_name: Personio
+hosting: saas
+disposition: tolerate
+users: 6
+annual_cost: 9000
+provenance:
+  status: confirmed
+  confidence: high
+  source: Application list (sources/application-list.csv), imported 2026-12-09; details from Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-recruiting

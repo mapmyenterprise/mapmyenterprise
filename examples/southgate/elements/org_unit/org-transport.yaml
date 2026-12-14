@@ -1,0 +1,16 @@
+id: org-transport
+type: org_unit
+name: Transport
+description: Dispatch and own fleet of 38 trucks and vans.
+kind: department
+parent: org-logistics
+headcount: 48
+provenance:
+  status: approved
+  confidence: high
+  source: Org chart (sources/org-chart.md), received 2026-12-07; confirmed in Interview CEO, 2026-12-08
+  by: human
+  updated: 2026-12-11
+relations:
+- type: responsible_for
+  target: cap-transport-management

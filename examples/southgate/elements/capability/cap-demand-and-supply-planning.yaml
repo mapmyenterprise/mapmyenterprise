@@ -1,0 +1,27 @@
+id: cap-demand-and-supply-planning
+type: capability
+name: Demand and Supply Planning
+description: Predict demand per article and day, including season, weather and promotions, and plan supply.
+parent: cap-supply-chain-and-logistics
+level: 2
+assessment:
+  maturity: 2
+  importance: 5
+  criticality: high
+  note: Each category manager forecasts in their own Excel workbook; no seasonality or weather effects.
+catalog_ref: cross-industry@0.1.0#cap-demand-and-supply-planning
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0); assessment from Interview Category Manager, 2026-12-10
+  by: human
+  updated: 2026-12-08
+relations:
+- type: contributes_to
+  target: goal-reduce-food-waste
+- type: accesses
+  target: info-sales-history
+  mode: read
+- type: accesses
+  target: info-stock-level
+  mode: read

@@ -1,0 +1,15 @@
+id: partner-digital-agency
+type: partner
+name: Digital Agency
+description: Agency that built and maintains the order app and webshop extensions.
+kind: service_provider
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: responsible_for
+  target: app-order-app
+  description: Development and second-level support

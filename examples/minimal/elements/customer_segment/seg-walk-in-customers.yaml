@@ -1,0 +1,16 @@
+id: seg-walk-in-customers
+type: customer_segment
+name: Walk-in Customers
+description: Neighbours buying bread and pastries on their way to work or school.
+kind: b2c
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview with the owner, 2026-12-15
+  by: human
+  updated: 2026-12-15
+relations:
+- type: uses
+  target: chan-shops
+- type: uses
+  target: prod-bread-and-pastries

@@ -1,0 +1,17 @@
+id: cap-sales-and-service
+type: capability
+name: Sales and Service
+description: Win and grow business customers, take their orders and help them.
+level: 1
+owner: role-head-of-sales
+assessment:
+  maturity: 4
+  importance: 5
+  criticality: high
+catalog_ref: cross-industry@0.1.0#cap-sales-and-service
+provenance:
+  status: approved
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

@@ -1,0 +1,74 @@
+id: app-dynamics-nav
+type: application
+name: ERP (Dynamics NAV)
+description: Core ERP for sales orders, purchasing, pricing, stock valuation and invoicing since 2012.
+aliases:
+- Navision
+- NAV
+- MS Dynamics NAV 2018
+- ERP (NAV)
+owner: role-cfo
+lifecycle: phasing_out
+vendor: Microsoft
+product_name: Dynamics NAV 2018
+hosting: on_premise
+disposition: migrate
+users: 140
+annual_cost: 85000
+provenance:
+  status: approved
+  confidence: high
+  source: Application list (sources/application-list.csv), imported 2026-12-09; Interview Head of IT, 2026-12-09; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11
+relations:
+- type: supports
+  target: cap-order-capture
+- type: supports
+  target: cap-order-management
+- type: supports
+  target: cap-customer-conditions-management
+- type: supports
+  target: cap-purchase-order-management
+- type: supports
+  target: cap-replenishment
+- type: supports
+  target: cap-supplier-management
+- type: supports
+  target: cap-billing
+- type: supports
+  target: cap-category-management
+- type: supports
+  target: cap-assortment-management
+- type: supports
+  target: cap-returns-and-waste-management
+- type: supports
+  target: cap-batch-tracking
+- type: accesses
+  target: info-customer
+  mode: master
+- type: accesses
+  target: info-article
+  mode: master
+- type: accesses
+  target: info-price-condition
+  mode: master
+- type: accesses
+  target: info-customer-order
+  mode: master
+- type: accesses
+  target: info-purchase-order
+  mode: master
+- type: accesses
+  target: info-invoice
+  mode: master
+- type: accesses
+  target: info-supplier
+  mode: master
+- type: accesses
+  target: info-sales-history
+  mode: read
+- type: runs_on
+  target: tech-on-prem-servers
+- type: runs_on
+  target: tech-sql-server

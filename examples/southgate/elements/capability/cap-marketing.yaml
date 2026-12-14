@@ -1,0 +1,17 @@
+id: cap-marketing
+type: capability
+name: Marketing
+description: Make SouthGate known to food businesses and keep customers engaged.
+level: 1
+owner: role-head-of-sales
+assessment:
+  maturity: 2
+  importance: 3
+  criticality: low
+catalog_ref: cross-industry@0.1.0#cap-marketing
+provenance:
+  status: approved
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

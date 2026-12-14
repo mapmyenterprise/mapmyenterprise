@@ -1,0 +1,11 @@
+id: prod-bread-and-pastries
+type: product
+name: Bread and Pastries
+description: About 40 breads, rolls and pastries, baked fresh every morning.
+kind: product
+provenance:
+  status: approved
+  confidence: high
+  source: Bakery website, read 2026-12-14; confirmed in Interview with the owner, 2026-12-15
+  by: human
+  updated: 2026-12-15

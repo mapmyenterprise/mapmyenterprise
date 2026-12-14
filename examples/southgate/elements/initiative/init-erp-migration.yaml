@@ -1,0 +1,33 @@
+id: init-erp-migration
+type: initiative
+name: ERP Migration to Business Central
+description: Replace Dynamics NAV 2018 with Business Central in the cloud, including new EDI interfaces.
+kind: programme
+owner: role-cfo
+state: running
+start: 2026-09-01
+end: 2027-12-31
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview CFO, 2026-12-10
+  by: human
+  updated: 2026-12-10
+relations:
+- type: changes
+  target: app-dynamics-nav
+- type: changes
+  target: app-business-central
+- type: changes
+  target: cap-order-management
+- type: changes
+  target: cap-billing
+- type: changes
+  target: cap-purchase-order-management
+- type: changes
+  target: partner-international-importers
+- type: changes
+  target: tech-sql-server
+- type: contributes_to
+  target: goal-ai-where-it-pays-off
+  description: Cleaner master data and a cloud data source

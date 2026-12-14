@@ -1,0 +1,21 @@
+id: cap-advanced-analytics-and-ai
+type: capability
+name: Advanced Analytics and AI
+description: Select, build, run and measure analytics and AI use cases responsibly.
+parent: cap-data-and-analytics
+level: 2
+assessment:
+  maturity: 1
+  importance: 4
+  criticality: medium
+  note: Two ChatGPT experiments in marketing; no process to evaluate, build and run AI use cases.
+catalog_ref: cross-industry@0.1.0#cap-advanced-analytics-and-ai
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: contributes_to
+  target: goal-ai-where-it-pays-off

@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { FIXTURE_CATALOGS, ROOT, tempDir } from './helpers.ts';
+
+const CLI = join(ROOT, 'src', 'cli', 'index.ts');
+const run = (...args: string[]) => spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8', env: { ...process.env, MME_CATALOGS_DIR: FIXTURE_CATALOGS, MME_MODEL_DIR: '' } });
+
+test('CLI: help, version, init, catalog, import, validate, export', () => {
+  assert.match(run('--help').stdout, /Commands:/);
+  assert.match(run('--version').stdout, /^\d+\.\d+\.\d+/);
+  assert.match(run('export', '--help').stdout, /--format/);
+  assert.equal(run('nope').status, 2);
+
+  const dir = join(tempDir(), 'map');
+  const init = run('init', dir, '--org', 'CLI Test AG', '--occasion', 'baseline', '--catalog', 'base');
+  assert.equal(init.status, 0, init.stderr);
+  assert.ok(existsSync(join(dir, 'mme.yaml')));
+  assert.equal(run('init', dir, '--org', 'Again').status, 1, 'refuses to overwrite');
+
+  const apply = run('catalog', 'apply', 'base', '--model', dir);
+  assert.equal(apply.status, 0, apply.stderr);
+  assert.match(apply.stdout, /5 capabilities created/);
+
+  const csv = join(dir, '..', 'apps.csv');
+  writeFileSync(csv, 'Name,Vendor,Owner\nCRM,Acme,Head of Sales\nERP,SAP,CFO\n');
+  const dry = run('import', csv, '--model', dir);
+  assert.match(dry.stdout, /2 create/);
+  assert.match(dry.stdout, /Dry run/);
+  assert.equal(run('import', csv, '--model', dir, '--apply').status, 0);
+
+  const val = run('validate', '--model', dir, '--json');
+  assert.equal(val.status, 0, val.stdout);
+  assert.equal(JSON.parse(val.stdout).valid, true);
+
+  writeFileSync(join(dir, 'elements', 'application', 'app-crm.yaml'), 'id: app-crm\ntype: application\nname: CRM\nprovenance: { status: proposed, confidence: low, source: x }\nrelations:\n  - { type: supports, target: cap-unknown }\n');
+  assert.equal(run('validate', '--model', dir).status, 1, 'exit 1 on errors');
+
+  const exp = run('export', '--model', dir, '--format', 'markdown,csv');
+  assert.equal(exp.status, 0, exp.stderr);
+  assert.ok(existsSync(join(dir, 'exports', 'report.md')));
+  assert.ok(existsSync(join(dir, 'exports', 'csv', 'elements.csv')));
+
+  const st = run('status', '--model', dir, '--json');
+  assert.equal(JSON.parse(st.stdout).elements, 7);
+});

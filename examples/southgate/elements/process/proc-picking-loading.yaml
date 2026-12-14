@@ -1,0 +1,16 @@
+id: proc-picking-loading
+type: process
+name: Picking and Loading
+description: Pick orders by zone and load trucks in reverse stop order.
+kind: core
+provenance:
+  status: confirmed
+  confidence: high
+  source: Value stream workshop, 2026-12-10
+  by: human
+  updated: 2026-12-10
+relations:
+- type: part_of
+  target: vs-order-to-delivery
+- type: uses
+  target: cap-picking-and-packing

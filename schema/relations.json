@@ -1,0 +1,196 @@
+{
+  "$comment": "mme-core v0.1 relation rules. A relation is stored in its source element. Allowed if any rule matches.",
+  "version": "0.1",
+  "relations": {
+    "responsible_for": {
+      "label": "is accountable for",
+      "rules": [
+        {
+          "source": [
+            "org_unit",
+            "role",
+            "partner"
+          ],
+          "target": [
+            "capability",
+            "value_stream",
+            "process",
+            "application",
+            "information_object",
+            "product",
+            "channel",
+            "technology",
+            "initiative"
+          ]
+        }
+      ]
+    },
+    "supports": {
+      "label": "supports, automates",
+      "rules": [
+        {
+          "source": [
+            "application",
+            "technology"
+          ],
+          "target": [
+            "capability",
+            "process",
+            "value_stream"
+          ]
+        }
+      ]
+    },
+    "uses": {
+      "label": "uses, depends on",
+      "rules": [
+        {
+          "source": [
+            "value_stream",
+            "process"
+          ],
+          "target": [
+            "capability"
+          ]
+        },
+        {
+          "source": [
+            "customer_segment"
+          ],
+          "target": [
+            "channel",
+            "product"
+          ]
+        }
+      ]
+    },
+    "accesses": {
+      "label": "creates, reads, updates or is master of",
+      "modes": [
+        "create",
+        "read",
+        "update",
+        "master"
+      ],
+      "default_mode": "read",
+      "rules": [
+        {
+          "source": [
+            "capability",
+            "process",
+            "value_stream",
+            "application"
+          ],
+          "target": [
+            "information_object"
+          ]
+        }
+      ]
+    },
+    "contributes_to": {
+      "label": "contributes to",
+      "rules": [
+        {
+          "source": [
+            "capability",
+            "value_stream",
+            "product",
+            "initiative"
+          ],
+          "target": [
+            "goal"
+          ]
+        }
+      ]
+    },
+    "enables": {
+      "label": "makes possible",
+      "rules": [
+        {
+          "source": [
+            "capability"
+          ],
+          "target": [
+            "product",
+            "channel",
+            "customer_segment"
+          ]
+        }
+      ]
+    },
+    "runs_on": {
+      "label": "is deployed on",
+      "rules": [
+        {
+          "source": [
+            "application",
+            "technology"
+          ],
+          "target": [
+            "technology"
+          ]
+        }
+      ]
+    },
+    "changes": {
+      "label": "changes",
+      "rules": [
+        {
+          "source": [
+            "initiative"
+          ],
+          "target": [
+            "goal",
+            "capability",
+            "value_stream",
+            "process",
+            "customer_segment",
+            "product",
+            "channel",
+            "org_unit",
+            "role",
+            "partner",
+            "information_object",
+            "application",
+            "technology"
+          ]
+        }
+      ]
+    },
+    "part_of": {
+      "label": "belongs to",
+      "rules": [
+        {
+          "source": [
+            "process"
+          ],
+          "target": [
+            "value_stream"
+          ]
+        },
+        {
+          "source": [
+            "role"
+          ],
+          "target": [
+            "org_unit"
+          ]
+        }
+      ]
+    }
+  },
+  "hierarchy": {
+    "field": "parent",
+    "same_type": true,
+    "typical_types": [
+      "capability",
+      "goal",
+      "process",
+      "org_unit",
+      "product",
+      "application",
+      "technology",
+      "information_object"
+    ]
+  }
+}

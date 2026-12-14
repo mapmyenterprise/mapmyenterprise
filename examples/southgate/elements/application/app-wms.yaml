@@ -1,0 +1,47 @@
+id: app-wms
+type: application
+name: Warehouse Management System
+description: 'Bespoke WMS from a local software house: receipt, storage, FEFO picking, scanners.'
+aliases:
+- WMS
+- Lagerverwaltung
+owner: role-head-of-logistics
+lifecycle: active
+vendor: Local software house
+product_name: Custom WMS (since 2016, upgraded 2024)
+hosting: on_premise
+disposition: tolerate
+users: 95
+annual_cost: 52000
+provenance:
+  status: approved
+  confidence: high
+  source: Application list (sources/application-list.csv), imported 2026-12-09; Interview Head of Logistics, 2026-12-09
+  by: human
+  updated: 2026-12-11
+relations:
+- type: supports
+  target: cap-goods-receipt-and-inspection
+- type: supports
+  target: cap-order-confirmation
+- type: supports
+  target: cap-shelf-life-management
+- type: supports
+  target: cap-picking-and-packing
+- type: supports
+  target: cap-batch-tracking
+- type: supports
+  target: proc-picking-loading
+- type: accesses
+  target: info-stock-level
+  mode: master
+- type: accesses
+  target: info-batch-lot
+  mode: master
+- type: accesses
+  target: info-customer-order
+  mode: read
+- type: runs_on
+  target: tech-on-prem-servers
+- type: runs_on
+  target: tech-sql-server

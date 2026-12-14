@@ -1,0 +1,13 @@
+id: goal-lower-co2-per-delivery
+type: goal
+name: Lower CO2 per delivery
+description: Fewer emissions per delivery through route optimisation, fuller trucks and electric vans in Vienna.
+kind: outcome
+kpi: kg CO2 per delivery -20 % compared with 2025 (target to be confirmed)
+horizon: '2028'
+provenance:
+  status: proposed
+  confidence: medium
+  source: SouthGate website (about, products, sustainability pages), read 2026-12-07 (sustainability page); target value not yet confirmed
+  by: agent
+  updated: 2026-12-07

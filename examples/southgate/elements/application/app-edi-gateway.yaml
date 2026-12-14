@@ -1,0 +1,27 @@
+id: app-edi-gateway
+type: application
+name: EDI Gateway
+description: Sends purchase orders to and receives confirmations from importers via an EDI service provider.
+aliases:
+- EDI
+- EDI (via provider)
+owner: role-head-of-it
+lifecycle: active
+vendor: EDI service provider
+product_name: EDI as a service
+hosting: saas
+annual_cost: 7000
+provenance:
+  status: confirmed
+  confidence: medium
+  source: Application list (sources/application-list.csv), imported 2026-12-09; Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-purchase-order-management
+- type: supports
+  target: cap-supplier-management
+- type: accesses
+  target: info-purchase-order
+  mode: read

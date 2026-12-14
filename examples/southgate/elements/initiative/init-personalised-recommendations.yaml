@@ -1,0 +1,28 @@
+id: init-personalised-recommendations
+type: initiative
+name: Personalised Recommendations
+description: Recommendations and bundles in webshop, app and for key account visits, based on sales history.
+kind: project
+owner: role-head-of-sales
+state: idea
+provenance:
+  status: proposed
+  confidence: medium
+  source: Interview Head of Sales, 2026-12-10; Review with management board, 2026-12-11; depends on the data foundation
+  by: agent
+  updated: 2026-12-11
+relations:
+- type: changes
+  target: cap-personalised-recommendations
+- type: changes
+  target: cap-customer-insight-management
+- type: changes
+  target: app-webshop
+- type: changes
+  target: app-order-app
+- type: changes
+  target: app-recommendation-engine
+- type: contributes_to
+  target: goal-personalised-assortment
+- type: contributes_to
+  target: goal-ai-where-it-pays-off

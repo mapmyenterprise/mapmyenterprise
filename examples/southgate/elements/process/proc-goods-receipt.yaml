@@ -1,0 +1,21 @@
+id: proc-goods-receipt
+type: process
+name: Goods Receipt and Inspection
+description: Check quantity, temperature, best-before date and quality of incoming goods.
+kind: core
+provenance:
+  status: confirmed
+  confidence: high
+  source: Value stream workshop, 2026-12-10
+  by: human
+  updated: 2026-12-10
+relations:
+- type: part_of
+  target: vs-procure-to-stock
+- type: uses
+  target: cap-goods-receipt-and-inspection
+- type: uses
+  target: cap-hygiene-management
+- type: accesses
+  target: info-batch-lot
+  mode: create

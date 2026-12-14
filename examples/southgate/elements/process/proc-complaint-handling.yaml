@@ -1,0 +1,16 @@
+id: proc-complaint-handling
+type: process
+name: Complaint Handling
+description: Record complaints, decide on credit or redelivery, analyse causes monthly.
+kind: support
+provenance:
+  status: confirmed
+  confidence: high
+  source: Value stream workshop, 2026-12-10
+  by: human
+  updated: 2026-12-10
+relations:
+- type: part_of
+  target: vs-complaint-to-resolution
+- type: uses
+  target: cap-complaint-and-returns-management

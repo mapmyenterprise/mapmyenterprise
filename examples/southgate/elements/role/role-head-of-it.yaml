@@ -1,0 +1,15 @@
+id: role-head-of-it
+type: role
+name: Head of IT and Digital
+description: Leads IT operations, applications and the digital platform.
+provenance:
+  status: confirmed
+  confidence: high
+  source: Org chart (sources/org-chart.md), received 2026-12-07; confirmed in Interview CEO, 2026-12-08
+  by: human
+  updated: 2026-12-08
+relations:
+- type: part_of
+  target: org-it-digital
+- type: responsible_for
+  target: init-data-foundation

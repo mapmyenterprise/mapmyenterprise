@@ -1,0 +1,209 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { FIXTURE_CATALOGS, buildSampleModel, tempDir } from './helpers.ts';
+
+process.env.MME_CATALOGS_DIR = FIXTURE_CATALOGS;
+
+const { loadModel } = await import('../src/core/model.ts');
+const { validateModel } = await import('../src/core/validate.ts');
+const { validateElementSchema } = await import('../src/core/schema.ts');
+const { computeGaps, computeCoverage, computeImpact, nextQuestions, currentPhase } = await import('../src/core/analysis.ts');
+const ops = await import('../src/core/ops.ts');
+const { importTable, parseCsv } = await import('../src/core/importer.ts');
+const { resolveCatalog, checkCatalogs } = await import('../src/core/catalogs.ts');
+const { resolveModelDir } = await import('../src/core/paths.ts');
+const { typeFromId, slugify } = await import('../src/core/types.ts');
+
+test('schema accepts a valid element and rejects unknown fields and bad enums', () => {
+  const ok = { id: 'cap-x-y', type: 'capability', name: 'X', level: 1, provenance: { status: 'proposed', confidence: 'low', source: 's' } };
+  assert.deepEqual(validateElementSchema(ok), []);
+  const bad = { ...ok, colour: 'red', assessment: { maturity: 7 } };
+  const errs = validateElementSchema(bad);
+  assert.ok(errs.some((e) => e.includes('colour')), errs.join('\n'));
+  assert.ok(errs.some((e) => e.includes('maturity')), errs.join('\n'));
+  const wrongTypeField = { id: 'app-a-b', type: 'application', name: 'A', level: 2, provenance: ok.provenance };
+  assert.ok(validateElementSchema(wrongTypeField).some((e) => e.includes('level')));
+  const missingLevel = { id: 'cap-a-b', type: 'capability', name: 'A', provenance: ok.provenance };
+  assert.ok(validateElementSchema(missingLevel).length > 0);
+});
+
+test('helpers: typeFromId and slugify', () => {
+  assert.equal(typeFromId('partner-acme'), 'partner');
+  assert.equal(typeFromId('proc-billing'), 'process');
+  assert.equal(typeFromId('x-y'), undefined);
+  assert.equal(slugify('Müller & Söhne GmbH'), 'muller-and-sohne-gmbh');
+});
+
+test('sample model is valid and round-trips through YAML', async () => {
+  const dir = await buildSampleModel();
+  const model = loadModel(dir);
+  const res = validateModel(model);
+  assert.equal(res.valid, true, JSON.stringify(res.errors, null, 2));
+  assert.equal(model.elements.size, 16);
+  const yaml = readFileSync(join(dir, 'elements/capability/cap-order-management.yaml'), 'utf8');
+  assert.match(yaml, /^id: cap-order-management\ntype: capability\nname: Order Management\n/);
+  assert.match(yaml, /level: 2/);
+  assert.match(yaml, /status: confirmed/);
+  assert.match(yaml, /maturity: 2/);
+});
+
+test('validation finds E003, E004, E005, E006, E007, E008, E009 and W001', () => {
+  const dir = tempDir();
+  const write = (rel: string, text: string) => {
+    mkdirSync(join(dir, rel, '..'), { recursive: true });
+    writeFileSync(join(dir, rel), text);
+  };
+  const prov = 'provenance: { status: proposed, confidence: low, source: test }\n';
+  write('elements/capability/cap-a.yaml', `id: cap-a\ntype: capability\nname: A\nlevel: 2\n${prov}`); // E008 (level 2 w/o parent)
+  write('elements/capability/app-wrong.yaml', `id: app-wrong\ntype: capability\nname: W\nlevel: 1\n${prov}`); // E003
+  write('elements/capability/cap-b.yaml', `id: cap-b\ntype: capability\nname: B\nlevel: 1\nparent: goal-x\n${prov}`); // E006 + E008
+  write('elements/goal/goal-x.yaml', `id: goal-x\ntype: goal\nname: X\nparent: goal-y\n${prov}relations:\n  - { type: supports, target: cap-a }\n  - { type: contributes_to, target: goal-missing }\n`); // E005, E004
+  write('elements/goal/goal-y.yaml', `id: goal-y\ntype: goal\nname: Y\nparent: goal-x\n${prov}`); // E007
+  write('elements/application/app-z.yaml', `id: app-z\ntype: application\nname: Z\n${prov}relations:\n  - { type: supports, target: cap-a }\n  - { type: supports, target: cap-a }\n`); // W001
+  const res = validateModel(loadModel(dir));
+  const codes = new Set([...res.errors, ...res.warnings].map((p) => p.code));
+  for (const c of ['E003', 'E004', 'E005', 'E006', 'E007', 'E008', 'E009', 'W001']) assert.ok(codes.has(c), `missing ${c}: ${JSON.stringify([...codes])}`);
+  assert.equal(res.valid, false);
+});
+
+test('gaps and coverage', async () => {
+  const dir = await buildSampleModel();
+  const model = loadModel(dir);
+  const gaps = computeGaps(model);
+  const has = (code: string, el: string) => gaps.some((g) => g.code === code && g.element === el);
+  assert.ok(has('G01', 'cap-pricing'), 'pricing has no app');
+  assert.ok(!has('G01', 'cap-order-management'));
+  assert.ok(has('G02', 'app-erp'));
+  assert.ok(!has('G02', 'app-webshop'));
+  assert.ok(!has('G03', 'info-order'));
+  assert.ok(!has('G04', 'cap-sales'));
+  assert.ok(has('G05', 'cap-pricing'));
+  assert.ok(!has('G06', 'goal-on-time'));
+  assert.ok(!has('G07', 'vs-order-to-cash'));
+  assert.ok(has('G09', 'app-erp'));
+  assert.ok(!has('G10', 'prod-fresh-food'));
+  assert.ok(has('G12', 'cap-pricing'));
+  assert.ok(has('G13', 'cap-order-management'));
+  assert.ok(!has('G11', 'goal-purpose'), 'purpose is exempt from orphan check');
+  const cov = computeCoverage(model, gaps);
+  assert.ok(cov.overall > 0 && cov.overall <= 100);
+  assert.equal(cov.facets.change, undefined, 'change has depth none in the fixture baseline occasion');
+  assert.equal(cov.facets.capabilities!.elements, 3);
+  assert.equal(cov.facets.capabilities!.presence, 100);
+});
+
+test('impact analysis follows dependencies', async () => {
+  const dir = await buildSampleModel();
+  const imp = computeImpact(loadModel(dir), 'tech-aws', 4);
+  const ids = Object.values(imp.affected_if_changed_or_failing).flat().map((e) => e.id);
+  for (const id of ['app-webshop', 'cap-order-management', 'goal-on-time', 'vs-order-to-cash', 'cap-sales']) assert.ok(ids.includes(id), `${id} not in ${ids}`);
+  const dep = computeImpact(loadModel(dir), 'vs-order-to-cash', 2);
+  assert.ok(Object.values(dep.depends_on).flat().some((e) => e.id === 'cap-order-management'));
+});
+
+test('ops: upsert merge, link rules, confirm, assess, delete', async () => {
+  const dir = await buildSampleModel();
+  // merge keeps fields and adds relations
+  const u = ops.upsertElements(dir, [{ id: 'app-erp', description: 'Core ERP', relations: [{ type: 'supports', target: 'cap-pricing' }] }]);
+  assert.deepEqual(u.updated, ['app-erp']);
+  let el = loadModel(dir).elements.get('app-erp')!;
+  assert.equal(el.vendor, 'SAP');
+  assert.equal(el.relations!.length, 2);
+  // reject bad prefix and missing name
+  const r = ops.upsertElements(dir, [{ id: 'foo-bar', name: 'x' }, { id: 'cap-new' }]);
+  assert.equal(r.rejected.length, 2);
+  // link rule check
+  const l = ops.linkElements(dir, [
+    { source: 'goal-on-time', type: 'supports', target: 'cap-sales' },
+    { source: 'app-erp', type: 'supports', target: 'cap-pricing' },
+    { source: 'app-erp', type: 'accesses', target: 'info-order', mode: 'read' },
+  ]);
+  assert.equal(l.rejected.length, 1);
+  assert.equal(l.already_present.length, 1);
+  assert.equal(l.added.length, 1);
+  // confirm
+  const c = ops.confirmElements(dir, ['app-erp'], 'approved', 'CIO 2026-12-14');
+  assert.deepEqual(c.updated, ['app-erp']);
+  el = loadModel(dir).elements.get('app-erp')!;
+  assert.equal(el.provenance.status, 'approved');
+  assert.equal(el.provenance.by, 'human');
+  assert.match(el.provenance.source, /CIO/);
+  // assess
+  const a = ops.assessCapabilities(dir, [{ id: 'cap-pricing', maturity: 9 }, { id: 'app-erp', maturity: 1 }, { id: 'cap-pricing', maturity: 3, importance: 4 }]);
+  assert.equal(a.rejected.length, 2);
+  assert.deepEqual(a.updated, ['cap-pricing']);
+  // delete refuses with referrers, cascade removes subtree and references
+  const d1 = ops.deleteElements(dir, ['cap-sales']);
+  assert.equal((d1 as { refused?: boolean }).refused, true);
+  const d2 = ops.deleteElements(dir, ['cap-sales'], true);
+  assert.deepEqual(new Set(d2.deleted), new Set(['cap-sales', 'cap-order-management', 'cap-pricing']));
+  const m = loadModel(dir);
+  assert.equal(validateModel(m).valid, true, JSON.stringify(validateModel(m).errors));
+  assert.equal(existsSync(join(dir, 'elements/capability/cap-sales.yaml')), false);
+});
+
+test('catalogs: extends, parent attachment, levels, apply', async () => {
+  const flat = resolveCatalog('ext');
+  const byId = new Map(flat.map((f) => [f.id, f]));
+  assert.equal(byId.get('cap-cold-chain')!.level, 2);
+  assert.equal(byId.get('cap-cold-chain')!.parent, 'cap-sales');
+  assert.equal(byId.get('cap-temperature-monitoring')!.level, 3);
+  assert.equal(byId.get('cap-logistics')!.level, 1);
+  assert.equal(byId.get('cap-order-entry')!.level, 3);
+  assert.deepEqual(checkCatalogs(), []);
+  const dir = join(tempDir(), 'map');
+  ops.initModel(dir, { organisation: { name: 'X' } });
+  const res = ops.catalogAction(dir, { action: 'apply', catalog: 'ext', max_level: 2 }) as { created: number };
+  assert.equal(res.created, 8); // sales, order mgmt, pricing, finance, accounting, cold chain, logistics, route planning
+  const model = loadModel(dir);
+  assert.equal(validateModel(model).valid, true);
+  assert.equal(model.elements.get('cap-cold-chain')!.catalog_ref, 'ext@0.2.0#cap-cold-chain');
+  assert.ok(model.manifest!.catalogs!.includes('ext'));
+  const again = ops.catalogAction(dir, { action: 'apply', catalog: 'base', max_level: 3 }) as { created: number; skipped_existing: number };
+  assert.equal(again.created, 1); // only cap-order-entry (L3) is new
+  const show = ops.catalogAction(dir, { action: 'show', catalog: 'ext', include: ['cap-logistics'] }) as { count: number };
+  assert.equal(show.count, 2);
+});
+
+test('questions: occasion, depth, skip_if_exists and answered', async () => {
+  const dir = await buildSampleModel();
+  let q = nextQuestions(loadModel(dir), 'identity', 10);
+  const ids = q.questions.map((x) => x.id);
+  assert.deepEqual(ids, ['q-identity-goals'], JSON.stringify(q)); // purpose exists, deep and nis2 filtered
+  ops.updateProgress(dir, { answered: ['q-identity-goals'], phase: 'research', phase_status: 'done' });
+  q = nextQuestions(loadModel(dir), 'identity', 10);
+  assert.equal(q.questions.length, 0);
+  assert.equal(currentPhase(loadModel(dir)), 'identity');
+});
+
+test('CSV import: parse, map, de-duplicate, apply', async () => {
+  assert.deepEqual(parseCsv('a;b\n"x;1";"he said ""hi"""\n'), [['a', 'b'], ['x;1', 'he said "hi"']]);
+  const dir = await buildSampleModel();
+  const csv = 'Application;Hersteller;Betrieb;Status;Kosten;Notes\nSAP ECC;SAP;on-prem;active;"120.000";core\nWebshop Platform;Shopware;SaaS;active;;\nDATEV;DATEV;Cloud;sunset;5000;payroll\nDatev;DATEV;;;;dup\n';
+  const plan = importTable(dir, { csv, dry_run: true });
+  assert.equal(plan.summary.create, 1, JSON.stringify(plan.plan));
+  assert.equal(plan.plan.find((p) => p.name === 'ERP' || p.id === 'app-erp')!.action, 'update');
+  const res = importTable(dir, { csv, dry_run: false });
+  assert.equal((res as { written: string[] }).written.length >= 2, true);
+  const m = loadModel(dir);
+  const datev = m.elements.get('app-datev')!;
+  assert.equal(datev.hosting, 'public_cloud');
+  assert.equal(datev.lifecycle, 'phasing_out');
+  assert.equal(datev.annual_cost, 5000);
+  assert.equal(m.elements.get('app-erp')!.annual_cost, 120000);
+  assert.equal(m.elements.get('app-erp')!.hosting, 'on_premise');
+  assert.equal(validateModel(m).valid, true, JSON.stringify(validateModel(m).errors));
+});
+
+test('model dir resolution', () => {
+  const dir = tempDir();
+  mkdirSync(join(dir, 'a', 'b'), { recursive: true });
+  writeFileSync(join(dir, 'a', 'mme.yaml'), 'mme: "0.1"\n');
+  const saved = process.env.MME_MODEL_DIR;
+  delete process.env.MME_MODEL_DIR;
+  assert.equal(resolveModelDir(undefined, join(dir, 'a', 'b')), join(dir, 'a'));
+  assert.equal(resolveModelDir('x', dir), join(dir, 'x'));
+  if (saved) process.env.MME_MODEL_DIR = saved;
+});

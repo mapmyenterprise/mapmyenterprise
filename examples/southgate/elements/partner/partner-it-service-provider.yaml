@@ -1,0 +1,15 @@
+id: partner-it-service-provider
+type: partner
+name: IT Service Provider
+description: Managed service provider operating the server room and backups.
+kind: service_provider
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: responsible_for
+  target: tech-on-prem-servers
+  description: Operations and backup under a managed service contract

@@ -1,0 +1,17 @@
+id: cap-strategy-management
+type: capability
+name: Strategy Management
+description: Set direction, goals and priorities and steer the portfolio of initiatives.
+level: 1
+owner: role-ceo
+assessment:
+  maturity: 3
+  importance: 4
+  criticality: medium
+catalog_ref: cross-industry@0.1.0#cap-strategy-management
+provenance:
+  status: approved
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

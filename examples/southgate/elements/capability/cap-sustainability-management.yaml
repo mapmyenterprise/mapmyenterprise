@@ -1,0 +1,23 @@
+id: cap-sustainability-management
+type: capability
+name: Sustainability Management
+description: Measure and reduce CO2, food waste and packaging, and report on it. Moved under strategy because the CEO steers it personally.
+parent: cap-strategy-management
+level: 2
+assessment:
+  maturity: 2
+  importance: 4
+  criticality: medium
+  note: CO2 per delivery is estimated from fuel cost, not measured.
+catalog_ref: cross-industry@0.1.0#cap-sustainability-management
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: contributes_to
+  target: goal-lower-co2-per-delivery
+- type: contributes_to
+  target: goal-reduce-food-waste

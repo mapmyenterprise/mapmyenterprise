@@ -1,0 +1,17 @@
+id: cap-customer-service
+type: capability
+name: Customer Service
+description: Answer questions about orders, products, invoices and the platform.
+parent: cap-sales-and-service
+level: 2
+assessment:
+  maturity: 3
+  importance: 4
+  criticality: medium
+catalog_ref: cross-industry@0.1.0#cap-customer-service
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08

@@ -1,0 +1,75 @@
+# Question catalog, phase 8: value streams
+# Licence: CC BY-SA 4.0 · Authors: mapmyenterprise contributors
+phase: value-streams
+questions:
+  - id: q-value-streams-select
+    text: Which end-to-end flows matter most to your customers, from their request to the value they receive?
+    why: Selects the three to seven value streams worth mapping.
+    creates: [value_stream]
+    depth: light
+    occasions: [all]
+    skip_if_exists: { type: value_stream }
+
+  - id: q-value-streams-trigger
+    text: For each flow, what starts it, and what does the customer or beneficiary get at the end?
+    why: Trigger and value define the stream's boundaries.
+    creates: [value_stream]
+    depth: light
+    occasions: [all]
+
+  - id: q-value-streams-stages
+    text: Walk me through it in a few big steps. What happens first, next, and last?
+    why: Stages, not process detail; three to seven per stream.
+    creates: [value_stream]
+    depth: light
+    occasions: [all]
+    follow_ups: [q-value-streams-capabilities]
+
+  - id: q-value-streams-capabilities
+    text: Which of our capability building blocks does each step depend on?
+    why: Links the stream to capabilities so weaknesses show up in context.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-value-streams-bottleneck
+    text: Where in this flow does it most often get stuck, slow or expensive?
+    why: Bottlenecks are where improvement and automation pay off.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-value-streams-owner
+    text: Is anyone accountable for the whole flow from start to end, or only for parts of it?
+    why: Missing end-to-end ownership is a frequent finding.
+    creates: []
+    depth: standard
+    occasions: [all]
+
+  - id: q-value-streams-measure
+    text: How do you measure whether the flow works well, for example lead time, on-time rate, error rate?
+    why: Connects streams to outcomes and KPIs.
+    creates: [goal]
+    depth: standard
+    occasions: [all]
+
+  - id: q-value-streams-processes
+    text: Are there established process names for parts of this flow that people use in daily work?
+    why: Optional top-level processes that belong to the stream, in the organisation's own words.
+    creates: [process]
+    depth: deep
+    occasions: [all]
+
+  - id: q-value-streams-disruption
+    text: If this flow stopped, how long until customers or authorities notice, and what is the damage?
+    why: Impact of disruption for critical services under NIS2/DORA.
+    creates: []
+    depth: standard
+    occasions: [nis2-dora]
+
+  - id: q-value-streams-automation
+    text: Which steps of this flow involve people reading, checking, re-typing or answering the same kind of thing again and again?
+    why: Candidate steps for AI and automation.
+    creates: []
+    depth: standard
+    occasions: [ai-adoption]

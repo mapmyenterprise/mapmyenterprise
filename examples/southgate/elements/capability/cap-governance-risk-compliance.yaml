@@ -1,0 +1,17 @@
+id: cap-governance-risk-compliance
+type: capability
+name: Governance, Risk and Compliance
+description: Direct and control the company, manage risks and meet obligations.
+level: 1
+owner: role-cfo
+assessment:
+  maturity: 2
+  importance: 3
+  criticality: medium
+catalog_ref: cross-industry@0.1.0#cap-governance-risk-compliance
+provenance:
+  status: approved
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

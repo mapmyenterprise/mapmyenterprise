@@ -1,0 +1,17 @@
+id: cap-food-safety-and-traceability
+type: capability
+name: Food Safety and Traceability
+description: Guarantee food safety and trace every batch.
+level: 1
+owner: role-quality-manager
+assessment:
+  maturity: 4
+  importance: 5
+  criticality: high
+catalog_ref: wholesale-distribution@0.1.0#cap-food-safety-and-traceability
+provenance:
+  status: approved
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

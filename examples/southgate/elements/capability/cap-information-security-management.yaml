@@ -1,0 +1,18 @@
+id: cap-information-security-management
+type: capability
+name: Information Security Management
+description: Protect systems and data; prepare for NIS2 where it applies.
+parent: cap-information-technology
+level: 2
+assessment:
+  maturity: 2
+  importance: 4
+  criticality: high
+  note: No ISMS yet; NIS2 relevance as a food distributor still to be checked.
+catalog_ref: cross-industry@0.1.0#cap-information-security-management
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08

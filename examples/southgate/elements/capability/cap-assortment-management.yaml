@@ -1,0 +1,28 @@
+id: cap-assortment-management
+type: capability
+name: Assortment Management
+description: Plan ranges, list and delist articles, manage seasonal ranges.
+parent: cap-offering-management
+level: 2
+assessment:
+  maturity: 3
+  importance: 4
+  criticality: medium
+catalog_ref: wholesale-distribution@0.1.0#cap-assortment-management
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:wholesale-distribution@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: enables
+  target: prod-dry-goods
+- type: enables
+  target: prod-beverages
+- type: enables
+  target: prod-specialty-food
+- type: enables
+  target: prod-fresh-food
+- type: enables
+  target: prod-frozen-food

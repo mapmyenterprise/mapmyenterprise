@@ -1,0 +1,747 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mapmyenterprise.com/schema/mme-core/0.1/element.schema.json",
+  "title": "mme-core element",
+  "description": "One element of a /mapmyenterprise model (mme-core v0.1). One YAML file per element at elements/<type>/<id>.yaml. See https://mapmyenterprise.com and docs/spec.md.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "provenance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$",
+      "description": "Stable id, starts with the type prefix (goal-, cap-, vs-, proc-, seg-, prod-, chan-, org-, role-, partner-, info-, app-, tech-, init-)",
+      "maxLength": 80
+    },
+    "type": {
+      "enum": [
+        "goal",
+        "capability",
+        "value_stream",
+        "process",
+        "customer_segment",
+        "product",
+        "channel",
+        "org_unit",
+        "role",
+        "partner",
+        "information_object",
+        "application",
+        "technology",
+        "initiative"
+      ],
+      "description": "Element type"
+    },
+    "name": {
+      "type": "string",
+      "description": "Short human name",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "description": "One to three sentences"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Other names, used for de-duplication on import"
+    },
+    "parent": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$",
+      "description": "Parent element of the same type (hierarchy)"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Role or element id (role-…, org-…) accountable for the element"
+    },
+    "lifecycle": {
+      "enum": [
+        "planned",
+        "active",
+        "phasing_out",
+        "retired"
+      ],
+      "description": "Lifecycle state (default active)"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "URLs to more information"
+    },
+    "extra": {
+      "type": "object",
+      "description": "Custom properties, never interpreted by the toolkit",
+      "additionalProperties": true
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "goal"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/goal"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "capability"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "value_stream"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/value_stream"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "process"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/process"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "customer_segment"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/customer_segment"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "product"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/product"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "channel"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/channel"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "org_unit"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/org_unit"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "role"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/role"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "partner"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/partner"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "information_object"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/information_object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "application"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/application"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "technology"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/technology"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "initiative"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/initiative"
+      }
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": [
+        "status",
+        "confidence",
+        "source"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "proposed",
+            "confirmed",
+            "approved"
+          ],
+          "description": "proposed = suggested by an agent or catalog; confirmed = checked by a knowledgeable person; approved = released for decisions"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "How sure the source is"
+        },
+        "source": {
+          "type": "string",
+          "description": "Where the statement comes from, e.g. \"Website, about page, read 2026-12-14\" or \"Interview Head of Sales, 2026-12-10\"",
+          "minLength": 1
+        },
+        "by": {
+          "enum": [
+            "agent",
+            "human"
+          ],
+          "description": "Who wrote or last changed the statement"
+        },
+        "updated": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "ISO date of the last change"
+        }
+      },
+      "additionalProperties": false
+    },
+    "relationProvenance": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "proposed",
+            "confirmed",
+            "approved"
+          ],
+          "description": "proposed = suggested by an agent or catalog; confirmed = checked by a knowledgeable person; approved = released for decisions"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "How sure the source is"
+        },
+        "source": {
+          "type": "string",
+          "description": "Where the statement comes from, e.g. \"Website, about page, read 2026-12-14\" or \"Interview Head of Sales, 2026-12-10\"",
+          "minLength": 1
+        },
+        "by": {
+          "enum": [
+            "agent",
+            "human"
+          ],
+          "description": "Who wrote or last changed the statement"
+        },
+        "updated": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "ISO date of the last change"
+        }
+      },
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "type",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "responsible_for",
+            "supports",
+            "uses",
+            "accesses",
+            "contributes_to",
+            "enables",
+            "runs_on",
+            "changes",
+            "part_of"
+          ],
+          "description": "Relation type; allowed source/target pairs are listed in relations.json"
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$",
+          "description": "Target element id"
+        },
+        "mode": {
+          "enum": [
+            "create",
+            "read",
+            "update",
+            "master"
+          ],
+          "description": "Only for accesses: how the source uses the data (default read)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional note"
+        },
+        "provenance": {
+          "$ref": "#/$defs/relationProvenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "maturity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "0 = not assessed, 1 initial, 2 repeatable, 3 defined, 4 managed, 5 optimised"
+        },
+        "importance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Strategic importance: 0 = not assessed, 1 commodity … 5 differentiating"
+        },
+        "criticality": {
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Operational criticality"
+        },
+        "note": {
+          "type": "string",
+          "description": "Why this assessment"
+        }
+      },
+      "additionalProperties": false
+    },
+    "goal": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "purpose",
+            "goal",
+            "outcome"
+          ],
+          "description": "Default goal"
+        },
+        "kpi": {
+          "type": "string",
+          "description": "Measure, e.g. \"On-time delivery ≥ 98 %\""
+        },
+        "horizon": {
+          "type": "string",
+          "description": "Time horizon, e.g. \"2028\""
+        }
+      }
+    },
+    "capability": {
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "description": "1–3; a child is parent level + 1"
+        },
+        "assessment": {
+          "$ref": "#/$defs/assessment"
+        },
+        "catalog_ref": {
+          "type": "string",
+          "description": "\"<catalog-id>@<version>#<capability-id>\" when taken from a catalog"
+        }
+      }
+    },
+    "value_stream": {
+      "properties": {
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "3–7 stages recommended"
+        },
+        "trigger": {
+          "type": "string",
+          "description": "What starts the value stream"
+        },
+        "value": {
+          "type": "string",
+          "description": "What value the beneficiary gets"
+        }
+      }
+    },
+    "process": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "core",
+            "management",
+            "support"
+          ],
+          "description": "Process kind"
+        }
+      }
+    },
+    "customer_segment": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "b2b",
+            "b2c",
+            "public",
+            "internal"
+          ],
+          "description": "Segment kind"
+        }
+      }
+    },
+    "product": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "product",
+            "service",
+            "digital"
+          ],
+          "description": "Offering kind"
+        }
+      }
+    },
+    "channel": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "digital",
+            "physical",
+            "personal",
+            "partner"
+          ],
+          "description": "Channel kind"
+        }
+      }
+    },
+    "org_unit": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "legal_entity",
+            "division",
+            "department",
+            "team",
+            "location"
+          ],
+          "description": "Unit kind"
+        },
+        "headcount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "role": {
+      "properties": {}
+    },
+    "partner": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "supplier",
+            "service_provider",
+            "alliance",
+            "regulator",
+            "other"
+          ],
+          "description": "Partner kind"
+        }
+      }
+    },
+    "information_object": {
+      "properties": {
+        "classification": {
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "secret"
+          ],
+          "description": "Information classification"
+        },
+        "personal_data": {
+          "type": "boolean",
+          "description": "Contains personal data (GDPR)"
+        }
+      }
+    },
+    "application": {
+      "properties": {
+        "vendor": {
+          "type": "string",
+          "description": "Vendor, e.g. \"SAP\""
+        },
+        "product_name": {
+          "type": "string",
+          "description": "Vendor product, e.g. \"S/4HANA Cloud\""
+        },
+        "hosting": {
+          "enum": [
+            "on_premise",
+            "private_cloud",
+            "public_cloud",
+            "saas",
+            "hybrid"
+          ],
+          "description": "Hosting model"
+        },
+        "disposition": {
+          "enum": [
+            "tolerate",
+            "invest",
+            "migrate",
+            "eliminate"
+          ],
+          "description": "APM status (TIME)"
+        },
+        "users": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "description": "Number or description of users"
+        },
+        "annual_cost": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Annual cost in EUR"
+        }
+      }
+    },
+    "technology": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "platform",
+            "infrastructure",
+            "database",
+            "middleware",
+            "device",
+            "network",
+            "other"
+          ],
+          "description": "Technology kind"
+        },
+        "vendor": {
+          "type": "string",
+          "description": "Vendor"
+        },
+        "version": {
+          "type": "string",
+          "description": "Version"
+        }
+      }
+    },
+    "initiative": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "project",
+            "programme",
+            "epic"
+          ],
+          "description": "Initiative kind"
+        },
+        "state": {
+          "enum": [
+            "idea",
+            "planned",
+            "running",
+            "done",
+            "stopped"
+          ],
+          "description": "Initiative state"
+        },
+        "start": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Start date"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "End date"
+        }
+      }
+    }
+  }
+}

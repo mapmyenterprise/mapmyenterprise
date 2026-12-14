@@ -1,0 +1,17 @@
+id: tech-mobile-devices
+type: technology
+name: Handhelds and Driver Phones
+description: Rugged scanners in the warehouse and rugged phones for drivers.
+kind: device
+vendor: Zebra
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-picking-and-packing
+- type: supports
+  target: cap-goods-receipt-and-inspection

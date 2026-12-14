@@ -1,0 +1,17 @@
+id: cap-supply-chain-and-logistics
+type: capability
+name: Supply Chain and Logistics
+description: Plan, store and deliver goods, including chilled and frozen goods.
+level: 1
+owner: role-head-of-logistics
+assessment:
+  maturity: 4
+  importance: 5
+  criticality: high
+catalog_ref: cross-industry@0.1.0#cap-supply-chain-and-logistics
+provenance:
+  status: approved
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08; Review with management board, 2026-12-11
+  by: human
+  updated: 2026-12-11

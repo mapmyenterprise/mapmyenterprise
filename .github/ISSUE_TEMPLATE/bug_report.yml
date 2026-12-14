@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in the skill, MCP server, CLI, exporter or viewer does not work as documented.
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please remove confidential company information from logs and models before posting.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Skill / method, MCP server, CLI, Exporter, Map Viewer, Catalogs, Schema / validation, Documentation, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands, prompts or tool calls. A minimal model folder helps a lot.
+      placeholder: |
+        1. npx -y mapmyenterprise init demo --org "Demo"
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `npx -y mapmyenterprise --version`, or the plugin version.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Agent / client
+      placeholder: Claude Code 2.x, Cursor, Codex, VS Code Copilot, Claude Desktop …
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or output
+      render: text

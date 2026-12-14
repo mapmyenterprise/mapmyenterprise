@@ -1,0 +1,15 @@
+id: org-morgenrot-bakery
+type: org_unit
+name: Morgenrot Bakery
+description: Family-owned bakery with one bakehouse and four shops.
+kind: legal_entity
+headcount: 28
+provenance:
+  status: approved
+  confidence: high
+  source: Interview with the owner, 2026-12-15
+  by: human
+  updated: 2026-12-15
+relations:
+- type: responsible_for
+  target: cap-store-sales

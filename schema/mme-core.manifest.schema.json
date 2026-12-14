@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mapmyenterprise.com/schema/mme-core/0.1/manifest.schema.json",
+  "title": "mme-core model manifest (mme.yaml)",
+  "type": "object",
+  "required": [
+    "mme",
+    "name",
+    "organisation"
+  ],
+  "properties": {
+    "mme": {
+      "type": [
+        "string",
+        "number"
+      ],
+      "description": "mme-core version, e.g. \"0.1\""
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "organisation": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "industry": {
+          "type": "string",
+          "description": "Free text or capability catalog id"
+        },
+        "size": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2"
+        },
+        "website": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "occasion": {
+      "type": "string",
+      "description": "Occasion id from catalogs/occasions.yaml (default baseline)"
+    },
+    "language": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "catalogs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "phases": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "init",
+              "research",
+              "identity",
+              "capabilities",
+              "organisation",
+              "applications",
+              "information",
+              "value-streams",
+              "review"
+            ]
+          },
+          "additionalProperties": {
+            "enum": [
+              "not_started",
+              "in_progress",
+              "done",
+              "skipped"
+            ]
+          }
+        },
+        "answered_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "note"
+            ],
+            "properties": {
+              "at": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "ISO date"
+    },
+    "updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "ISO date"
+    },
+    "extra": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

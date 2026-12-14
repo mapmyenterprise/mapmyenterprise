@@ -1,0 +1,12 @@
+id: org-southgate-inc
+type: org_unit
+name: SouthGate Inc.
+description: B2B food wholesaler with headquarters and central warehouse in Vienna.
+kind: legal_entity
+headcount: 240
+provenance:
+  status: approved
+  confidence: high
+  source: Org chart (sources/org-chart.md), received 2026-12-07; confirmed in Interview CEO, 2026-12-08
+  by: human
+  updated: 2026-12-11

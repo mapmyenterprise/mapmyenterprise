@@ -1,0 +1,11 @@
+id: partner-freight-forwarders
+type: partner
+name: Freight Forwarders
+description: Forwarders for deliveries to resellers abroad.
+kind: service_provider
+provenance:
+  status: proposed
+  confidence: low
+  source: SouthGate website (about, products, sustainability pages), read 2026-12-07 ('12 countries'); not yet discussed with Logistics
+  by: agent
+  updated: 2026-12-07

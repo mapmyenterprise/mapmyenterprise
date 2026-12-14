@@ -1,0 +1,31 @@
+id: cap-personalised-recommendations
+type: capability
+name: Personalised Recommendations
+description: Suggest products and bundles based on order history, season and similar customers.
+parent: cap-sales-and-service
+level: 2
+assessment:
+  maturity: 2
+  importance: 5
+  criticality: medium
+  note: Only static 'frequently bought' lists in the webshop; order history is not used across channels.
+provenance:
+  status: confirmed
+  confidence: high
+  source: Added in Capability workshop with heads of department, 2026-12-08; not in the catalogs; assessment from Interview Head of Sales, 2026-12-10
+  by: human
+  updated: 2026-12-08
+relations:
+- type: contributes_to
+  target: goal-personalised-assortment
+- type: contributes_to
+  target: goal-grow-digital-share
+- type: accesses
+  target: info-sales-history
+  mode: read
+- type: accesses
+  target: info-customer
+  mode: read
+- type: accesses
+  target: info-article
+  mode: read

@@ -1,0 +1,12 @@
+/mapmyenterprise
+Copyright 2026 The mapmyenterprise authors
+
+This product includes software developed as part of the mapmyenterprise
+project (https://mapmyenterprise.com).
+
+Code and schemas are licensed under the Apache License, Version 2.0 (LICENSE).
+Catalogs in catalogs/ are licensed under CC BY-SA 4.0 (catalogs/LICENSE).
+Documentation and examples in docs/ and examples/ are licensed under CC BY 4.0 (docs/LICENSE).
+
+ArchiMate and TOGAF are registered trademarks of The Open Group.
+EDGY is published by Intersection Group under CC BY-SA 4.0.

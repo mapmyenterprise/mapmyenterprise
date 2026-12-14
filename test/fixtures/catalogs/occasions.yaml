@@ -1,0 +1,7 @@
+occasions:
+  - id: baseline
+    name: Baseline
+    depth: { identity: standard, experience: standard, capabilities: standard, organisation: standard, applications: standard, information: light, value-streams: light, change: none }
+  - id: nis2-dora
+    name: NIS2
+    depth: { identity: light, experience: light, capabilities: standard, organisation: standard, applications: deep, information: deep, value-streams: standard, change: light }

@@ -1,0 +1,37 @@
+name: Catalog or playbook contribution
+description: Propose an industry capability catalog, question set or playbook.
+labels: [catalog, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Catalogs are the heart of the community. Please agree on scope here before writing a large catalog.
+        Contributions are licensed CC BY-SA 4.0 and must be your own wording (no copied framework text). You will be credited as author.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you want to contribute?
+      options: [Industry capability catalog, Additions to an existing catalog, Questions for a phase, Playbook for an occasion, Translation]
+    validations:
+      required: true
+  - type: input
+    id: industry
+    attributes:
+      label: Industry or occasion
+      placeholder: e.g. logistics, public sector, hospitals, NIS2 …
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and sources of experience
+      description: Which L1 capabilities would you add or extend? Where does your experience come from (no confidential client details)?
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: The content will be my own wording and may be published under CC BY-SA 4.0.
+          required: true

@@ -1,0 +1,27 @@
+id: app-telematics
+type: application
+name: Fleet Telematics
+description: GPS tracking, driving times and vehicle data for the own fleet.
+aliases:
+- Webfleet
+- Telematik
+owner: role-head-of-logistics
+lifecycle: active
+vendor: Webfleet
+product_name: Webfleet
+hosting: saas
+disposition: tolerate
+users: 50
+annual_cost: 21000
+provenance:
+  status: confirmed
+  confidence: high
+  source: Application list (sources/application-list.csv), imported 2026-12-09; details from Interview Head of IT, 2026-12-09
+  by: human
+  updated: 2026-12-09
+relations:
+- type: supports
+  target: cap-last-mile-delivery
+- type: accesses
+  target: info-delivery-tour
+  mode: update

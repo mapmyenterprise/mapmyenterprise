@@ -1,0 +1,16 @@
+id: ext
+name: Test extension catalog
+version: 0.2.0
+extends: base
+capabilities:
+  - id: cap-cold-chain
+    name: Cold Chain Management
+    parent: cap-sales
+    children:
+      - id: cap-temperature-monitoring
+        name: Temperature Monitoring
+  - id: cap-logistics
+    name: Logistics
+    children:
+      - id: cap-route-planning
+        name: Route Planning

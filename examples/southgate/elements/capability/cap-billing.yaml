@@ -1,0 +1,21 @@
+id: cap-billing
+type: capability
+name: Billing and Invoicing
+description: Bill customers correctly and on time, mostly as e-invoices.
+parent: cap-finance
+level: 2
+assessment:
+  maturity: 4
+  importance: 4
+  criticality: high
+catalog_ref: cross-industry@0.1.0#cap-billing
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:cross-industry@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: accesses
+  target: info-invoice
+  mode: create

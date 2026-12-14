@@ -1,0 +1,22 @@
+id: cap-batch-tracking
+type: capability
+name: Batch and Lot Tracking
+description: Trace every batch from supplier to customer within hours.
+parent: cap-food-safety-and-traceability
+level: 2
+assessment:
+  maturity: 3
+  importance: 5
+  criticality: high
+  note: Works, but a full trace takes up to four hours across WMS and ERP.
+catalog_ref: wholesale-distribution@0.1.0#cap-batch-tracking
+provenance:
+  status: confirmed
+  confidence: high
+  source: Capability workshop with heads of department, 2026-12-08 (started from catalog:wholesale-distribution@0.1.0)
+  by: human
+  updated: 2026-12-08
+relations:
+- type: accesses
+  target: info-batch-lot
+  mode: read

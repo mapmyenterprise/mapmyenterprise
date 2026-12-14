@@ -1,0 +1,12 @@
+id: info-daily-sales
+type: information_object
+name: Daily Sales
+description: Units sold per product, shop and day.
+classification: internal
+personal_data: false
+provenance:
+  status: confirmed
+  confidence: high
+  source: Interview with the owner, 2026-12-15
+  by: human
+  updated: 2026-12-15

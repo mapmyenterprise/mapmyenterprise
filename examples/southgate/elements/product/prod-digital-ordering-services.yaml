@@ -1,0 +1,15 @@
+id: prod-digital-ordering-services
+type: product
+name: Digital Ordering Services
+description: Webshop and app with real-time stock, order history, reorder lists and invoice download.
+kind: digital
+owner: role-head-of-sales
+provenance:
+  status: approved
+  confidence: high
+  source: SouthGate website (about, products, sustainability pages), read 2026-12-07; confirmed in Interview Head of Sales, 2026-12-10
+  by: human
+  updated: 2026-12-11
+relations:
+- type: contributes_to
+  target: goal-grow-digital-share

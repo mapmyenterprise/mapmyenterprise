@@ -1,0 +1,11 @@
+id: chan-field-sales
+type: channel
+name: Key Account Visits
+description: Personal visits and tastings by key account managers.
+kind: personal
+provenance:
+  status: approved
+  confidence: high
+  source: SouthGate website (about, products, sustainability pages), read 2026-12-07; confirmed in Interview Head of Sales, 2026-12-10
+  by: human
+  updated: 2026-12-11

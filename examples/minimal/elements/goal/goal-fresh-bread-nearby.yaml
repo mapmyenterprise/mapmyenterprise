@@ -1,0 +1,11 @@
+id: goal-fresh-bread-nearby
+type: goal
+name: Fresh bread every morning, baked in the neighbourhood
+description: 'Why Morgenrot exists: real craft bread, baked fresh in each district of Graz.'
+kind: purpose
+provenance:
+  status: approved
+  confidence: high
+  source: Interview with the owner, 2026-12-15
+  by: human
+  updated: 2026-12-15
