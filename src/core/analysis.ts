@@ -112,6 +112,11 @@ export function computeGaps(model: Model): Gap[] {
     const isPurpose = el.type === 'goal' && ((el.kind as string) ?? 'goal') === 'purpose';
     const hasAny = (el.relations?.length ?? 0) > 0 || (incoming.get(el.id)?.length ?? 0) > 0 || !!el.parent || (children.get(el.id)?.length ?? 0) > 0;
     if (!hasAny && !isPurpose) add('G11', 'info', el, `"${el.name}" is not connected to anything (orphan).`);
+    const weak = (el.relations ?? []).filter((r) => (r.provenance?.status ?? 'proposed') === 'proposed' && r.provenance?.confidence === 'low');
+    if (weak.length) {
+      const list = weak.map((r) => `${r.type} ${r.target}`).join(', ');
+      add('G15', 'info', el, `"${el.name}" has ${weak.length} proposed relation(s) with low confidence: ${list}. Verify or remove.`);
+    }
   }
   const sevRank = { error: 0, warning: 1, info: 2 } as const;
   return gaps.sort((a, b) => sevRank[a.severity] - sevRank[b.severity] || a.code.localeCompare(b.code) || a.element.localeCompare(b.element));

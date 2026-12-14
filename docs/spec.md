@@ -254,6 +254,7 @@ Warnings: `W001` duplicate relation, `W002` element name used by two elements of
 | `G12` | warning | `proposed` element with `confidence: low`, except elements whose source is a catalog (`catalog:…`) |
 | `G13` | warning | High gap: capability with importance − maturity ≥ 2 and criticality `high` |
 | `G14` | info | Capability with more than one responsible owner (`owner` plus incoming `responsible_for`) |
+| `G15` | info | Element with outgoing relations that are `proposed` with `confidence: low` (one gap per source element, listing the relations) |
 
 ### 6.2 Facets and coverage
 

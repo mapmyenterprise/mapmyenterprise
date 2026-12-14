@@ -294,6 +294,9 @@ test('organisation: board kind, G14 for several owners, partly answered question
   ]);
   assert.equal(r.rejected.length, 0, JSON.stringify(r.rejected));
   assert.ok(computeGaps(loadModel(dir)).some((g) => g.code === 'G14' && g.element === 'cap-x'));
+  ops.upsertElements(dir, [{ id: 'org-a', relations: [{ type: 'responsible_for', target: 'org-supervisory-board', provenance: { confidence: 'low', source: 'guess' } } as never] }]);
+  const g15 = computeGaps(loadModel(dir)).filter((g) => g.code === 'G15');
+  assert.equal(g15.length, 1, JSON.stringify(g15));
   ops.updateProgress(dir, { partly_answered: { 'q-identity-goals': 'Ranking of the goals' } });
   const q = nextQuestions(loadModel(dir), 'identity', 20);
   assert.equal(q.questions.find((x) => x.id === 'q-identity-goals')?.still_missing, 'Ranking of the goals');

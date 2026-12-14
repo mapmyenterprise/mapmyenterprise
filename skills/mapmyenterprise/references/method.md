@@ -102,6 +102,7 @@ How to read it:
 | G12 | warning | Proposed element with low confidence | Verify or delete |
 | G13 | warning | Capability with importance − maturity ≥ 2 and high criticality | Candidate for investment, highlight in review |
 | G14 | info | Capability with more than one responsible owner | Agree one accountable owner in the organisation phase |
+| G15 | info | Relations proposed with low confidence | Confirmation round; remove what nobody can confirm |
 
 ## Scales
 

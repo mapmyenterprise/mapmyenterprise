@@ -38,7 +38,7 @@ export const COMMANDS: CommandHelp[] = [
   {
     name: 'gaps',
     usage: 'mapmyenterprise gaps [--model dir] [--json] [--all]',
-    summary: 'List gaps (G01–G14) and coverage per facet.',
+    summary: 'List gaps (G01–G15) and coverage per facet.',
     options: [['--model <dir>', 'Model folder'], ['--json', 'Machine-readable output'], ['--all', 'Include informational gaps']],
   },
   {
