@@ -66,7 +66,7 @@ Default depths (see `catalogs/occasions.yaml` for the authoritative values):
 | value-streams | light | standard | standard | standard | standard | standard |
 | change | light | light | standard | standard | standard | standard |
 
-Each occasion has a playbook in `catalogs/playbooks/` with extra questions, analyses and outputs. Read it in phase 1 and keep it in mind throughout.
+Each occasion has a playbook (in `catalogs/playbooks/`; read it with `mme_catalog` action `playbook`) with extra questions, analyses and outputs. Read it in phase 1 and keep it in mind throughout.
 
 ## Coverage
 

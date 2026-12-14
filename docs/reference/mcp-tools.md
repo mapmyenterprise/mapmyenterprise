@@ -72,7 +72,7 @@ Phase 1 (init). Create a new enterprise map in the model folder: writes mme.yaml
 
 **Model status** · read-only
 
-Start here in every session. Returns the manifest, element counts per type and status, coverage per facet (0-100), validation summary, the top gaps, phase progress and the suggested current phase.
+Start here in every session. Returns the manifest, element counts per type and status, coverage per facet (0-100), validation summary, the top gaps, phase progress, the suggested current phase and the occasion's playbook. In a folder without a map it returns initialised: false and suggests phase init (not an error).
 
 No input.
 
@@ -280,12 +280,12 @@ Record progress in mme.yaml: set a phase status (not_started | in_progress | don
 
 **Capability catalogs**
 
-Reference capability catalogs (CC BY-SA 4.0). action list: available catalogs; show: the tree of one catalog (including the catalog it extends); apply: create its capabilities in the model as proposed elements (source catalog:<id>@<version>), skipping ids that already exist. Phase 4: apply the industry catalog with max_level 2, then tailor it with the user.
+Reference catalogs (CC BY-SA 4.0). action list: available capability catalogs; show: the tree of one catalog (including the catalog it extends); apply: create its capabilities in the model as proposed elements (source catalog:<id>@<version>), skipping ids that already exist; playbook: the full playbook for the model's occasion (or the playbook id passed as catalog) as Markdown. Phase 1: read the playbook. Phase 4: apply the industry catalog with max_level 2, then tailor it with the user.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `action` | `list` \| `show` \| `apply` | yes |  |
-| `catalog` | string |  | Catalog id, e.g. cross-industry, manufacturing, wholesale-distribution |
+| `action` | `list` \| `show` \| `apply` \| `playbook` | yes |  |
+| `catalog` | string |  | Catalog id (e.g. cross-industry, manufacturing, wholesale-distribution) or, for action playbook, a playbook id (e.g. ai-adoption) |
 | `include` | string[] |  | Only these L1 capability ids (with their subtrees) |
 | `max_level` | integer 1–3 |  | Default 2 |
 

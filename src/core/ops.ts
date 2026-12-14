@@ -4,7 +4,7 @@ import { childIndex, ensureModelDirs, hasModel, incomingIndex, loadModel, remove
 import { checkElementStandalone, validateModel } from './validate.ts';
 import { isRelationAllowed } from './schema.ts';
 import { computeCoverage, computeGaps, currentPhase } from './analysis.ts';
-import { getCapabilityCatalog, listCapabilityCatalogs, playbookForOccasion, resolveCatalog } from './catalogs.ts';
+import { getCapabilityCatalog, listCapabilityCatalogs, listPlaybooks, playbookForOccasion, resolveCatalog } from './catalogs.ts';
 import type { AccessMode, Element, ElementType, Manifest, Model, Phase, PhaseStatus, Problem, Provenance, Relation, RelationType, Status } from './types.ts';
 import { ACCESS_MODES, ELEMENT_TYPES, MME_VERSION, PHASES, RELATION_TYPES, STATUSES, isElementType, today, typeFromId } from './types.ts';
 
@@ -391,7 +391,16 @@ export function updateProgress(dir: string, input: { phase?: Phase; phase_status
 // ---------------- status ----------------
 
 export function modelStatus(dir: string) {
-  const model = requireModel(dir);
+  const loaded = loadModel(dir);
+  if (!loaded.manifest) {
+    return {
+      initialised: false as const,
+      model_dir: loaded.dir,
+      message: 'No map in this folder yet (no mme.yaml). Start with phase init: ask for organisation, scope and occasion, then call mme_init.',
+      suggested_next_phase: 'init' as Phase,
+    };
+  }
+  const model = loaded;
   const counts: Record<string, { total: number; proposed: number; confirmed: number; approved: number }> = {};
   for (const el of model.elements.values()) {
     const c = (counts[el.type] ??= { total: 0, proposed: 0, confirmed: 0, approved: 0 });
@@ -408,6 +417,7 @@ export function modelStatus(dir: string) {
   const gapCounts: Record<string, number> = {};
   for (const g of gaps) gapCounts[g.code] = (gapCounts[g.code] ?? 0) + 1;
   return {
+    initialised: true as const,
     model_dir: model.dir,
     manifest: { name: model.manifest!.name, organisation: model.manifest!.organisation, occasion: model.manifest!.occasion ?? 'baseline', catalogs: model.manifest!.catalogs ?? [] },
     elements: model.elements.size,
@@ -426,8 +436,19 @@ export function modelStatus(dir: string) {
 
 // ---------------- catalogs ----------------
 
-export function catalogAction(dir: string, input: { action: 'list' | 'show' | 'apply'; catalog?: string; include?: string[]; max_level?: number }) {
+export function catalogAction(dir: string, input: { action: 'list' | 'show' | 'apply' | 'playbook'; catalog?: string; include?: string[]; max_level?: number }) {
   const ref = { dir };
+  if (input.action === 'playbook') {
+    const loaded = loadModel(dir);
+    const books = listPlaybooks(loaded.manifest ? loaded : ref);
+    const wanted = input.catalog ?? (loaded.manifest ? playbookForOccasion(loaded)?.id : undefined);
+    if (!wanted) {
+      return { playbooks: books.map((b) => ({ id: b.id, title: b.title, occasion: b.occasion ?? null })), hint: 'Pass catalog: <playbook id> to read one. The baseline occasion has no playbook.' };
+    }
+    const pb = books.find((b) => b.id === wanted || b.occasion === wanted);
+    if (!pb) throw new MmeError(`Unknown playbook "${wanted}". Available: ${books.map((b) => b.id).join(', ')}`);
+    return { id: pb.id, title: pb.title, occasion: pb.occasion ?? null, meta: pb.meta, content: pb.body.trim() };
+  }
   if (input.action === 'list') {
     return {
       catalogs: listCapabilityCatalogs(ref).map((c) => {

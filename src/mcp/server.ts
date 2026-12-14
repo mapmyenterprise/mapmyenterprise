@@ -120,7 +120,7 @@ export function toolDefinitions(dir: () => string) {
       name: 'mme_status',
       title: 'Model status',
       description:
-        'Start here in every session. Returns the manifest, element counts per type and status, coverage per facet (0-100), validation summary, the top gaps, phase progress and the suggested current phase.',
+        'Start here in every session. Returns the manifest, element counts per type and status, coverage per facet (0-100), validation summary, the top gaps, phase progress, the suggested current phase and the occasion\'s playbook. In a folder without a map it returns initialised: false and suggests phase init (not an error).',
       input: {},
       readOnly: true,
       handler: () => modelStatus(dir()),
@@ -300,10 +300,10 @@ export function toolDefinitions(dir: () => string) {
       name: 'mme_catalog',
       title: 'Capability catalogs',
       description:
-        'Reference capability catalogs (CC BY-SA 4.0). action list: available catalogs; show: the tree of one catalog (including the catalog it extends); apply: create its capabilities in the model as proposed elements (source catalog:<id>@<version>), skipping ids that already exist. Phase 4: apply the industry catalog with max_level 2, then tailor it with the user.',
+        'Reference catalogs (CC BY-SA 4.0). action list: available capability catalogs; show: the tree of one catalog (including the catalog it extends); apply: create its capabilities in the model as proposed elements (source catalog:<id>@<version>), skipping ids that already exist; playbook: the full playbook for the model\'s occasion (or the playbook id passed as catalog) as Markdown. Phase 1: read the playbook. Phase 4: apply the industry catalog with max_level 2, then tailor it with the user.',
       input: {
-        action: z.enum(['list', 'show', 'apply']),
-        catalog: z.string().optional().describe('Catalog id, e.g. cross-industry, manufacturing, wholesale-distribution'),
+        action: z.enum(['list', 'show', 'apply', 'playbook']),
+        catalog: z.string().optional().describe('Catalog id (e.g. cross-industry, manufacturing, wholesale-distribution) or, for action playbook, a playbook id (e.g. ai-adoption)'),
         include: z.array(z.string()).optional().describe('Only these L1 capability ids (with their subtrees)'),
         max_level: z.number().int().min(1).max(3).optional().describe('Default 2'),
       },

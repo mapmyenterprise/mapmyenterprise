@@ -41,7 +41,7 @@ Set up the map so every later phase knows **what** is mapped, **why**, and **how
    }
    ```
 
-5. **Read the playbook** for the occasion (`catalogs/playbooks/<occasion>.md` in the toolkit; for `baseline` there is none). Tell the user in three bullets what the playbook emphasises.
+5. **Read the playbook** for the occasion (call `mme_catalog` with `action: "playbook"`; without the MCP server read `catalogs/playbooks/<occasion>.md` in the toolkit; `baseline` has none). Tell the user in three bullets what the playbook emphasises.
 6. **Record progress.** Call `mme_progress` with `answered` (the question ids you covered), a `note` with scope, sponsor role, deadline and available documents, and `phase: "init"`, `phase_status: "done"`.
 7. **Recommend Git.** If the folder is not a Git repository, suggest `git init` and a first commit, so every later change is reviewable. If the map contains client data, the repository must be private.
 

@@ -64,4 +64,4 @@ Facets: all, plus **change** (`initiative`).
 
 ## Hand-off
 
-The map is released. Next steps depend on the occasion's playbook (`catalogs/playbooks/<occasion>.md`): e.g. an AI use-case shortlist, a NIS2 scope statement, an ERP requirements baseline. For updates later, run `/mapmyenterprise` without argument; it resumes from `mme.yaml`.
+The map is released. Next steps depend on the occasion's playbook (`mme_catalog` with `action: "playbook"`): e.g. an AI use-case shortlist, a NIS2 scope statement, an ERP requirements baseline. For updates later, run `/mapmyenterprise` without argument; it resumes from `mme.yaml`.

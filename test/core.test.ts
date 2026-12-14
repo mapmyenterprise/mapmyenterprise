@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIXTURE_CATALOGS, buildSampleModel, tempDir } from './helpers.ts';
+import { FIXTURE_CATALOGS, ROOT, buildSampleModel, tempDir } from './helpers.ts';
 
 process.env.MME_CATALOGS_DIR = FIXTURE_CATALOGS;
 
@@ -206,4 +206,25 @@ test('model dir resolution', () => {
   assert.equal(resolveModelDir(undefined, join(dir, 'a', 'b')), join(dir, 'a'));
   assert.equal(resolveModelDir('x', dir), join(dir, 'x'));
   if (saved) process.env.MME_MODEL_DIR = saved;
+});
+
+test('status in an empty folder is not an error; playbooks are readable through the catalog tool', () => {
+  const empty = tempDir();
+  const s = ops.modelStatus(empty);
+  assert.equal(s.initialised, false);
+  assert.equal(s.suggested_next_phase, 'init');
+
+  const prev = process.env.MME_CATALOGS_DIR;
+  process.env.MME_CATALOGS_DIR = join(ROOT, 'catalogs');
+  try {
+    const pb = ops.catalogAction(empty, { action: 'playbook', catalog: 'ai-adoption' }) as { id: string; content: string };
+    assert.equal(pb.id, 'ai-adoption');
+    assert.ok(pb.content.length > 200, 'returns the playbook body');
+    const list = ops.catalogAction(empty, { action: 'playbook' }) as { playbooks: { id: string }[] };
+    assert.ok(list.playbooks.length >= 5);
+    assert.throws(() => ops.catalogAction(empty, { action: 'playbook', catalog: 'nope' }), /Unknown playbook/);
+  } finally {
+    if (prev === undefined) delete process.env.MME_CATALOGS_DIR;
+    else process.env.MME_CATALOGS_DIR = prev;
+  }
 });

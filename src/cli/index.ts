@@ -119,7 +119,11 @@ async function main(argv: string[]): Promise<number> {
       const s = modelStatus(modelDir());
       if (values.json) {
         out(JSON.stringify(s, null, 2));
-        return 0;
+        return s.initialised ? 0 : 1;
+      }
+      if (!s.initialised) {
+        err(`No model found in ${s.model_dir}. Create one with: mapmyenterprise init`);
+        return 1;
       }
       out(`${s.manifest.name} — ${s.manifest.organisation.name} (occasion: ${s.manifest.occasion})`);
       out(`Model folder: ${s.model_dir}`);
