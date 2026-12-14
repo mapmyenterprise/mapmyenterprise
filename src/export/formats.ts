@@ -1,6 +1,6 @@
 import type { ContextPack, PackElement } from './context.ts';
 import { relationLabel } from '../core/schema.ts';
-import { FACET_OF, FACETS } from '../core/types.ts';
+import { FACET_OF, FACETS, today } from '../core/types.ts';
 import type { ElementType } from '../core/types.ts';
 
 const TYPE_LABEL: Record<string, string> = {
@@ -19,7 +19,7 @@ export function markdownReport(pack: ContextPack): string {
   const L: string[] = [];
   L.push(`# ${pack.model.name}`, '');
   L.push(`Organisation: **${org.name ?? ''}**${org.industry ? ` · ${org.industry}` : ''}${org.size ? ` · ${org.size}` : ''} · Occasion: ${pack.model.occasion}  `);
-  L.push(`Generated ${pack.generated_at.slice(0, 10)} by ${pack.generator} · ${pack.elements.length} elements · ${pack.relations.length} relations`, '');
+  L.push(`Generated ${today()} by ${pack.generator} · ${pack.elements.length} elements · ${pack.relations.length} relations`, '');
   if (pack.model.description) L.push(pack.model.description, '');
 
   L.push('## Coverage', '');
