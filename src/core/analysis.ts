@@ -227,7 +227,8 @@ export function currentPhase(model: Model): Phase {
   const phases = model.manifest?.progress?.phases ?? {};
   for (const p of PHASES) {
     const s = phases[p];
-    if (s !== 'done' && s !== 'skipped') return p;
+    // ready_for_review: the agent's work is complete, only human confirmation is missing.
+    if (s !== 'done' && s !== 'skipped' && s !== 'ready_for_review') return p;
   }
   return 'review';
 }

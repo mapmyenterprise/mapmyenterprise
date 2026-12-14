@@ -279,12 +279,12 @@ The guided survey: returns the open questions of a phase from the question catal
 
 **Record progress**
 
-Record progress in mme.yaml: set a phase status (not_started | in_progress | done | skipped), mark question ids answered, add a log note, and record engagement facts (sponsor, decisions, deadline, scope included/excluded, confirmers, interviewees) or organisation facts with source. Progress lives in the repo so any session can resume. Set init to done only when sponsor, decisions and scope are recorded.
+Record progress in mme.yaml: set a phase status (not_started | in_progress | ready_for_review | done | skipped; ready_for_review = all agent work done, only human confirmation missing), mark question ids answered, add a log note, and record engagement facts (sponsor, decisions, deadline, scope included/excluded, confirmers, interviewees) or organisation facts with source. Progress lives in the repo so any session can resume. Set init to done only when sponsor, decisions and scope are recorded.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `phase` | `init` \| `research` \| `identity` \| `capabilities` \| `organisation` \| `applications` \| `information` \| `value-streams` \| `review` |  |  |
-| `phase_status` | `not_started` \| `in_progress` \| `done` \| `skipped` |  | Default in_progress when phase is given |
+| `phase_status` | `not_started` \| `in_progress` \| `ready_for_review` \| `done` \| `skipped` |  | Default in_progress when phase is given |
 | `answered` | string[] |  | Question ids answered |
 | `note` | string |  |  |
 | `engagement` | object |  | Merge engagement facts into mme.yaml as they become known (sponsor, decisions, deadline, scope, confirmers, interviewees) |

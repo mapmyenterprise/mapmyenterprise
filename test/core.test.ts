@@ -241,3 +241,20 @@ test('schema errors name only the invalid field; initiatives accept partial date
   const unknown = validateElementSchema({ id: 'app-x', type: 'application', name: 'X', colour: 'red', provenance: { status: 'proposed', confidence: 'low', source: 'test' } });
   assert.ok(unknown.some((e) => /unknown field "colour"/.test(e)), 'real unknown fields are still reported');
 });
+
+test('ready_for_review counts as finished for the next phase; content updates without a source are flagged', async () => {
+  const dir = await buildSampleModel();
+  ops.updateProgress(dir, { phase: 'init', phase_status: 'ready_for_review' });
+  ops.updateProgress(dir, { phase: 'research', phase_status: 'ready_for_review' });
+  assert.equal(currentPhase(loadModel(dir)), 'identity');
+  const someId = [...loadModel(dir).elements.keys()][0];
+  const r = ops.upsertElements(dir, [{ id: someId, description: 'New fact without a source' }]);
+  assert.ok(r.notes?.some((n) => n.includes('provenance.source was not given')), JSON.stringify(r));
+  const r2 = ops.upsertElements(dir, [{ id: someId, description: 'New fact', provenance: { source: 'Annual report 2026, p. 4' } }]);
+  assert.equal(r2.notes, undefined);
+  const log = loadModel(dir).manifest?.progress?.log ?? [];
+  ops.updateProgress(dir, { note: 'timestamped' });
+  const last = (loadModel(dir).manifest?.progress?.log ?? []).at(-1);
+  assert.match(String(last?.at), /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
+  assert.ok(log.length >= 0);
+});

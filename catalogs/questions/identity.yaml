@@ -17,6 +17,15 @@ questions:
     creates: [goal]
     depth: light
     occasions: [all]
+    skip_if_exists: { type: goal, kind: goal }
+    follow_ups: [q-identity-measures]
+
+  - id: q-identity-goal-priorities
+    text: Research proposed these goals. Which three matter most for the next two to three years, which are outdated, and what is missing?
+    why: Turns goals found in documents into the confirmed yardstick for capability importance.
+    creates: [goal]
+    depth: light
+    occasions: [all]
     follow_ups: [q-identity-measures]
 
   - id: q-identity-measures

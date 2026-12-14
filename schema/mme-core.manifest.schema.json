@@ -108,6 +108,7 @@
             "enum": [
               "not_started",
               "in_progress",
+              "ready_for_review",
               "done",
               "skipped"
             ]

@@ -61,7 +61,7 @@ language: en                     # language of names and descriptions
 description: Why this map exists, in one or two sentences.
 catalogs: [cross-industry, wholesale-distribution]   # capability catalogs in use
 progress:
-  phases:                        # phase id -> not_started | in_progress | done | skipped
+  phases:                        # phase id -> not_started | in_progress | ready_for_review | done | skipped
     init: done
     research: in_progress
   answered_questions: [q-init-occasion]   # question ids already answered

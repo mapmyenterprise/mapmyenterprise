@@ -300,7 +300,7 @@ export function toolDefinitions(dir: () => string) {
     {
       name: 'mme_progress',
       title: 'Record progress',
-      description: 'Record progress in mme.yaml: set a phase status (not_started | in_progress | done | skipped), mark question ids answered, add a log note, and record engagement facts (sponsor, decisions, deadline, scope included/excluded, confirmers, interviewees) or organisation facts with source. Progress lives in the repo so any session can resume. Set init to done only when sponsor, decisions and scope are recorded.',
+      description: 'Record progress in mme.yaml: set a phase status (not_started | in_progress | ready_for_review | done | skipped; ready_for_review = all agent work done, only human confirmation missing), mark question ids answered, add a log note, and record engagement facts (sponsor, decisions, deadline, scope included/excluded, confirmers, interviewees) or organisation facts with source. Progress lives in the repo so any session can resume. Set init to done only when sponsor, decisions and scope are recorded.',
       input: {
         phase: z.enum(PHASES).optional(),
         phase_status: z.enum(PHASE_STATUSES).optional().describe('Default in_progress when phase is given'),

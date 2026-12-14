@@ -87,7 +87,8 @@ Use it when the user says nobody can answer during the run (desk research, batch
 - Assess only with stated evidence and `confidence: low`; otherwise leave maturity and importance at 0 and add the question.
 - Never add placeholder relations to silence gap checks. An unconnected element is honest; a guessed link is not.
 - Save a short note per key source in `sources/` (URL, date, the facts used, in your own words).
-- Leave a phase `in_progress` if something only a person can settle is missing (for example the sponsor in init), say why in the progress note, and continue.
+- When your part of a phase is complete and only people's confirmation is missing, set it to `ready_for_review` (not `done`); keep `in_progress` only when work is missing. Say why in the progress note and continue with the next phase.
+- When you update facts of an existing element, pass the new `provenance.source` too; otherwise the old source stays.
 - End each phase with a summary: what changed, the sources, the new open questions.
 
 Afterwards, an interactive `/mapmyenterprise review` works through `open-questions.md` with the right people and confirms in batches.

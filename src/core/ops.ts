@@ -108,6 +108,7 @@ function cleanEngagement(e: Engagement): Engagement {
 export interface UpsertResult {
   created: string[];
   updated: string[];
+  notes?: string[];
   rejected: { id?: string; errors: string[] }[];
   problems: Problem[];
 }
@@ -149,6 +150,10 @@ export function upsertElements(dir: string, inputs: ElementInput[], opts: { merg
       }
       el.provenance = { ...defaultProvenance(existing.provenance, opts.by), ...(input.provenance ?? {}), updated: today() };
       if (!input.provenance?.by) el.provenance.by = opts.by ?? 'agent';
+      const contentChanged = Object.keys(input).some((k) => !['id', 'type', 'relations', 'provenance'].includes(k));
+      if (contentChanged && !input.provenance?.source) {
+        (res.notes ??= []).push(`${input.id}: fields changed but provenance.source was not given, so the old source "${existing.provenance?.source ?? ''}" was kept. Pass the source of the new facts.`);
+      }
     } else {
       const type = (input.type ?? typeFromId(input.id)) as ElementType | undefined;
       if (!type || !isElementType(type)) {
@@ -417,7 +422,7 @@ export function updateProgress(
     m.progress.phases[input.phase] = input.phase_status ?? 'in_progress';
   }
   for (const q of input.answered ?? []) if (!m.progress.answered_questions.includes(q)) m.progress.answered_questions.push(q);
-  if (input.note) (m.progress.log ??= []).push({ at: today(), note: input.note });
+  if (input.note) (m.progress.log ??= []).push({ at: new Date().toISOString().slice(0, 16).replace('T', ' '), note: input.note });
   writeManifest(model, m);
   return { progress: m.progress, engagement: m.engagement ?? null, organisation: m.organisation, current_phase: currentPhase(model) };
 }

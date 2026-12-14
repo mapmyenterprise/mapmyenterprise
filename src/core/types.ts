@@ -116,7 +116,7 @@ export const PHASE_SKILL: Record<Phase, string> = {
   review: 'mme-review',
 };
 
-export const PHASE_STATUSES = ['not_started', 'in_progress', 'done', 'skipped'] as const;
+export const PHASE_STATUSES = ['not_started', 'in_progress', 'ready_for_review', 'done', 'skipped'] as const;
 export type PhaseStatus = (typeof PHASE_STATUSES)[number];
 
 export const STATUSES = ['proposed', 'confirmed', 'approved'] as const;

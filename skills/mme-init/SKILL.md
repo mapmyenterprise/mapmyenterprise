@@ -50,7 +50,7 @@ Set up the map so every later phase knows **what** is mapped, **why**, and **how
 
 5. **Read the playbook** for the occasion (call `mme_catalog` with `action: "playbook"`; without the MCP server read `catalogs/playbooks/<occasion>.md` in the toolkit; `baseline` has none). Tell the user in three bullets what the playbook emphasises.
    For organisations active in several countries, set `country` to the head office and list the others in `organisation.markets`. `mme_init` leaves the init phase `in_progress`.
-6. **Record progress.** Call `mme_progress` with `answered` (the question ids you covered), `engagement` for anything learned later (sponsor, decisions, deadline, scope, confirmers, interviewees), a `note` with the available documents, and, once sponsor, decisions and scope are recorded, `phase: "init"`, `phase_status: "done"`. If they stay unknown (for example in unattended desk research), leave init `in_progress`, list what is missing in the note and continue with research.
+6. **Record progress.** Call `mme_progress` with `answered` (the question ids you covered), `engagement` for anything learned later (sponsor, decisions, deadline, scope, confirmers, interviewees), a `note` with the available documents, and, once sponsor, decisions and scope are recorded, `phase: "init"`, `phase_status: "done"`. If they stay unknown (for example in unattended desk research), set init to `ready_for_review`, list what is missing in the note and continue with research.
 7. **Recommend Git.** If the folder is not a Git repository, suggest `git init` and a first commit, so every later change is reviewable. If the map contains client data, the repository must be private.
 
 ## Good results look like
