@@ -84,6 +84,7 @@ The **occasion** (`baseline`, `nis2-dora`, `ai-adoption`, `erp-replacement`, `m-
 Use it when the user says nobody can answer during the run (desk research, batch or headless runs, overnight), or when the session is not interactive:
 
 - Keep every element and relation `proposed`. Never confirm or approve.
+- Use the file tools (Read, Edit, Write) for files in the model folder, not shell commands: unattended runs often cannot approve shell writes.
 - Instead of asking, add each question with `mme_progress` `open_questions` (`[{ "phase": "identity", "text": "…", "to": "CEO", "why": "…" }]`): the tool appends it to `open-questions.md` under its phase and numbers it (INIT-1, RES-1, ID-1, CAP-1, ORG-1, APP-1, INF-1, VS-1, REV-1). Notes that are not questions (catalog gaps, findings) may still be edited into the file. Mark a question answered (`mme_progress`) only when a source answers it; when a source answers it in part, use `partly_answered`, an object from question id to what is still missing: `{ "q-init-scope": "Boundary with the franchisor" }`.
 - Assess only with stated evidence and `confidence: low`; otherwise leave maturity and importance at 0 and add the question.
 - Never add placeholder relations to silence gap checks. An unconnected element is honest; a guessed link is not.

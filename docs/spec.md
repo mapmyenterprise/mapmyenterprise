@@ -203,7 +203,7 @@ relations:
 | `responsible_for` | is accountable for | `org_unit`, `role`, `partner` → `capability`, `value_stream`, `process`, `application`, `information_object`, `product`, `channel`, `technology`, `initiative` |
 | `supports` | supports, automates | `application`, `technology` → `capability`, `process`, `value_stream`, `channel` (the system behind a channel, e.g. the webshop behind the online shop) |
 | `uses` | uses, depends on | `value_stream`, `process` → `capability`; `customer_segment` → `channel`, `product` |
-| `accesses` | creates, reads, updates or is master of data; `mode`: `create`, `read`, `update`, `master` (default `read`) | `capability`, `process`, `value_stream`, `application` → `information_object` |
+| `accesses` | creates, reads, updates or is master of data; `mode`: `create`, `read`, `update`, `master` (default `read`) | `capability`, `process`, `value_stream`, `application`, `initiative` (data needs of a use case) → `information_object` |
 | `contributes_to` | contributes to | `capability`, `value_stream`, `product`, `initiative` → `goal` |
 | `enables` | makes possible | `capability` → `product`, `channel`, `customer_segment` |
 | `runs_on` | is deployed on | `application`, `technology` → `technology` |
@@ -251,7 +251,7 @@ Warnings: `W001` duplicate relation (one relation per type and target; for `acce
 | `G09` | info | Application without `disposition` or `lifecycle` |
 | `G10` | info | Product without an enabling capability |
 | `G11` | info | Element without any relation, parent or child (orphan); goals of kind `purpose` excepted. Never add placeholder relations to silence it |
-| `G12` | warning | `proposed` element with `confidence: low`, except elements whose source is a catalog (`catalog:…`) |
+| `G12` | warning | `proposed` element with `confidence: low`, except elements whose source is a catalog (`catalog:…`) and initiatives in state `idea` |
 | `G13` | warning | High gap: capability with importance − maturity ≥ 2 and criticality `high` |
 | `G14` | info | Capability with more than one responsible owner (`owner` plus incoming `responsible_for`) |
 | `G15` | info | Element with outgoing relations that are `proposed` with `confidence: low` (one gap per source element, listing the relations) |

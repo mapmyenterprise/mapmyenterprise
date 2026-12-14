@@ -13,7 +13,7 @@ Relations (stored in the source element):
 responsible_for: org_unit|role|partner -> capability|value_stream|process|application|information_object|product|channel|technology|initiative
 supports: application|technology -> capability|process|value_stream|channel
 uses: value_stream|process -> capability; customer_segment -> channel|product
-accesses: capability|process|value_stream|application -> information_object
+accesses: capability|process|value_stream|application|initiative -> information_object
 contributes_to: capability|value_stream|product|initiative -> goal
 enables: capability -> product|channel|customer_segment
 runs_on: application|technology -> technology
@@ -170,7 +170,7 @@ Add relations (batch). Each relation is stored in its source element. Allowed so
 responsible_for: org_unit|role|partner -> capability|value_stream|process|application|information_object|product|channel|technology|initiative
 supports: application|technology -> capability|process|value_stream|channel
 uses: value_stream|process -> capability; customer_segment -> channel|product
-accesses: capability|process|value_stream|application -> information_object
+accesses: capability|process|value_stream|application|initiative -> information_object
 contributes_to: capability|value_stream|product|initiative -> goal
 enables: capability -> product|channel|customer_segment
 runs_on: application|technology -> technology

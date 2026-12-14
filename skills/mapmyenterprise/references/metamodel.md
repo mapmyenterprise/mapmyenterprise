@@ -41,7 +41,7 @@ Relations are stored in the **source** element's `relations` list.
 | `responsible_for` | is accountable for | org_unit, role, partner → capability, value_stream, process, application, information_object, product, channel, technology, initiative |
 | `supports` | supports, automates | application, technology → capability, process, value_stream, channel |
 | `uses` | uses, depends on | value_stream, process → capability; customer_segment → channel, product |
-| `accesses` | creates / reads / updates / is master of (`mode`) | capability, process, value_stream, application → information_object |
+| `accesses` | creates / reads / updates / is master of (`mode`) | capability, process, value_stream, application, initiative (data needs) → information_object |
 | `contributes_to` | contributes to | capability, value_stream, product, initiative → goal |
 | `enables` | makes possible | capability → product, channel, customer_segment |
 | `runs_on` | is deployed on | application, technology → technology |

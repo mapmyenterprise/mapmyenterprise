@@ -486,3 +486,15 @@ test('value-stream stages name capabilities and bottlenecks; W005 for unknown id
   assert.equal(g.element.relations, undefined);
   assert.equal(g.outgoing.length, 1);
 });
+
+test('use-case ideas: no G12, data needs as accesses', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Idea test' }, occasion: 'baseline' });
+  ops.upsertElements(dir, [{ id: 'info-customer', type: 'information_object', name: 'Customer', provenance: { source: 't' } }]);
+  const r = ops.upsertElements(dir, [{ id: 'init-uc-bot', type: 'initiative', name: 'Service bot', state: 'idea', provenance: { source: 'agent', confidence: 'low' } }]);
+  assert.equal(r.rejected.length, 0, JSON.stringify(r.rejected));
+  const l = ops.linkElements(dir, [{ source: 'init-uc-bot', type: 'accesses', target: 'info-customer', mode: 'read' }]);
+  assert.equal(l.rejected.length, 0, JSON.stringify(l.rejected));
+  const codes = computeGaps(loadModel(dir)).filter((g) => g.element === 'init-uc-bot').map((g) => g.code);
+  assert.ok(!codes.includes('G12'), codes.join(','));
+});

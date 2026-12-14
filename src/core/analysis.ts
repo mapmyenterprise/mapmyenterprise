@@ -122,7 +122,9 @@ export function computeGaps(model: Model): Gap[] {
     }
     if (prov.status === 'proposed') add('G08', 'info', el, `"${el.name}" is still proposed (not confirmed by a human).`);
     const fromCatalog = typeof prov.source === 'string' && prov.source.startsWith('catalog:');
-    if (prov.status === 'proposed' && prov.confidence === 'low' && !fromCatalog) add('G12', 'warning', el, `"${el.name}" is proposed with low confidence; verify or remove.`);
+    // An idea is low-confidence by nature: the review ranks it, it is not to be verified or removed.
+    const idea = el.type === 'initiative' && el.state === 'idea';
+    if (prov.status === 'proposed' && prov.confidence === 'low' && !fromCatalog && !idea) add('G12', 'warning', el, `"${el.name}" is proposed with low confidence; verify or remove.`);
     const isPurpose = el.type === 'goal' && ['purpose', 'principle'].includes((el.kind as string) ?? 'goal');
     const hasAny = (el.relations?.length ?? 0) > 0 || (incoming.get(el.id)?.length ?? 0) > 0 || !!el.parent || (children.get(el.id)?.length ?? 0) > 0;
     if (!hasAny && !isPurpose) add('G11', 'info', el, `"${el.name}" is not connected to anything (orphan).`);

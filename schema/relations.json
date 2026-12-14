@@ -80,7 +80,8 @@
             "capability",
             "process",
             "value_stream",
-            "application"
+            "application",
+            "initiative"
           ],
           "target": [
             "information_object"
