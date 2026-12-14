@@ -122,6 +122,7 @@ export function upsertElements(dir: string, inputs: ElementInput[], opts: { merg
   const model = requireModel(dir);
   const merge = opts.merge ?? true;
   const res: UpsertResult = { created: [], updated: [], rejected: [], problems: [] };
+  const keptSource: string[] = [];
   for (const input of inputs) {
     if (!input || typeof input.id !== 'string') {
       res.rejected.push({ errors: ['Every element needs an "id".'] });
@@ -160,9 +161,7 @@ export function upsertElements(dir: string, inputs: ElementInput[], opts: { merg
       if (!input.provenance?.by) el.provenance.by = opts.by ?? 'agent';
       // Structure (parent, level, tags) is not a new fact and needs no new source.
       const contentChanged = Object.keys(input).some((k) => !['id', 'type', 'relations', 'provenance', 'parent', 'level', 'tags'].includes(k));
-      if (contentChanged && !input.provenance?.source) {
-        (res.notes ??= []).push(`${input.id}: fields changed but provenance.source was not given, so the old source "${existing.provenance?.source ?? ''}" was kept. Pass the source of the new facts.`);
-      }
+      if (contentChanged && !input.provenance?.source) keptSource.push(input.id);
     } else {
       const type = (input.type ?? typeFromId(input.id)) as ElementType | undefined;
       if (!type || !isElementType(type)) {
@@ -193,6 +192,9 @@ export function upsertElements(dir: string, inputs: ElementInput[], opts: { merg
     (existing ? res.updated : res.created).push(el.id);
   }
   res.problems = problemsForIds(model, [...res.created, ...res.updated]);
+  if (keptSource.length) {
+    res.notes = [`Fields changed without provenance.source, so the old source was kept for: ${keptSource.join(', ')}. Pass the source of new facts (a per-field basis may go in extra).`];
+  }
   return res;
 }
 

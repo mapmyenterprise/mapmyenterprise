@@ -253,7 +253,7 @@ test('ready_for_review counts as finished for the next phase; content updates wi
   assert.equal(currentPhase(loadModel(dir)), 'identity');
   const someId = [...loadModel(dir).elements.keys()][0];
   const r = ops.upsertElements(dir, [{ id: someId, description: 'New fact without a source' }]);
-  assert.ok(r.notes?.some((n) => n.includes('provenance.source was not given')), JSON.stringify(r));
+  assert.ok(r.notes?.some((n) => n.includes('old source was kept for: app-erp')), JSON.stringify(r));
   const r2 = ops.upsertElements(dir, [{ id: someId, description: 'New fact', provenance: { source: 'Annual report 2026, p. 4' } }]);
   assert.equal(r2.notes, undefined);
   const log = loadModel(dir).manifest?.progress?.log ?? [];
