@@ -232,7 +232,7 @@ Errors:
 | `E008` | Capability level is not parent level + 1 (or a level-1 capability has a parent) |
 | `E009` | `mme.yaml` missing or invalid |
 
-Warnings: `W001` duplicate relation (one relation per type and target; for `accesses` the mode states the strongest access), `W002` element name used by two elements of the same type, `W003` `mode` set on a relation that is not `accesses`, `W004` `owner` refers to an unknown element id.
+Warnings: `W001` duplicate relation (one relation per type and target; for `accesses` the mode states the strongest access), `W002` element name used by two elements of the same type, `W003` `mode` set on a relation that is not `accesses`, `W004` `owner` refers to an unknown element id, `W005` a value-stream stage names a capability id that does not exist.
 
 ## 6. Gaps and coverage
 

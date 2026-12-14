@@ -468,3 +468,21 @@ test('catalog apply places single entries under model capabilities', () => {
   assert.equal(el.parent, 'cap-delivery');
   assert.equal(el.level, 2);
 });
+
+test('value-stream stages name capabilities and bottlenecks; W005 for unknown ids; mme_get lists relations once', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Stage test' }, occasion: 'baseline' });
+  const r = ops.upsertElements(dir, [
+    { id: 'cap-orders', type: 'capability', name: 'Orders', provenance: { source: 't' } },
+    { id: 'vs-o2c', type: 'value_stream', name: 'Order to cash', provenance: { source: 't' },
+      stages: [{ name: 'Order', capabilities: ['cap-orders', 'cap-missing'], bottleneck: 'Manual entry' }],
+      relations: [{ type: 'uses', target: 'cap-orders' }] },
+  ]);
+  assert.equal(r.rejected.length, 0, JSON.stringify(r.rejected));
+  const w = validateModel(loadModel(dir)).warnings.filter((p) => p.code === 'W005');
+  assert.equal(w.length, 1);
+  assert.match(w[0].message, /cap-missing/);
+  const g = ops.getElement(dir, 'vs-o2c') as { element: Record<string, unknown>; outgoing: unknown[] };
+  assert.equal(g.element.relations, undefined);
+  assert.equal(g.outgoing.length, 1);
+});

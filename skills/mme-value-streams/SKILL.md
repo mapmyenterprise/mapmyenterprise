@@ -30,7 +30,7 @@ Facet: **value-streams** (`value_stream`, `process`).
      { "id": "vs-order-to-delivery", "type": "value_stream", "name": "Order to Delivery",
        "trigger": "A customer places an order", "value": "The right goods arrive fresh and on time",
        "stages": [
-         { "name": "Order", "description": "Customer orders via webshop, app or phone" },
+         { "name": "Order", "description": "Customer orders via webshop, app or phone", "capabilities": ["cap-order-management"], "bottleneck": "Phone orders are typed in by hand" },
          { "name": "Pick and pack", "description": "Goods picked, checked and packed; cold chain kept" },
          { "name": "Deliver", "description": "Route planned, goods delivered, proof of delivery captured" },
          { "name": "Invoice and collect", "description": "Invoice issued, payment received" } ],
@@ -39,7 +39,7 @@ Facet: **value-streams** (`value_stream`, `process`).
    ```
 
    Stage names are short nouns or verb-noun pairs from the customer's point of view.
-3. **Link capabilities.** For each stream, link the capabilities its stages depend on with `uses` (and mention the stage in `description` of the relation):
+3. **Link capabilities.** Name the capabilities of each stage in its `capabilities` list and where it gets stuck in `bottleneck`. For each stream, also link the capabilities its stages depend on with `uses` (and mention the stage in `description` of the relation):
 
    ```json
    { "relations": [

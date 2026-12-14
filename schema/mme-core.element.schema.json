@@ -539,6 +539,17 @@
               },
               "description": {
                 "type": "string"
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Ids of the capabilities this stage uses (also link them with uses)"
+              },
+              "bottleneck": {
+                "type": "string",
+                "description": "Where this stage gets stuck today"
               }
             },
             "additionalProperties": false

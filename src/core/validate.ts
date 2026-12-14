@@ -94,6 +94,13 @@ export function validateModel(model: Model): ValidationResult {
       }
     }
 
+    // stage -> capability references
+    for (const st of (el.type === 'value_stream' && Array.isArray(el.stages) ? el.stages : []) as { name?: string; capabilities?: string[] }[]) {
+      for (const c of st.capabilities ?? []) {
+        if (els.get(c)?.type !== 'capability') problems.push({ code: 'W005', severity: 'warning', element: el.id, file, message: `Stage "${st.name}" names "${c}", which is not a capability in the model.` });
+      }
+    }
+
     // owner references
     if (typeof el.owner === 'string' && /^(role|org|partner)-[a-z0-9-]+$/.test(el.owner) && !els.has(el.owner)) {
       problems.push({ code: 'W004', severity: 'warning', element: el.id, file, message: `Owner "${el.owner}" looks like an element id but does not exist.` });

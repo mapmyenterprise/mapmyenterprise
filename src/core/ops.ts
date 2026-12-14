@@ -212,7 +212,9 @@ export function getElement(dir: string, id: string) {
     const a = t?.type === 'capability' ? t.assessment : undefined;
     return { ...r, target_name: t?.name, target_type: t?.type, ...(a && (a.importance || a.maturity) ? { target_assessment: { importance: a.importance ?? 0, maturity: a.maturity ?? 0 } } : {}) };
   });
-  return { element: el, outgoing, incoming, children };
+  // Outgoing relations are listed once, with target names, not again inside the element.
+  const { relations: _rels, ...rest } = el;
+  return { element: rest, outgoing, incoming, children };
 }
 
 export interface SearchInput {
