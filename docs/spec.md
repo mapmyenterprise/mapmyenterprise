@@ -357,7 +357,7 @@ Name `mapmyenterprise`, transport stdio. One server works on one model folder (r
 | `mme_get` | `id` or `ids` (up to 50) | Element(s) with outgoing and incoming relations and children |
 | `mme_search` | `type?` (string or list), `status?`, `text?`, `parent?`, `tag?`, `limit?` (50) | Matching elements (id, type, name, status, confidence, parent) |
 | `mme_delete` | `ids`, `cascade?` (false) | Deleted ids; without cascade refuses when other elements reference them; with cascade also removes incoming relations and deletes the subtree of children |
-| `mme_link` | `relations`: list of {source, type, target, mode?, description?, provenance?} | Added and already present relations as one line each ("source type target"), rejected ones with reason |
+| `mme_link` | `relations`: list of {source, type, target, mode?, description?, provenance?} | Added, updated (existing relation with new provenance or description, kept in place), mode-changed and already present relations as one line each ("source type target"), rejected ones with reason |
 | `mme_unlink` | `relations`: list of {source, type, target} | Removed relations |
 | `mme_confirm` | `ids`, `status` (`confirmed` or `approved` or `proposed`), `source?`, `confidence?`, `include_relations?` (also set the status on the outgoing relations) | Updated ids (sets `by: human`, `updated: today`; a new `source` is appended to the existing one with ` \| ` so the history stays; `low` confidence is raised to `medium` unless a confidence is given) |
 | `mme_assess` | `assessments`: list of {id, maturity?, importance?, criticality?, note?} | Updated capability ids |

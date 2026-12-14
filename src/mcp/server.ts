@@ -198,7 +198,7 @@ export function toolDefinitions(dir: () => string) {
     {
       name: 'mme_link',
       title: 'Add relations',
-      description: `Add relations (batch). Each relation is stored in its source element. Allowed source -> target types:\n${allowedRelationsSummary()}\nUse accesses with mode "master" to mark the leading system of an information object; there is one accesses relation per source and target, so linking again with another mode changes the mode. Two applications with mode master on one object record a known conflict (G16). Rejected relations come back with a reason.`,
+      description: `Add relations (batch). Each relation is stored in its source element. Allowed source -> target types:\n${allowedRelationsSummary()}\nUse accesses with mode "master" to mark the leading system of an information object; there is one accesses relation per source and target, so linking again with another mode changes the mode. Linking an existing relation again with provenance or description updates them in place (keeps the relation). Two applications with mode master on one object record a known conflict (G16). Rejected relations come back with a reason.`,
       input: {
         relations: z
           .array(

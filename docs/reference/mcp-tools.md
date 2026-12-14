@@ -176,7 +176,7 @@ enables: capability -> product|channel|customer_segment
 runs_on: application|technology -> technology
 changes: initiative -> goal|capability|value_stream|process|customer_segment|product|channel|org_unit|role|partner|information_object|application|technology
 part_of: process -> value_stream; role -> org_unit
-Use accesses with mode "master" to mark the leading system of an information object; there is one accesses relation per source and target, so linking again with another mode changes the mode. Two applications with mode master on one object record a known conflict (G16). Rejected relations come back with a reason.
+Use accesses with mode "master" to mark the leading system of an information object; there is one accesses relation per source and target, so linking again with another mode changes the mode. Linking an existing relation again with provenance or description updates them in place (keeps the relation). Two applications with mode master on one object record a known conflict (G16). Rejected relations come back with a reason.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |

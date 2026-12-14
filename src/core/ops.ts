@@ -145,7 +145,9 @@ export function upsertElements(dir: string, inputs: ElementInput[], opts: { merg
               const prov = newRelationProvenance(r, existing, opts.by);
               rels.push(prov ? { ...r, provenance: prov } : r);
             }
-            else if ((rels[i].mode ?? '') !== (r.mode ?? '')) rels[i] = { ...rels[i], ...r, provenance: { ...(rels[i].provenance ?? {}), ...(r.provenance ?? {}) } };
+            else if ((rels[i].mode ?? '') !== (r.mode ?? '') || r.provenance || r.description) {
+              rels[i] = { ...rels[i], ...r, provenance: { ...(rels[i].provenance ?? {}), ...(r.provenance ?? {}) } };
+            }
           }
           el.relations = rels;
         } else if (MERGE_OBJECT_FIELDS.has(k) && typeof v === 'object' && !Array.isArray(v)) {
@@ -327,6 +329,7 @@ export function linkElements(dir: string, links: LinkInput[]) {
   const model = requireModel(dir);
   const added: LinkInput[] = [];
   const changed: LinkInput[] = [];
+  const updatedRel: LinkInput[] = [];
   const existing: LinkInput[] = [];
   const rejected: (LinkInput & { reason: string })[] = [];
   const touched = new Set<string>();
@@ -341,7 +344,16 @@ export function linkElements(dir: string, links: LinkInput[]) {
     if (l.mode && !(ACCESS_MODES as readonly string[]).includes(l.mode)) { rejected.push({ ...l, reason: `mode must be one of ${ACCESS_MODES.join(', ')}.` }); continue; }
     const rels = s.relations ?? [];
     const same = rels.find((r) => r.type === l.type && r.target === l.target);
-    if (same && (same.mode ?? '') === (l.mode ?? '')) { existing.push(l); continue; }
+    if (same && (same.mode ?? '') === (l.mode ?? '')) {
+      // Present already: a new description or provenance updates it in place (keeps the relation).
+      if (l.description || (l.provenance && Object.keys(l.provenance).length)) {
+        if (l.description) same.description = l.description;
+        if (l.provenance) same.provenance = { ...(same.provenance ?? {}), ...l.provenance, updated: today() };
+        touched.add(s.id);
+        updatedRel.push(l);
+      } else existing.push(l);
+      continue;
+    }
     if (same) {
       // Same type and target, different mode: update the mode, keep the relation and its provenance.
       if (l.mode) same.mode = l.mode;
@@ -367,6 +379,7 @@ export function linkElements(dir: string, links: LinkInput[]) {
   return {
     added: added.map(line),
     ...(changed.length ? { mode_changed: changed.map(line) } : {}),
+    ...(updatedRel.length ? { updated: updatedRel.map(line) } : {}),
     already_present: existing.map(line),
     rejected: rejected.map((r) => ({ relation: line(r), reason: r.reason })),
     problems: problemsForIds(model, touched),

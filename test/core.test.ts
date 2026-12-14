@@ -440,3 +440,19 @@ test('principles are goals that need no contributors', () => {
   const codes = computeGaps(loadModel(dir)).filter((g) => g.element === 'goal-open-standards').map((g) => g.code);
   assert.ok(!codes.includes('G06') && !codes.includes('G11'), codes.join(','));
 });
+
+test('linking an existing relation with provenance updates it in place', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Relink test' }, occasion: 'baseline' });
+  ops.upsertElements(dir, [
+    { id: 'cap-sales', type: 'capability', name: 'Sales', provenance: { source: 'test' } },
+    { id: 'goal-growth', type: 'goal', name: 'Growth', provenance: { source: 'test' } },
+  ]);
+  ops.linkElements(dir, [{ source: 'cap-sales', type: 'contributes_to', target: 'goal-growth', provenance: { confidence: 'low', source: 'guess' } }]);
+  const r = ops.linkElements(dir, [{ source: 'cap-sales', type: 'contributes_to', target: 'goal-growth', provenance: { confidence: 'high', source: 'Owner input' } }]);
+  assert.deepEqual(r.updated, ['cap-sales contributes_to goal-growth']);
+  const rels = loadModel(dir).elements.get('cap-sales')!.relations!;
+  assert.equal(rels.length, 1);
+  assert.equal(rels[0].provenance?.confidence, 'high');
+  assert.equal(rels[0].provenance?.status, 'proposed');
+});
