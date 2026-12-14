@@ -2,6 +2,31 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+Fixes and additions from a complete unattended test survey of a real retailer (desk research, nine phases, 42 minutes).
+
+### Added
+
+- Unattended mode in the skills: questions go to `open-questions.md` with phase prefixes, nothing is confirmed, no placeholder links.
+- Phase status `ready_for_review`: the agent's part is done, only human confirmation is missing; counts as finished for the next phase.
+- `engagement` in `mme.yaml` (sponsor, decisions, deadline, scope, confirmers, interviewees) and organisation `markets`, `source`, `confidence`; `mme_init` and `mme_progress` accept them.
+- `mme_catalog` action `playbook`; 20 occasion scope questions with ids in the init question catalog.
+- `assessment.confidence` and `assessment.source`; `mme_confirm include_relations`; `mme_progress partly_answered`; `mme_unlink` by access mode.
+- Gap checks G14 (several capability owners), G15 (low-confidence proposed relations), G16 (several master systems), G17 (information object without data owner).
+- `org_unit` kind `board`; initiative dates `YYYY` and `YYYY-MM`; question `q-identity-goal-priorities`.
+- `mme_gaps` caveats for checks that cannot be evaluated yet; coverage reports `connection_gaps` and, for capabilities, `assessed`.
+
+### Changed
+
+- `mme_init` leaves phase init `in_progress`; `mme_status` in a folder without a map reports `initialised: false` instead of an error.
+- Catalog capabilities start with `confidence: low` and are exempt from G12; G11 (orphan) is info; G05 asks for importance first and is no longer a connection gap; connection gaps count once the model holds a type that could close them.
+- G02 needs an org unit or role as business owner; a vendor does not count.
+- One `accesses` relation per source and target: linking with another mode changes the mode and keeps the provenance.
+- New relations get `status: proposed` when they carry provenance or their element is already confirmed.
+- `mme_link` returns one line per relation; `mme_progress` returns the last three log entries; `mme_upsert` notes facts changed without a new source; `mme_get` shows importance and maturity of used capabilities; `mme_next_questions` lists skipped ids.
+- Schema errors name only the invalid field instead of reporting every field as unknown.
+
 ## [0.1.0] - 2026-12-14
 
 First public alpha.
@@ -17,4 +42,5 @@ First public alpha.
 - Examples: SouthGate Inc. (complete fictional B2B food wholesaler) and a minimal bakery map.
 - Claude Code plugin marketplace, Docker image, CI and release workflows.
 
+[Unreleased]: https://github.com/mapmyenterprise/mme/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/mapmyenterprise/mme/releases/tag/v0.1.0
