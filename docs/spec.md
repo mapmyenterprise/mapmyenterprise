@@ -201,7 +201,7 @@ relations:
 | Type | Meaning | Allowed source → target |
 | --- | --- | --- |
 | `responsible_for` | is accountable for | `org_unit`, `role`, `partner` → `capability`, `value_stream`, `process`, `application`, `information_object`, `product`, `channel`, `technology`, `initiative` |
-| `supports` | supports, automates | `application`, `technology` → `capability`, `process`, `value_stream` |
+| `supports` | supports, automates | `application`, `technology` → `capability`, `process`, `value_stream`, `channel` (the system behind a channel, e.g. the webshop behind the online shop) |
 | `uses` | uses, depends on | `value_stream`, `process` → `capability`; `customer_segment` → `channel`, `product` |
 | `accesses` | creates, reads, updates or is master of data; `mode`: `create`, `read`, `update`, `master` (default `read`) | `capability`, `process`, `value_stream`, `application` → `information_object` |
 | `contributes_to` | contributes to | `capability`, `value_stream`, `product`, `initiative` → `goal` |

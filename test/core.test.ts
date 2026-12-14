@@ -384,3 +384,14 @@ test('init rejects an engagement deadline that is not a date; log uses local tim
   const local = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   assert.ok(String(loadModel(dir).manifest?.progress?.log?.at(-1)?.at).startsWith(local));
 });
+
+test('an application can support a channel', () => {
+  const dir = tempDir();
+  ops.initModel(dir, { organisation: { name: 'Channel test' }, occasion: 'baseline' });
+  ops.upsertElements(dir, [
+    { id: 'chan-webshop', type: 'channel', name: 'Online shop', kind: 'digital', provenance: { source: 'test' } },
+    { id: 'app-shop', type: 'application', name: 'Shop system', provenance: { source: 'test' } },
+  ]);
+  const l = ops.linkElements(dir, [{ source: 'app-shop', type: 'supports', target: 'chan-webshop' }]);
+  assert.equal(l.rejected.length, 0, JSON.stringify(l.rejected));
+});

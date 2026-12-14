@@ -59,7 +59,7 @@ Facet: **applications** (`application`, `technology`).
    Record with `mme_upsert` (`disposition`). If the occasion is ERP replacement or M&A, also capture the reasoning in `description`.
    An owner or disposition you infer instead of agreeing it with people needs its own evidence: give the owner as a `responsible_for` relation with its own `provenance` (confidence, source), and put the basis of an inferred disposition in `extra.disposition_basis` with `confidence: low`.
 8. **Check.** `mme_gaps` with `codes: ["G01","G02","G09"]`: leaf capabilities without support (manual work is a valid answer: note it in the capability's description), applications without owner, applications without disposition.
-9. **Confirm and record.** `mme_confirm` with the IT lead as source; `mme_progress` with `phase: "applications"`, `phase_status: "done"`.
+9. **Confirm and record.** `mme_confirm` with the IT lead as source; `mme_progress` with `phase: "applications"`, `phase_status: "done"` (unattended mode: `"ready_for_review"` when only confirmation by people is missing).
 
 ## Good proposals look like
 

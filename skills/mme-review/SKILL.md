@@ -46,7 +46,7 @@ Facets: all, plus **change** (`initiative`).
    - **Exchange file**: `archimate/model.xml` for architects (opens in Archi).
    - **CSV and Mermaid** for analysts and wikis.
 7. **Operate the map.** Recommend: a named model owner (role), a quarterly review (rerun this phase), changes by pull request, and regenerating the context pack after each change. If the repository will be shared beyond the client, anonymise first (`../mapmyenterprise/references/interviewing.md`).
-8. **Record.** `mme_progress` with a note summarising findings and approval, `phase: "review"`, `phase_status: "done"`. Suggest a Git tag for the released version (e.g. `map-2026-12`). `exports/` is git-ignored because every export can be regenerated from the tagged model; if the recipients need the exact files, attach them to the release or commit them on purpose.
+8. **Record.** `mme_progress` with a note summarising findings and approval, `phase: "review"`, `phase_status: "done"` (unattended mode: `"ready_for_review"` when only confirmation by people is missing). Suggest a Git tag for the released version (e.g. `map-2026-12`). `exports/` is git-ignored because every export can be regenerated from the tagged model; if the recipients need the exact files, attach them to the release or commit them on purpose.
 
 ## Findings list format
 

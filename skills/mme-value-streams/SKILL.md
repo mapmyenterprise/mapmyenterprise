@@ -52,7 +52,7 @@ Facet: **value-streams** (`value_stream`, `process`).
 5. **Processes (optional).** If the organisation thinks in processes, record only top-level processes as `process` with `part_of` the stream and `uses` capabilities. Do not model steps, gateways or swimlanes.
 6. **Data (deep, or where the playbook asks for it).** Link the stream to key information objects with `accesses` where it matters for the occasion. For `ai-adoption`, do it for streams that carry an AI use-case candidate, so each candidate is tied to its stream and its data.
 7. **Walk the stream with the heatmap.** Export the viewer (`mme_export` with `["html"]`) and walk each stream: which used capabilities are weak and important? `mme_get` on the stream lists each used capability with its importance and maturity. These are the stream's bottlenecks. Note them in the stream's `description`. If maturity is not assessed yet, rank by importance and by how many streams use the capability, and mark the bottlenecks as candidates.
-8. **Check and record.** `mme_gaps` with `codes: ["G07"]`; `mme_confirm`; `mme_progress` with `phase: "value-streams"`, `phase_status: "done"`.
+8. **Check and record.** `mme_gaps` with `codes: ["G07"]`; `mme_confirm`; `mme_progress` with `phase: "value-streams"`, `phase_status: "done"` (unattended mode: `"ready_for_review"` when only confirmation by people is missing).
 
 ## Done when
 

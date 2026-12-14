@@ -11,7 +11,7 @@ The `mapmyenterprise` MCP server (stdio) exposes 18 tools, 3 resources and 9 pro
 Element types and id prefixes: goal- capability(cap-) value_stream(vs-) process(proc-) customer_segment(seg-) product(prod-) channel(chan-) org_unit(org-) role(role-) partner(partner-) information_object(info-) application(app-) technology(tech-) initiative(init-).
 Relations (stored in the source element):
 responsible_for: org_unit|role|partner -> capability|value_stream|process|application|information_object|product|channel|technology|initiative
-supports: application|technology -> capability|process|value_stream
+supports: application|technology -> capability|process|value_stream|channel
 uses: value_stream|process -> capability; customer_segment -> channel|product
 accesses: capability|process|value_stream|application -> information_object
 contributes_to: capability|value_stream|product|initiative -> goal
@@ -167,7 +167,7 @@ Delete elements. Without cascade it refuses when other elements reference them a
 
 Add relations (batch). Each relation is stored in its source element. Allowed source -> target types:
 responsible_for: org_unit|role|partner -> capability|value_stream|process|application|information_object|product|channel|technology|initiative
-supports: application|technology -> capability|process|value_stream
+supports: application|technology -> capability|process|value_stream|channel
 uses: value_stream|process -> capability; customer_segment -> channel|product
 accesses: capability|process|value_stream|application -> information_object
 contributes_to: capability|value_stream|product|initiative -> goal

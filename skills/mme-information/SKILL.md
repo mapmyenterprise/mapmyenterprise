@@ -47,7 +47,7 @@ Facet: **information** (`information_object`).
 4. **Key flows (optional, deep only).** For occasions with depth `deep` on information (NIS2/DORA, AI adoption, ERP replacement), ask which objects flow between which applications and note the important flows in the object's `description` ("Orders flow from webshop to ERP every 5 minutes; prices from ERP to webshop nightly").
 5. **Classify.** Confirm `classification` and `personal_data` with the IT lead or data protection officer. These drive NIS2 and AI readiness analyses.
 6. **Check.** `mme_gaps` with `codes: ["G03"]`: objects without master system.
-7. **Confirm and record.** `mme_confirm`; `mme_progress` with `phase: "information"`, `phase_status: "done"`.
+7. **Confirm and record.** `mme_confirm`; `mme_progress` with `phase: "information"`, `phase_status: "done"` (unattended mode: `"ready_for_review"` when only confirmation by people is missing).
 
 ## Done when
 

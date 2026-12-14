@@ -39,7 +39,7 @@ Facet: **organisation** (`org_unit`, `role`, `partner`).
    Ownership is accountability, not "who works on it". One owner per capability; if two people claim it, note the conflict and leave it to the review.
 5. **Headcount (optional).** Record `headcount` on units only from the org chart or HR, never guessed.
 6. **Check.** Call `mme_gaps` with `codes: ["G04"]`. Every L1 should have a responsible unit, role or partner on it or an ancestor.
-7. **Confirm and record.** `mme_confirm` what was agreed; `mme_progress` with `phase: "organisation"`, `phase_status: "done"`.
+7. **Confirm and record.** `mme_confirm` what was agreed; `mme_progress` with `phase: "organisation"`, `phase_status: "done"` (unattended mode: `"ready_for_review"` when only confirmation by people is missing).
 
 ## Good proposals look like
 

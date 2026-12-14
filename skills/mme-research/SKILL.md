@@ -44,10 +44,10 @@ Turn documents into a first draft so interviews confirm instead of collect. Afte
 
    Use `confidence: low` for inferences ("job ad mentions Salesforce, so there is probably a CRM"), `medium` for clear statements on the website, `high` for client-provided lists and official reports.
 4. **Link what the sources link.** Call `mme_link` for relations the source states or clearly implies (a channel used by a segment, an application supporting an obvious capability). Do not guess ownership; leave it for phase 5.
-5. **Do not apply the capability catalog yet** unless the user asks; phase 4 does that with the management team. You may propose a handful of industry-specific capabilities the documents clearly reveal (e.g. `cap-cold-chain-management` for a fresh food wholesaler), with `confidence: medium`.
+5. **Do not apply the capability catalog yet** unless the user asks; phase 4 does that with the management team. You may propose a handful of industry-specific capabilities the documents clearly reveal (e.g. `cap-cold-chain-management` for a fresh food wholesaler), with `confidence: medium`. Create them at level 1 for now and say in their description which catalog area they belong under (for example "belongs under cap-customer-fulfilment"); phase 4 re-parents them when the catalog is applied.
 6. **Import lists.** If the client provided a spreadsheet of applications or org units, use `mme_import` with `dry_run: true`, show the plan, then run it with `dry_run: false` (details in skill `mme-apps`).
 7. **Validate.** Call `mme_validate` and fix errors.
-8. **Record progress.** `mme_progress` with `phase: "research"`, `phase_status: "done"` and a `note` listing the sources read and anything you could not access.
+8. **Record progress.** `mme_progress` with `phase: "research"`, `phase_status: "done"` (unattended mode: `"ready_for_review"` when only confirmation by people is missing) and a `note` listing the sources read and anything you could not access.
 
 ## Good proposals look like
 

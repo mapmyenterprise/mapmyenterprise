@@ -36,7 +36,8 @@
           "target": [
             "capability",
             "process",
-            "value_stream"
+            "value_stream",
+            "channel"
           ]
         }
       ]

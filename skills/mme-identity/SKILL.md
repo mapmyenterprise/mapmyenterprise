@@ -35,7 +35,7 @@ Facets: **identity** (`goal`) and **experience** (`customer_segment`, `product`,
    - `prod-… contributes_to goal-…` where a product clearly serves a goal
    - capability links (`enables`, `contributes_to`) come in phase 4.
 7. **Confirm.** Write corrections with `mme_upsert`, then `mme_confirm` everything the interviewee agreed to, with source "Interview <role>, <date>". Delete rejected proposals with `mme_delete`.
-8. **Record progress.** `mme_progress` with answered question ids, a short note on the interview, `phase: "identity"`, `phase_status: "done"` (or `in_progress` if something is missing).
+8. **Record progress.** `mme_progress` with answered question ids, a short note on the interview, `phase: "identity"`, `phase_status: "done"` (unattended mode: `"ready_for_review"` when only confirmation by people is missing) (or `in_progress` if something is missing).
 
 ## Good proposals look like
 
