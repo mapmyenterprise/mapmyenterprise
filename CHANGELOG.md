@@ -4,7 +4,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
-Fixes and additions from a complete unattended test survey of a real retailer (desk research, nine phases, 42 minutes).
+Fixes and additions from two complete unattended test surveys of a real retailer (desk research, nine phases, about 45 minutes each) and one of a two-person consultancy.
 
 ### Added
 
@@ -15,7 +15,12 @@ Fixes and additions from a complete unattended test survey of a real retailer (d
 - `assessment.confidence` and `assessment.source`; `mme_confirm include_relations`; `mme_progress partly_answered`; `mme_unlink` by access mode.
 - Gap checks G14 (several capability owners), G15 (low-confidence proposed relations), G16 (several master systems), G17 (information object without data owner).
 - `org_unit` kind `board`; initiative dates `YYYY` and `YYYY-MM`; question `q-identity-goal-priorities`.
-- `mme_gaps` caveats for checks that cannot be evaluated yet; coverage reports `connection_gaps` and, for capabilities, `assessed`.
+- `mme_gaps` caveats for checks that cannot be evaluated yet; coverage reports `connection_gaps` and, for capabilities, `assessed`, `assessed_count` and `maturity_missing`.
+- `draft` coverage (presence and connection, without confirmation) next to the overall score.
+- `mme_progress open_questions`: appends questions to `open-questions.md`, numbered per phase (INIT-1, RES-1, ...).
+- Gap check G18 (customer segment without channel or product); validation warning W005 (stage names an unknown capability).
+- Value-stream stages take `capabilities` and `bottleneck`; goal kind `principle` for values; `supports` may target a channel; initiatives may `access` information objects (data needs of a use case).
+- `mme_catalog apply` takes `include` ids of any level and `parents` to place them under existing capabilities; `mme_get` accepts `ids` (up to 50); `mme_init` returns the playbook or says there is none.
 
 ### Changed
 
@@ -26,6 +31,12 @@ Fixes and additions from a complete unattended test survey of a real retailer (d
 - New relations get `status: proposed` when they carry provenance or their element is already confirmed.
 - `mme_link` returns one line per relation; `mme_progress` returns the last three log entries; `mme_upsert` notes facts changed without a new source; `mme_get` shows importance and maturity of used capabilities; `mme_next_questions` lists skipped ids.
 - Schema errors name only the invalid field instead of reporting every field as unknown.
+- A question counts as answered by an element only when that element is confirmed; until then it stays open with the proposals to confirm.
+- `mme_link` updates provenance and description of an existing relation in place; `mode_changed` shows the previous mode.
+- Initiatives in state `idea` are exempt from G12; G17 accepts a partner that governs the data; structural moves (parent, level, tags) need no new source; one kept-source note per upsert call.
+- `mme_get` lists relations once (in `outgoing`); `mme_progress` returns `recent_log`.
+- `mme.yaml` is validated before it is written, so an invalid engagement value is refused instead of breaking the file.
+- Dates and log times use local time instead of UTC.
 
 ## [0.1.0] - 2026-12-14
 
