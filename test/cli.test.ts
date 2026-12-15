@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FIXTURE_CATALOGS, ROOT, tempDir } from './helpers.ts';
+import { mcpLaunch } from '../src/core/paths.ts';
 
 const CLI = join(ROOT, 'src', 'cli', 'index.ts');
 const run = (...args: string[]) => spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8', env: { ...process.env, MME_CATALOGS_DIR: FIXTURE_CATALOGS, MME_MODEL_DIR: '' } });
@@ -57,4 +58,18 @@ test('CLI: a relative --out is resolved against the working directory', () => {
   assert.equal(res.status, 0, res.stderr);
   assert.ok(existsSync(join(base, 'rel-out', 'csv', 'elements.csv')), 'export lands next to the working directory');
   assert.ok(!existsSync(join(dir, 'rel-out')), 'not inside the model folder');
+});
+
+test('setup: a local copy configures node with its bundle, an installed package npx', () => {
+  const res = spawnSync(process.execPath, [CLI, 'setup', '--agent', 'all', '--dry-run'], { encoding: 'utf8', cwd: tempDir() });
+  assert.equal(res.status, 0, res.stderr);
+  const bundle = join(ROOT, 'dist', 'mapmyenterprise.mjs');
+  assert.match(res.stdout, /Running from a local copy/);
+  assert.ok(res.stdout.includes(`mapmyenterprise -- node ${bundle} mcp`), 'claude mcp add line uses node and the bundle');
+  assert.ok(res.stdout.includes(`command = "node"`), 'codex uses node');
+  assert.ok(!/npx -y mapmyenterprise mcp|"npx"/.test(res.stdout), 'no npx in the MCP configuration');
+
+  assert.deepEqual(mcpLaunch('/usr/lib/node_modules/mapmyenterprise'), { command: 'npx', args: ['-y', 'mapmyenterprise', 'mcp'], local: false });
+  assert.deepEqual(mcpLaunch('C:\\Users\\x\\AppData\\npm-cache\\_npx\\abc\\node_modules\\mapmyenterprise').command, 'npx');
+  assert.deepEqual(mcpLaunch('/opt/mme'), { command: 'node', args: [join('/opt/mme', 'dist', 'mapmyenterprise.mjs'), 'mcp'], local: true });
 });

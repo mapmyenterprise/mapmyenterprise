@@ -48,6 +48,16 @@ export function skillsDir(): string {
 }
 
 /**
+ * How an MCP client starts the server. An installed package (inside node_modules, e.g. via npx)
+ * is started with npx; a local copy such as a clone of the repository is started with node and
+ * the absolute path of its bundle, so the configuration works before the npm package exists.
+ */
+export function mcpLaunch(root: string = packageRoot()): { command: string; args: string[]; local: boolean } {
+  if (root.split(/[\\/]/).includes('node_modules')) return { command: 'npx', args: ['-y', 'mapmyenterprise', 'mcp'], local: false };
+  return { command: 'node', args: [join(root, 'dist', 'mapmyenterprise.mjs'), 'mcp'], local: true };
+}
+
+/**
  * Resolve the model folder (spec §2): --model flag, MME_MODEL_DIR, nearest ancestor with mme.yaml, cwd.
  */
 export function resolveModelDir(flag?: string, cwd: string = process.cwd()): string {

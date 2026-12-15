@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { packageVersion, resolveModelDir, skillsDir, isDir } from '../core/paths.ts';
+import { mcpLaunch, packageRoot, packageVersion, resolveModelDir, skillsDir, isDir } from '../core/paths.ts';
 import { loadModel } from '../core/model.ts';
 import { validateModel } from '../core/validate.ts';
 import { computeCoverage, computeGaps } from '../core/analysis.ts';
@@ -249,17 +249,22 @@ async function main(argv: string[]): Promise<number> {
 
 const AGENTS = ['claude-code', 'codex', 'cursor', 'copilot', 'gemini'] as const;
 
+/** Quote a shell word only when it needs it. */
+const shellWord = (w: string) => (/^[\w@%+=:,./-]+$/.test(w) ? w : JSON.stringify(w));
+
 function mcpSnippet(agent: string): string {
-  const json = (key: string) => JSON.stringify({ [key]: { mapmyenterprise: { command: 'npx', args: ['-y', 'mapmyenterprise', 'mcp'] } } }, null, 2);
+  const { command, args } = mcpLaunch();
+  const json = (key: string) => JSON.stringify({ [key]: { mapmyenterprise: { command, args } } }, null, 2);
+  const line = [command, ...args].map(shellWord).join(' ');
   switch (agent) {
     case 'claude-code':
-      return `Claude Code:\n  claude mcp add --transport stdio --scope user mapmyenterprise -- npx -y mapmyenterprise mcp\n  (or install the plugin: /plugin marketplace add mapmyenterprise/mme, then /plugin install mapmyenterprise@mme)\n\nClaude Desktop (claude_desktop_config.json):\n${json('mcpServers')}`;
+      return `Claude Code:\n  claude mcp add --transport stdio --scope user mapmyenterprise -- ${line}\n  (or install the plugin: /plugin marketplace add mapmyenterprise/mme, then /plugin install mapmyenterprise@mme)\n\nClaude Desktop (claude_desktop_config.json):\n${json('mcpServers')}`;
     case 'cursor':
       return `Cursor (.cursor/mcp.json):\n${json('mcpServers')}`;
     case 'copilot':
-      return `VS Code / GitHub Copilot (.vscode/mcp.json):\n${JSON.stringify({ servers: { mapmyenterprise: { type: 'stdio', command: 'npx', args: ['-y', 'mapmyenterprise', 'mcp'] } } }, null, 2)}`;
+      return `VS Code / GitHub Copilot (.vscode/mcp.json):\n${JSON.stringify({ servers: { mapmyenterprise: { type: 'stdio', command, args } } }, null, 2)}`;
     case 'codex':
-      return 'Codex (~/.codex/config.toml):\n  [mcp_servers.mapmyenterprise]\n  command = "npx"\n  args = ["-y", "mapmyenterprise", "mcp"]';
+      return `Codex (~/.codex/config.toml):\n  [mcp_servers.mapmyenterprise]\n  command = ${JSON.stringify(command)}\n  args = [${args.map((a) => JSON.stringify(a)).join(', ')}]`;
     case 'gemini':
       return `Gemini CLI (~/.gemini/settings.json):\n${json('mcpServers')}`;
   }
@@ -295,6 +300,7 @@ function setup(agent: string, global: boolean, dryRun: boolean): number {
     }
   }
   out('\nMCP server configuration:\n');
+  if (mcpLaunch().local) out(`Running from a local copy (${packageRoot()}): the configuration starts this copy with node. Keep the folder where it is, or run setup again after moving it.\n`);
   for (const a of agents) out(mcpSnippet(a) + '\n');
   out('Then open your agent in an empty folder (your map repository) and run /mapmyenterprise.');
   return 0;

@@ -24,6 +24,7 @@ Fixes and additions from two complete unattended test surveys of a real retailer
 
 ### Changed
 
+- `setup` run from a local copy such as a clone prints an MCP configuration that starts that copy with `node` and the absolute bundle path instead of `npx`, so it works before the npm package is published.
 - `mme_init` leaves phase init `in_progress`; `mme_status` in a folder without a map reports `initialised: false` instead of an error.
 - Catalog capabilities start with `confidence: low` and are exempt from G12; G11 (orphan) is info; G05 asks for importance first and is no longer a connection gap; connection gaps count once the model holds a type that could close them.
 - G02 needs an org unit or role as business owner; a vendor does not count.

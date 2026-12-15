@@ -91,7 +91,7 @@ npx -y mapmyenterprise status
 npx -y mapmyenterprise export --format all
 ```
 
-> The npm package is published with the first release. Until then, clone this repository and use `node dist/mapmyenterprise.mjs` instead of `npx -y mapmyenterprise`.
+> The npm package is published with the first release. Until then, clone this repository and use `node dist/mapmyenterprise.mjs` instead of `npx -y mapmyenterprise`. Run from the clone, `node dist/mapmyenterprise.mjs setup` prints an MCP configuration that starts the clone with `node`.
 
 ## How a survey runs
 
