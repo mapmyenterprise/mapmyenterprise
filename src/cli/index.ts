@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { mcpLaunch, packageRoot, packageVersion, resolveModelDir, skillsDir, isDir } from '../core/paths.ts';
 import { loadModel } from '../core/model.ts';
@@ -10,7 +10,11 @@ import { computeCoverage, computeGaps } from '../core/analysis.ts';
 import { catalogAction, initModel, modelStatus } from '../core/ops.ts';
 import { importTable } from '../core/importer.ts';
 import { exportModel } from '../export/index.ts';
-import type { ElementType, Problem } from '../core/types.ts';
+import { SURVEY_ANSWERS_FILE, buildSurvey, importAnswers } from '../core/survey.ts';
+import type { SurveyOptions } from '../core/survey.ts';
+import { renderSurveyHtml } from '../survey/page.ts';
+import { startSurveyServer } from '../survey/server.ts';
+import type { ElementType, Phase, Problem } from '../core/types.ts';
 import { COMMANDS, commandHelp } from './help.ts';
 
 const MAIN_HELP = () => `/mapmyenterprise ${packageVersion()} – map your enterprise in days, not months.
@@ -89,6 +93,11 @@ async function main(argv: string[]): Promise<number> {
       agent: { type: 'string' },
       global: { type: 'boolean' },
       'dry-run': { type: 'boolean' },
+      phase: { type: 'string' },
+      to: { type: 'string' },
+      only: { type: 'string' },
+      port: { type: 'string' },
+      by: { type: 'string' },
     },
   });
   const modelDir = () => resolveModelDir(values.model);
@@ -235,6 +244,63 @@ async function main(argv: string[]): Promise<number> {
         for (const f of res.files) out(`  ${f}`);
       }
       return 0;
+    }
+    case 'survey': {
+      const dir = modelDir();
+      const action = positionals[0] ?? 'open';
+      const opts: SurveyOptions = {
+        phase: values.phase as Phase | undefined,
+        to: values.to,
+        only: values.only as SurveyOptions['only'],
+        include: values.include?.split(',').map((s) => s.trim()).filter(Boolean),
+        max_level: values['max-level'] ? Number(values['max-level']) : undefined,
+        all: values.all,
+      };
+      if (action === 'import') {
+        const file = positionals[1] ? resolve(positionals[1]) : join(dir, SURVEY_ANSWERS_FILE);
+        if (!existsSync(file)) {
+          err(`No answers found at ${file}. Run "mapmyenterprise survey" first, or name the file somebody sent you.`);
+          return 1;
+        }
+        const res = importAnswers(dir, JSON.parse(readFileSync(file, 'utf8')), { dry_run: !values.apply, by: values.by });
+        if (values.json) {
+          out(JSON.stringify(res, null, 2));
+          return 0;
+        }
+        const who = (x: { by?: string }) => (x.by ? ` (${x.by})` : '');
+        out(`${res.dry_run ? 'Plan' : 'Result'}: ${res.answers.length} answer(s), ${res.ratings.length} rating(s), ${res.unchanged} already in the map`);
+        for (const a of res.answers) out(`  ${a.id.padEnd(8)} ${a.question}\n           → ${a.answer}${who(a)}`);
+        for (const r of res.ratings) out(`  ${r.id}  ${r.changes.join(', ')}${who(r)}`);
+        for (const [label, list] of [['Does not know, ask somebody else', res.unknown], ['Put off until later', res.later]] as const) {
+          if (list.length) out(`${label}: ${list.map((x) => `${x.id}${who(x)}${x.note ? ` – ${x.note}` : ''}`).join('; ')}`);
+        }
+        for (const x of res.skipped) out(`  skipped ${x.id}: ${x.reason}`);
+        if (res.dry_run) out('\nDry run. Add --apply to write the answers.');
+        else if (res.answers.length) out('\nThe answers are in open-questions.md. Run /mapmyenterprise in your AI agent to work them into the map.');
+        return 0;
+      }
+      if (action === 'page') {
+        const pack = buildSurvey(dir, opts);
+        const file = values.out ? resolve(values.out) : join(dir, 'survey', 'survey.html');
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, renderSurveyHtml(pack, 'file'));
+        if (values.json) out(JSON.stringify({ file, questions: pack.questions.length, ratings: pack.ratings.length }, null, 2));
+        else out(`Wrote ${file}: ${pack.questions.length} question(s), ${pack.ratings.length} capabilities to rate.\nThe file contains these questions and capability names. Send it only to people who may see them.\nImport what comes back with: mapmyenterprise survey import <file>`);
+        return 0;
+      }
+      if (action !== 'open') {
+        err(commandHelp(def));
+        return 2;
+      }
+      const port = values.port === undefined ? undefined : Number(values.port);
+      if (port !== undefined && !(Number.isInteger(port) && port > 0 && port < 65536)) {
+        err('--port must be a number from 1 to 65535.');
+        return 2;
+      }
+      const pack = buildSurvey(dir, opts);
+      const survey = await startSurveyServer(dir, opts, port);
+      out(`Survey for ${pack.name}: ${pack.questions.length} question(s), ${pack.ratings.length} capabilities to rate\n\n  ${survey.url}\n\nOnly this computer can open it. Every click is saved to ${join(dir, SURVEY_ANSWERS_FILE)}.\nStop with Ctrl+C, then: mapmyenterprise survey import`);
+      return -1; // keep running
     }
     case 'mcp': {
       const { runStdioServer } = await import('../mcp/server.ts');

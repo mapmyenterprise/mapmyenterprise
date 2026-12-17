@@ -24,7 +24,9 @@ acme-map/
 │   ├── capability/cap-order-management.yaml
 │   ├── application/app-sap-s4.yaml
 │   └── …                       # one folder per element type
+├── open-questions.md           # optional: questions for people, see 2.2
 ├── sources/                    # optional: documents the agent read (not parsed)
+├── survey/                     # optional: answers from the survey page; usually git-ignored
 └── exports/                    # generated; safe to delete, usually git-ignored
 ```
 
@@ -73,6 +75,23 @@ progress:
 created: 2026-12-14
 updated: 2026-12-14
 ```
+
+### 2.2 Open questions `open-questions.md`
+
+Questions nobody could answer during the survey, one list item each, grouped by phase. The id is the phase prefix (`INIT`, `RES`, `ID`, `CAP`, `ORG`, `APP`, `INF`, `VS`, `REV`) and a number. Every field after the question is optional, on the same line or on an indented line of its own:
+
+```markdown
+## Phase 4: capabilities
+
+- **CAP-3** (Head of Sales) Is field sales a capability of its own? *Why:* decides the L2 split
+  *Proposal:* Keep it inside Sales.
+  *Options:* Keep it | Split it
+  *Answer 2026-12-17, Head of Sales:* Keep it inside Sales.
+```
+
+- `*Answer <date>, <role>:*` is what a person said, word for word, for example on the survey page. It is not in the map yet. `mme_status` lists these under `open_questions.answers_to_work_in` until the question is marked answered (`mme_progress`).
+- `*Answered <date>:*` is the note of the agent that worked the answer into the map.
+- `*Catalog question:* <id>` links the entry to a question of the catalog (8.2).
 
 ## 3. Elements
 
@@ -365,9 +384,10 @@ Name `mapmyenterprise`, transport stdio. One server works on one model folder (r
 | `mme_gaps` | `codes?`, `facet?`, `severity?` | Gaps `{code, severity, element, message}`, coverage per facet, and `caveats` for checks that cannot be evaluated yet (for example G13 without maturity or criticality) |
 | `mme_impact` | `id`, `depth?` (3) | Elements reachable through relations and hierarchy, upstream and downstream, grouped by type |
 | `mme_next_questions` | `phase?` (default: current phase), `limit?` (5) | Open questions for the phase filtered by occasion depth, answered list and `skip_if_exists` (`skipped_ids` names the skipped ones; a question is skipped only when a matching element is confirmed or approved; with proposals only, it stays open with `proposals` as a confirmation question); partly answered questions carry `still_missing` |
-| `mme_progress` | `phase?`, `phase_status?`, `answered?` (question ids), `partly_answered?` (id → what is missing), `note?`, `engagement?`, `organisation?`, `open_questions?` (list of {phase, text, to?, why?}, appended to `open-questions.md` with ids such as `VS-2`) | Updated progress, engagement and organisation facts |
+| `mme_progress` | `phase?`, `phase_status?`, `answered?` (question ids), `partly_answered?` (id → what is missing), `note?`, `engagement?`, `organisation?`, `open_questions?` (list of {phase, text, to?, why?, proposal?, options?}, appended to `open-questions.md` with ids such as `VS-2`) | Updated progress, engagement and organisation facts |
 | `mme_catalog` | `action`: `list` / `show` / `apply` / `playbook`; `catalog?` (catalog or playbook id); `include?` (capability ids of any level, with subtrees); `parents?` (catalog id → model capability to place it under); `max_level?` (default 2) | List or tree; apply creates capabilities as `proposed`, `confidence: low` (a template is not evidence) with `source: "catalog:<id>@<version>"` and `catalog_ref`, skipping existing ids; playbook returns the occasion's playbook as Markdown |
 | `mme_import` | `type` (default `application`), `csv` (text) or `path`, `mapping?` {column: field}, `dry_run?` (true) | Plan or result: create / update (matched by id, name or alias, case- and punctuation-insensitive) / skip |
+| `mme_survey` | `action`: `open` / `page` / `answers` / `import` / `close`; `phase?`, `to?`, `only?` (`questions`, `ratings`), `include?` (capability ids with subtrees), `max_level?` (2), `all?`, `proposals?` (list of {id, proposal?, options?}), `file?`, `by?`, `dry_run?` (true) | open: url of the page on this computer; page: path of one HTML file to send; answers: counts; import: plan or result (ratings written with source and `confidence: medium`, answers recorded in `open-questions.md`) |
 | `mme_export` | `formats` (list of `markdown`, `context`, `archimate`, `csv`, `mermaid`, `html`, or `all`), `out?` (default `<model>/exports`) | Written file paths |
 
 Resources: `mme://schema/element` (JSON Schema), `mme://model/manifest`, `mme://model/status`.
@@ -386,6 +406,8 @@ mapmyenterprise validate [--model dir] [--json] [--strict]   # exit code 1 on er
 mapmyenterprise gaps [--model dir] [--json] [--all]
 mapmyenterprise catalog list | show <id> | apply <id> [--max-level 2] [--include cap-a,cap-b]
 mapmyenterprise import <file.csv> [--type application] [--map "Column=field"...] [--apply]
+mapmyenterprise survey [--phase <id>] [--to <role>] [--only questions|ratings] [--include cap-a,cap-b] [--port 4747]
+mapmyenterprise survey page [--out file.html] | import [answers.json] [--by <role>] [--apply]
 mapmyenterprise export [--format all|markdown|context|archimate|csv|mermaid|html] [--out dir]
 mapmyenterprise mcp [--model dir]                       # start the MCP server (stdio)
 mapmyenterprise setup [--agent claude-code|codex|cursor|copilot|gemini|all] [--global] [--dry-run]

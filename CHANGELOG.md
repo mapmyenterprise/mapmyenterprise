@@ -22,8 +22,12 @@ Fixes and additions from two complete unattended test surveys of a real retailer
 - Value-stream stages take `capabilities` and `bottleneck`; goal kind `principle` for values; `supports` may target a channel; initiatives may `access` information objects (data needs of a use case).
 - `mme_catalog apply` takes `include` ids of any level and `parents` to place them under existing capabilities; `mme_get` accepts `ids` (up to 50); `mme_init` returns the playbook or says there is none.
 
+- Survey page for people without an AI agent: `mapmyenterprise survey` and the tool `mme_survey` show open questions and unrated capabilities as a web page on the own computer, or as one HTML file to send. `survey import` writes the ratings and records the answers in `open-questions.md`; `mme_status` lists answers that still have to be worked into the map.
+- Open questions take a `proposal` and `options`.
+
 ### Changed
 
+- New maps git-ignore `survey/` next to `exports/`.
 - `setup` run from a local copy such as a clone prints an MCP configuration that starts that copy with `node` and the absolute bundle path instead of `npx`, so it works before the npm package is published.
 - `mme_init` leaves phase init `in_progress`; `mme_status` in a folder without a map reports `initialised: false` instead of an error.
 - Catalog capabilities start with `confidence: low` and are exempt from G12; G11 (orphan) is info; G05 asks for importance first and is no longer a connection gap; connection gaps count once the model holds a type that could close them.

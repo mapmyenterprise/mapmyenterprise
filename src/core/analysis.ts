@@ -1,6 +1,7 @@
 import { childIndex, incomingIndex } from './model.ts';
 import { depthRank, loadQuestions, occasionDepth, playbookForOccasion } from './catalogs.ts';
 import type { Question } from './catalogs.ts';
+import { loadOpenQuestions, needsWorkIn } from './open-questions.ts';
 import type { Depth, Element, ElementType, Facet, Model, Phase, Problem } from './types.ts';
 import { FACET_OF, FACETS, PHASE_FACETS, PHASES } from './types.ts';
 
@@ -341,6 +342,8 @@ export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
     : 'standard';
   const answered = new Set(model.manifest?.progress?.answered_questions ?? []);
   const partly = model.manifest?.progress?.partly_answered ?? {};
+  // Catalog questions that a person answered on a survey page, not worked into the map yet.
+  const recorded = new Map(loadOpenQuestions(model.dir).filter((q) => q.catalog && needsWorkIn(q, answered)).map((q) => [q.catalog!, q]));
   const all = loadQuestions(p, model);
   const open: (Question & { proposals?: string[] })[] = [];
   const skippedIds: string[] = [];
@@ -374,6 +377,9 @@ export function nextQuestions(model: Model, phase?: Phase, limit = 5) {
       follow_ups: q.follow_ups,
       ...(partly[q.id] ? { still_missing: partly[q.id] } : {}),
       ...(q.proposals ? { proposals: q.proposals, ask_as: 'confirmation: show the proposals and ask to confirm or correct them' } : {}),
+      ...(recorded.has(q.id)
+        ? { recorded_answers: recorded.get(q.id)!.answers, ask_as: `do not ask again: work the recorded answer into the map, then mark ${recorded.get(q.id)!.id} and ${q.id} answered` }
+        : {}),
     })),
     playbook: playbookForOccasion(model),
     ...(note ? { note } : {}),

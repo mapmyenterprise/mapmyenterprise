@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
@@ -14,6 +14,12 @@ import {
 } from '../core/ops.ts';
 import { importTable } from '../core/importer.ts';
 import { exportModel } from '../export/index.ts';
+import { SURVEY_ANSWERS_FILE, buildSurvey, importAnswers, readAnswers } from '../core/survey.ts';
+import type { SurveyOptions } from '../core/survey.ts';
+import { setProposals } from '../core/open-questions.ts';
+import { renderSurveyHtml } from '../survey/page.ts';
+import { startSurveyServer } from '../survey/server.ts';
+import type { SurveyServer } from '../survey/server.ts';
 import type { Phase } from '../core/types.ts';
 import type { ElementInput } from '../core/ops.ts';
 import {
@@ -85,12 +91,58 @@ function ok(data: unknown) {
 function fail(e: unknown) {
   return { content: [{ type: 'text' as const, text: `Error: ${(e as Error).message ?? String(e)}` }], isError: true };
 }
-function run<T>(fn: () => T) {
+async function run<T>(fn: () => T | Promise<T>) {
   try {
-    return ok(fn());
+    return ok(await fn());
   } catch (e) {
     return fail(e);
   }
+}
+
+interface SurveyInput extends SurveyOptions {
+  action: 'open' | 'page' | 'answers' | 'import' | 'close';
+  proposals?: { id: string; proposal?: string; options?: string[] }[];
+  file?: string;
+  by?: string;
+  dry_run?: boolean;
+}
+
+/** The one survey page this server has open. */
+let survey: SurveyServer | undefined;
+
+async function surveyAction(dir: string, a: SurveyInput) {
+  const closed = survey;
+  if (a.action === 'close' || a.action === 'open') {
+    survey = undefined;
+    await closed?.close();
+  }
+  const answersFile = join(dir, SURVEY_ANSWERS_FILE);
+  switch (a.action) {
+    case 'close':
+      return { closed: !!closed, answers_file: existsSync(answersFile) ? answersFile : null };
+    case 'answers': {
+      const s = readAnswers(dir);
+      const list = Object.values(s?.questions ?? {});
+      const count = (...st: string[]) => list.filter((x) => x.status && st.includes(x.status)).length;
+      return { open_at: survey?.url ?? null, answered: count('agree', 'own'), unknown: count('unknown'), later: count('later'), ratings: Object.keys(s?.ratings ?? {}).length, answers_file: s ? answersFile : null };
+    }
+    case 'import': {
+      const file = a.file ? resolve(dir, a.file) : answersFile;
+      if (!existsSync(file)) throw new Error(`No answers found at ${file}.`);
+      return importAnswers(dir, JSON.parse(readFileSync(file, 'utf8')), { dry_run: a.dry_run, by: a.by });
+    }
+  }
+  const proposals = a.proposals?.length ? setProposals(dir, a.proposals) : undefined;
+  const pack = buildSurvey(dir, a);
+  const summary = { questions: pack.questions.length, without_proposal: pack.questions.filter((q) => !q.proposal).map((q) => q.id), ratings: pack.ratings.length, ...(proposals ? { proposals } : {}) };
+  if (a.action === 'page') {
+    const file = a.file ? resolve(dir, a.file) : join(dir, 'survey', 'survey.html');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, renderSurveyHtml(pack, 'file'));
+    return { file, ...summary, next: 'Tell the user what the file contains (questions and capability names) and let them send it. Import the answers that come back with action import and file.' };
+  }
+  survey = await startSurveyServer(dir, a, undefined, { background: true });
+  return { url: survey.url, ...summary, answers_file: answersFile, next: 'Give the user the url. When they say they are done, call action import (dry run), show the plan, then import with dry_run false.' };
 }
 
 export interface ToolDoc {
@@ -326,7 +378,16 @@ export function toolDefinitions(dir: () => string) {
         answered: z.array(z.string()).optional().describe('Question ids answered'),
         partly_answered: z.record(z.string(), z.string()).optional().describe('Question id -> what is still missing, for questions sources answered only in part'),
         open_questions: z
-          .array(z.object({ phase: z.enum(PHASES), text: z.string(), to: z.string().optional().describe('Role to ask, e.g. "Head of Data"'), why: z.string().optional() }))
+          .array(
+            z.object({
+              phase: z.enum(PHASES),
+              text: z.string(),
+              to: z.string().optional().describe('Role to ask, e.g. "Head of Data"'),
+              why: z.string().optional(),
+              proposal: z.string().optional().describe('Your suggested answer, if sources support one; a survey page offers it for one-click agreement'),
+              options: z.array(z.string()).optional().describe('Possible answers to pick from'),
+            }),
+          )
           .optional()
           .describe('Append questions nobody could answer now to open-questions.md (numbered INIT-1, RES-1, ... per phase); returns the new ids'),
         note: z.string().optional(),
@@ -370,6 +431,29 @@ export function toolDefinitions(dir: () => string) {
         if (input.path && !input.path.startsWith('/')) input.path = join(dir(), input.path);
         return importTable(dir(), input);
       },
+    },
+    {
+      name: 'mme_survey',
+      title: 'Survey page for people',
+      description:
+        'Ask people on a web page instead of in the chat: the open questions of open-questions.md (or the interview questions of a phase) and capability ratings (importance, maturity, criticality). Useful for many questions at once, or for people without an AI agent. action open: start the page on this computer only and return its url, give it to the user (it runs as long as this server); page: write it as one HTML file the user can send to somebody, who sends the downloaded answers back (never send it yourself); answers: how far the person is; import: bring answers into the map, dry_run true by default, show the plan first; close: stop the page. Import writes ratings directly and records answers word for word in open-questions.md; then work each answer into the map yourself and mark it answered with mme_progress. Add a proposal to questions where sources support one: agreeing is faster than writing.',
+      input: {
+        action: z.enum(['open', 'page', 'answers', 'import', 'close']),
+        phase: z.enum(PHASES).optional().describe('open, page: only this phase, with its interview questions. Default: all of open-questions.md, else the current phase'),
+        to: z.string().optional().describe('open, page: only questions addressed to this role'),
+        only: z.enum(['questions', 'ratings']).optional().describe('open, page: leave the other part out'),
+        include: z.array(z.string()).optional().describe('open, page: capability ids to rate, with everything below them'),
+        max_level: z.number().int().min(1).max(3).optional().describe('open, page: deepest capability level to rate, default 2'),
+        all: z.boolean().optional().describe('open, page: also list capabilities that are rated already'),
+        proposals: z
+          .array(z.object({ id: z.string().describe('e.g. CAP-3'), proposal: z.string().optional(), options: z.array(z.string()).optional() }))
+          .optional()
+          .describe('open, page: suggested answers for questions already in open-questions.md, written there first'),
+        file: z.string().optional().describe('page: output file, default survey/survey.html; import: answers file, default survey/answers.json. Relative to the model folder or absolute'),
+        by: z.string().optional().describe('import: role of the person who answered, if the page does not say so'),
+        dry_run: z.boolean().optional().describe('import: default true'),
+      },
+      handler: (a) => surveyAction(dir(), a as unknown as SurveyInput),
     },
     {
       name: 'mme_export',

@@ -4,6 +4,8 @@ import { childIndex, ensureModelDirs, hasModel, incomingIndex, loadModel, remove
 import { checkElementStandalone, validateModel } from './validate.ts';
 import { isRelationAllowed } from './schema.ts';
 import { computeCoverage, computeGaps, currentPhase } from './analysis.ts';
+import { addOpenQuestions, loadOpenQuestions, isOpen, needsWorkIn } from './open-questions.ts';
+import type { OpenQuestionInput } from './open-questions.ts';
 import { getCapabilityCatalog, listCapabilityCatalogs, listPlaybooks, playbookForOccasion, resolveCatalog } from './catalogs.ts';
 import type { AccessMode, Confidence, Element, ElementType, Engagement, Manifest, Model, Phase, PhaseStatus, Problem, Provenance, Relation, RelationType, Status } from './types.ts';
 import { ACCESS_MODES, ELEMENT_TYPES, MME_VERSION, PHASES, RELATION_TYPES, STATUSES, isElementType, nowStamp, today, typeFromId } from './types.ts';
@@ -80,7 +82,7 @@ export function initModel(dir: string, input: InitInput) {
   const model = loadModel(dir);
   writeManifest(model, manifest);
   const gi = join(dir, '.gitignore');
-  if (!existsSync(gi)) writeFileSync(gi, 'exports/\n');
+  if (!existsSync(gi)) writeFileSync(gi, 'exports/\nsurvey/\n');
   return {
     dir,
     manifest,
@@ -482,51 +484,6 @@ export function assessCapabilities(dir: string, list: AssessInput[]) {
 
 // ---------------- progress ----------------
 
-const QUESTION_PREFIX: Record<Phase, string> = {
-  init: 'INIT', research: 'RES', identity: 'ID', capabilities: 'CAP', organisation: 'ORG',
-  applications: 'APP', information: 'INF', 'value-streams': 'VS', review: 'REV',
-};
-
-export interface OpenQuestionInput {
-  phase: Phase;
-  text: string;
-  to?: string;
-  why?: string;
-}
-
-/**
- * Append open questions to open-questions.md in the model folder, under a section per phase,
- * numbered with the phase prefix (INIT-1, RES-1, ...). Used when nobody can answer during the run.
- */
-export function addOpenQuestions(dir: string, questions: OpenQuestionInput[]): string[] {
-  const file = join(dir, 'open-questions.md');
-  let text = existsSync(file) ? readFileSync(file, 'utf8') : '# Open questions\n\nQuestions nobody could answer during the survey, grouped by phase and addressed to a role.\n';
-  const ids: string[] = [];
-  for (const q of questions) {
-    if (!(PHASES as readonly string[]).includes(q.phase)) throw new MmeError(`Unknown phase "${q.phase}" for an open question.`);
-    const prefix = QUESTION_PREFIX[q.phase];
-    const used = [...text.matchAll(new RegExp(`\\b${prefix}-(\\d+)\\b`, 'g'))].map((m) => Number(m[1]));
-    const id = `${prefix}-${(used.length ? Math.max(...used) : 0) + 1}`;
-    const line = `- **${id}**${q.to ? ` (${q.to})` : ''} ${q.text.trim()}${q.why ? ` *Why:* ${q.why.trim()}` : ''}`;
-    const lines = text.replace(/\s+$/, '').split('\n');
-    const label = q.phase.replace('-', '[ -]');
-    const head = lines.findIndex((l) => /^## /.test(l) && new RegExp(`\\b${label}\\b`, 'i').test(l));
-    if (head < 0) {
-      const n = PHASES.indexOf(q.phase) + 1;
-      lines.push('', `## Phase ${n}: ${q.phase}`, '', line);
-    } else {
-      let end = lines.findIndex((l, i) => i > head && /^## /.test(l));
-      if (end < 0) end = lines.length;
-      while (end > head + 1 && lines[end - 1].trim() === '') end--;
-      lines.splice(end, 0, line);
-    }
-    text = lines.join('\n') + '\n';
-    ids.push(id);
-  }
-  writeFileSync(file, text);
-  return ids;
-}
-
 export function updateProgress(
   dir: string,
   input: {
@@ -622,7 +579,16 @@ export function modelStatus(dir: string) {
     current_phase: currentPhase(model),
     suggested_next_phase: currentPhase(model),
     playbook: playbookForOccasion(model),
+    ...openQuestionStatus(model),
   };
+}
+
+/** What open-questions.md still holds; left out when the map has no such file. */
+function openQuestionStatus(model: Model): { open_questions?: { open: number; answers_to_work_in: string[] } } {
+  const all = loadOpenQuestions(model.dir);
+  if (!all.length) return {};
+  const answered = new Set(model.manifest?.progress?.answered_questions ?? []);
+  return { open_questions: { open: all.filter((q) => isOpen(q, answered)).length, answers_to_work_in: all.filter((q) => needsWorkIn(q, answered)).map((q) => q.id) } };
 }
 
 // ---------------- catalogs ----------------

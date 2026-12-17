@@ -34,7 +34,7 @@ Decide from `$ARGUMENTS`:
 
 | Argument | Do |
 | --- | --- |
-| *(empty)* | Call `mme_status`. If there is no model, start `init`. Otherwise resume the first phase whose status is not `done` or `skipped`, or the phase `mme_status` suggests. Tell the user in one line where you are resuming and why. |
+| *(empty)* | Call `mme_status`. If there is no model, start `init`. If `open_questions.answers_to_work_in` lists ids, work those answers from `open-questions.md` into the map first: write the elements with the person and date as source, confirm what the person confirmed, mark the ids answered with `mme_progress`. Otherwise resume the first phase whose status is not `done` or `skipped`, or the phase `mme_status` suggests. Tell the user in one line where you are resuming and why. |
 | `init` | Phase 1, skill `mme-init` |
 | `research` | Phase 2, skill `mme-research` |
 | `identity` | Phase 3, skill `mme-identity` (goals, customer segments, products, channels) |
@@ -72,6 +72,7 @@ The **occasion** (`baseline`, `nis2-dora`, `ai-adoption`, `erp-replacement`, `m-
 
 - **Batches, not walls.** Present proposals in batches of 5–12 items as a compact table or list (id, name, one-line description, source, confidence). Ask the person to confirm, correct or reject. Then write the result with `mme_confirm`, `mme_upsert` or `mme_delete`.
 - **One question at a time** in interviews. Use `mme_next_questions` to pick the next question; after the answer, record it with `mme_progress` (`answered`) and write the resulting elements.
+- **Many questions, or people who are not in the chat: offer the survey page.** `mme_survey` with `action: "open"` shows the open questions and the unrated capabilities as a web page on the user's computer; `action: "page"` writes one HTML file the user can send to a department. Add a `proposal` wherever a source supports one. When they are done, `action: "import"`: show the plan, then write it. Import only records written answers; working them into the map is your job.
 - **Plain business language.** Never ask "what is your BusinessActor". Ask "which departments are there, and who leads them?". Keep metamodel vocabulary out of the conversation unless the user is an architect who asks for it.
 - **Summarise after each phase**: what was added, what was confirmed, coverage for the facet, open gaps, and what the next phase needs from the user (documents, people, lists). Then set the phase status with `mme_progress`.
 - **Do not chase the score.** Coverage may drop when you add an honest element whose links are still unknown (an information object without a known master). That is correct: the gap is now visible and becomes a question. Never leave out a real element or add a guessed link to keep the score up.
@@ -85,7 +86,7 @@ Use it when the user says nobody can answer during the run (desk research, batch
 
 - Keep every element and relation `proposed`. Never confirm or approve.
 - Use the file tools (Read, Edit, Write) for files in the model folder, not shell commands: unattended runs often cannot approve shell writes.
-- Instead of asking, add each question with `mme_progress` `open_questions` (`[{ "phase": "identity", "text": "…", "to": "CEO", "why": "…" }]`): the tool appends it to `open-questions.md` under its phase and numbers it (INIT-1, RES-1, ID-1, CAP-1, ORG-1, APP-1, INF-1, VS-1, REV-1). Notes that are not questions (catalog gaps, findings) may still be edited into the file. Mark a question answered (`mme_progress`) only when a source answers it; when a source answers it in part, use `partly_answered`, an object from question id to what is still missing: `{ "q-init-scope": "Boundary with the franchisor" }`.
+- Instead of asking, add each question with `mme_progress` `open_questions` (`[{ "phase": "identity", "text": "…", "to": "CEO", "why": "…", "proposal": "…" }]`, `proposal` only if a source supports it): the tool appends it to `open-questions.md` under its phase and numbers it (INIT-1, RES-1, ID-1, CAP-1, ORG-1, APP-1, INF-1, VS-1, REV-1). Notes that are not questions (catalog gaps, findings) may still be edited into the file. Mark a question answered (`mme_progress`) only when a source answers it; when a source answers it in part, use `partly_answered`, an object from question id to what is still missing: `{ "q-init-scope": "Boundary with the franchisor" }`.
 - Assess only with stated evidence and `confidence: low`; otherwise leave maturity and importance at 0 and add the question.
 - Never add placeholder relations to silence gap checks. An unconnected element is honest; a guessed link is not.
 - Save a short note per key source in `sources/` (URL, date, the facts used, in your own words).
@@ -111,6 +112,7 @@ Afterwards, an interactive `/mapmyenterprise review` works through `open-questio
 | `mme_gaps` | Gap checks G01–G18 and coverage per facet |
 | `mme_impact` | Trace what depends on an element |
 | `mme_next_questions`, `mme_progress` | Drive the interview and record progress |
+| `mme_survey` | Ask people on a web page and import their answers and ratings |
 | `mme_catalog` | List, show and apply capability catalogs |
 | `mme_import` | Import CSV lists (applications, org units, …), dry run first |
 | `mme_export` | Write report, context pack, Map Viewer, exchange XML, CSV, Mermaid |
@@ -126,6 +128,7 @@ Work the same way, with files and the CLI:
    - `npx -y mapmyenterprise status` · `validate` · `gaps`
    - `npx -y mapmyenterprise catalog apply cross-industry --max-level 2`
    - `npx -y mapmyenterprise import apps.csv --type application` (add `--apply` after checking the plan)
+   - `npx -y mapmyenterprise survey` (web page for the user; `survey page` writes a file to send; `survey import --apply` brings the answers in)
    - `npx -y mapmyenterprise export --format all`
 2. If you cannot run commands, write the YAML files directly: `mme.yaml` in the model root, one file per element at `elements/<type>/<id>.yaml`. Follow `references/file-format.md` exactly: id prefix per type, `provenance` on every element, relations stored in the source element. Update `progress` in `mme.yaml` yourself.
 3. Validate whenever possible (`npx -y mapmyenterprise validate`). If you cannot validate, re-read `references/metamodel.md` and check ids, prefixes, parents, levels and relation pairs by hand before you report a phase as done.

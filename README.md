@@ -29,11 +29,12 @@ Plenty of tools already store models or draw notation. What is missing is a **gu
 | --- | --- | --- |
 | **Skill `/mapmyenterprise`** | Guides the survey in nine phases, in any agent that supports the open [Agent Skills](https://agentskills.io) standard | [`skills/`](skills/) |
 | **Metamodel `mme-core`** | 14 element types, 9 relation types, provenance on every element. JSON Schema | [`schema/`](schema/), [`docs/spec.md`](docs/spec.md) |
-| **MCP server** | 18 tools to create, link, confirm, assess, validate, query and export the model | [`src/mcp/`](src/mcp/) |
-| **CLI** | `init`, `status`, `validate`, `gaps`, `catalog`, `import`, `export`, `setup` | [`src/cli/`](src/cli/) |
+| **MCP server** | 19 tools to create, link, confirm, assess, validate, query and export the model | [`src/mcp/`](src/mcp/) |
+| **CLI** | `init`, `status`, `validate`, `gaps`, `catalog`, `import`, `survey`, `export`, `setup` | [`src/cli/`](src/cli/) |
 | **Catalogs** | Capability reference catalogs, question catalogs, occasions and playbooks | [`catalogs/`](catalogs/) |
 | **Exporters** | Markdown report, AI context pack, Open Group Exchange Format (opens in Archi), CSV, Mermaid | [`src/export/`](src/export/) |
 | **Map Viewer** | One self-contained HTML file: capability map, heatmaps, gaps, poster print | [`src/viewer/`](src/viewer/) |
+| **Survey page** | Open questions and capability ratings as a web page, for people without an AI agent: open it locally or send it as one HTML file | [`src/survey/`](src/survey/) |
 | **Examples** | SouthGate Inc., a complete fictional wholesaler, and a minimal bakery map | [`examples/`](examples/) |
 
 The model is plain YAML in Git: one file per element, diff-able, reviewable by pull request, readable by any agent. No account, no cloud, no telemetry.
@@ -108,6 +109,18 @@ npx -y mapmyenterprise export --format all
 | 9 | `review` | Gap check, coverage per facet, confirmation round, exports. |
 
 Three rules hold in every phase: **the agent proposes, the human confirms**; the agent only asks what documents cannot answer; **every statement carries a source and a confidence**.
+
+### Ask people without an AI agent
+
+Not everybody who knows the answers works with an AI agent. The survey page shows the open questions of the map, with the agent's suggested answer where there is one, and the capabilities that still need a rating:
+
+```bash
+npx -y mapmyenterprise survey                                        # opens on your computer only
+npx -y mapmyenterprise survey page --to "Head of Sales" --include cap-sales --out sales.html   # one file to send
+npx -y mapmyenterprise survey import survey-answers.json --apply     # bring the answers into the map
+```
+
+Ratings go straight into the map. Written answers are kept word for word in `open-questions.md`, with role and date; the agent works them in the next time you run `/mapmyenterprise`.
 
 ## The metamodel in one picture
 
